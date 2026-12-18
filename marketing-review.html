@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiến lược marketing — X Cafe</title>
+</head>
+<body>
+<style>
+:root{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;--gold:#b8860b;--shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--gold:#d8a640;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);}}
+:root[data-theme="light"]{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;--gold:#b8860b;}
+:root[data-theme="dark"]{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--gold:#d8a640;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1140px;margin:0 auto;padding:26px 22px 80px;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;}
+.head{border-bottom:2px solid var(--brand);padding-bottom:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.head h1{margin:0;font-size:27px;font-weight:700;letter-spacing:-.015em;line-height:1.14;}
+.head .m{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:78ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+h2{font-size:19px;font-weight:700;margin:34px 0 6px;color:var(--brand);letter-spacing:-.01em;}
+h2 .n{color:var(--faint);margin-right:9px;}
+h2.grp{font-size:15.5px;text-transform:uppercase;letter-spacing:.05em;margin:28px 0 2px;}
+.sublead{color:var(--muted);font-size:13.5px;margin:0 0 12px;}
+.patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+.pat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);border-top:3px solid var(--accent);}
+.pat h4{margin:0 0 5px;font-size:14px;}.pat p{margin:0;font-size:12.6px;color:var(--muted);}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 18px 12px;box-shadow:var(--shadow);margin:14px 0;}
+.specbar{position:relative;height:8px;border-radius:6px;margin:36px 12px 44px;background:linear-gradient(90deg,var(--s2),var(--panel-2) 50%,var(--s1));}
+.specdot{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--panel);}
+.specdot.brand{width:15px;height:15px;background:var(--gold);border-color:var(--panel);z-index:3;}
+.speclab{position:absolute;font-size:10px;color:var(--muted);white-space:nowrap;transform:translateX(-50%);}
+.specend{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin:0 4px;}
+.specend .l{color:var(--s2)}.specend .r{color:var(--s1)}
+.zone{position:absolute;top:-4px;height:16px;border-radius:6px;background:color-mix(in srgb,var(--gold) 22%,transparent);border:1px dashed var(--gold);}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin:14px 0;}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.3px;min-width:900px;}
+table.cmp th,table.cmp td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.cmp th{background:var(--panel-2);font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);}
+table.cmp td:first-child{font-weight:700;white-space:nowrap;}
+table.cmp tr:hover td{background:var(--panel-2);}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);margin:13px 0;}
+.card.win{border-left:4px solid var(--up);}.card.warn{border-left:4px solid var(--accent);}.card.avoid{border-left:4px solid var(--down);}.card.peer{border-left:4px solid var(--gold);}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px;}
+.chead h3{margin:0;font-size:18px;font-weight:700;}
+.chead .scale{font-size:12.3px;color:var(--muted);text-align:right;}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 11px;}
+.b{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--muted);}
+.b.win{color:#fff;background:var(--up);border-color:transparent;}.b.warn{color:#fff;background:var(--accent);border-color:transparent;}.b.avoid{color:#fff;background:var(--down);border-color:transparent;}.b.peer{color:#fff;background:var(--gold);border-color:transparent;}
+.pos{font-size:13px;background:var(--panel-2);border-radius:9px;padding:9px 12px;margin-bottom:6px;}
+.pos b{color:var(--brand);}
+.mkt{font-size:13px;margin:0 0 12px;color:var(--muted);}
+.mkt b{color:var(--ink);font-weight:600;}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pc h5{margin:0 0 6px;font-size:12.3px;text-transform:uppercase;letter-spacing:.04em;}
+.pc .pros h5{color:var(--up);}.pc .cons h5{color:var(--down);}
+.pc ul{margin:0;padding-left:18px;font-size:12.8px;}.pc li{margin:5px 0;}
+.brand{margin-top:12px;background:linear-gradient(135deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:9px;padding:10px 13px;font-size:12.8px;}
+.brand b{color:var(--brand);}
+.chead.toggle{cursor:pointer;}
+.chev{display:inline-block;transition:transform .18s;color:var(--accent);font-size:13px;margin-right:4px;}
+.card.open .chev{transform:rotate(90deg);}
+.chead .hint{font-size:11px;color:var(--faint);font-weight:400;margin-left:6px;}
+.card.open .chead .hint{display:none;}
+.detail{margin-top:13px;border-top:1px dashed var(--line-strong);padding-top:12px;}
+.dsec{margin-bottom:11px;}
+.dsec h6{margin:0 0 5px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:700;}
+.dsec ul{margin:0;padding-left:18px;font-size:12.6px;}
+.dsec li{margin:4px 0;}
+.dsec li b{font-weight:600;}
+.dsrc{font-size:11.5px;color:var(--faint);margin-top:6px;}
+.dsrc a{color:var(--s3);text-decoration:none;}.dsrc a:hover{text-decoration:underline;}
+.toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+@media(prefers-reduced-motion:reduce){.chev{transition:none;}}
+.callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:15px 18px;margin:14px 0;box-shadow:var(--shadow);}
+.callout.red{border-left-color:var(--down);}.callout.green{border-left-color:var(--up);}
+.callout h3{margin:0 0 6px;font-size:15.5px;}.callout p,.callout li{font-size:13px;}
+.stat{font-weight:700;color:var(--accent);}
+.snap{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px;}
+.snap span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.3px;color:var(--muted);}
+.snap b{color:var(--brand);}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:14px 0;}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow);border-top:3px solid var(--brand);}
+.pcard h4{margin:0 0 2px;font-size:14.5px;display:flex;align-items:center;gap:8px;}
+.pcard .from{font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:7px;}
+.pcard ul{margin:6px 0 0;padding-left:18px;font-size:12.7px;}
+.pcard li{margin:4px 0;}.pcard li b{font-weight:600;}
+.pcard .why{font-size:12px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:7px;}
+.pcard .why b{color:var(--up);}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0;}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:var(--shadow);}
+.rc .ph{font-weight:700;color:var(--brand);font-size:13px;}
+.rc ul{margin:6px 0 0;padding-left:16px;font-size:12.3px;color:var(--muted);}.rc li{margin:4px 0;}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr 1fr}}
+.foot{margin-top:32px;color:var(--faint);font-size:11.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px;}
+@media(max-width:820px){.patterns{grid-template-columns:1fr}.pc{grid-template-columns:1fr}}
+</style>
+<style>
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:4px;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;overflow-x:auto;white-space:nowrap;box-shadow:var(--shadow);}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+</style>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="tag">Nghiên cứu cạnh tranh · Chiến lược phát triển &amp; Marketing</div>
+      <h1 class="serif">Chiến lược marketing/phát triển — ưu &amp; nhược các thương hiệu</h1>
+      <div class="m">Phân tích chiến lược phát triển &amp; marketing của các chuỗi Lớn, Vừa, chuỗi nổi tiếng và <b>quán indie cùng quy mô</b> (All Day, Mono Coffee Lab, Mi Ami, The Sipping Bar) — kèm số liệu thật &amp; bài học cho quán X Cafe (ô long, Khu Đô Thị X). Tổng hợp từ nghiên cứu đa nguồn (CafeF, CafeBiz, VietnamBiz, Momentum Works, trang chính thức…).</div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+
+  <h2><span class="n">01</span>6 quy luật phát triển lớn</h2>
+  <div class="patterns" id="patterns"></div>
+
+  <h2><span class="n">02</span>Bản đồ định vị: Giá/Quy mô ↔ Ngách/Câu chuyện</h2>
+  <p class="sublead">Cạnh tranh bằng <b style="color:var(--s2)">giá &amp; độ phủ</b> (trái, cần quy mô lớn mới sống) hay bằng <b style="color:var(--s1)">sản phẩm–câu chuyện–trải nghiệm</b> (phải, quán nhỏ thắng được). <b style="color:var(--gold)">Vùng vàng = nơi X Cafe nên đứng.</b></p>
+  <div class="spec">
+    <div class="specend"><span class="l">← GIÁ / QUY MÔ / TREND (dễ sao chép, cần vốn lớn)</span><span class="r">NGÁCH / CÂU CHUYỆN / TRẢI NGHIỆM (bền, hợp quán nhỏ) →</span></div>
+    <div class="specbar" id="specbar"></div>
+  </div>
+
+  <h2><span class="n">03</span>Bảng so sánh nhanh</h2>
+  <div class="tblwrap"><table class="cmp" id="cmp"></table></div>
+
+  <h2><span class="n">04</span>Phân tích chi tiết</h2>
+  <p class="sublead">💡 <b>Nhấp vào tên mỗi thương hiệu</b> để bung <b>toàn bộ</b> chi tiết (định vị, sản phẩm/giá, phân phối, chiến dịch, kết quả &amp; nguồn). <i>Đã lược bỏ 4 mô hình không phù hợp với quán lẻ: Mixue, TocoToco, Tiger Sugar, The Coffee House (xem lý do ở hộp "4 cái bẫy" bên dưới).</i></p>
+  <h2 class="grp" style="color:var(--accent)">▸ Nhóm LỚN / dẫn đầu</h2><div id="big"></div>
+  <h2 class="grp" style="color:var(--accent)">▸ Nhóm VỪA / chuỗi trẻ</h2><div id="mid"></div>
+  <h2 class="grp" style="color:var(--accent)">▸ Chuỗi &amp; thương hiệu nổi tiếng khác</h2><div id="famous"></div>
+  <h2 class="grp" style="color:var(--gold)">★ Quán INDIE cùng quy mô (peer sát X Cafe nhất)</h2><div id="indie"></div>
+
+  <div class="callout green">
+    <h3>🏆 Công thức thắng cho quán nhỏ (đúc kết từ Phê La + các indie)</h3>
+    <p><b>Phê La</b> (cũng bán ô long) từ 0 → ~50 cửa hàng, <span class="stat">300 tỷ doanh thu / 57 tỷ lợi nhuận</span> chỉ bằng cách <b>sở hữu ngách "ô long đặc sản Đà Lạt" + kể chuyện nguồn gốc + thủ công + cộng đồng</b> — KHÔNG đua giá, KHÔNG chạy trend. <b>Cà Phê Muối Chú Long</b> từ <span class="stat">10 triệu vốn → 44 cửa hàng</span> nhờ câu chuyện chủ quán thật lan truyền TikTok miễn phí. <b>All Day / Mono / Mi Ami</b> (1–3 cửa hàng) thắng nhờ <b>món signature đặt tên riêng + 1 góc sống ảo + micro-KOL địa phương</b>.</p>
+  </div>
+
+  <div class="callout red">
+    <h3>⚠️ 4 cái bẫy đã giết thương hiệu (X Cafe tuyệt đối tránh)</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li><b>Đốt tiền công nghệ (The Coffee House):</b> app tự xây + đội 25 kỹ sư + data 360° nhưng bỏ bê sản phẩm/trải nghiệm → lỗ 5 năm, bán mình <span class="stat">−75% giá trị</span>. Công nghệ ≠ lợi thế bền.</li>
+      <li><b>Chiến tranh giá (Mixue):</b> chỉ sống nhờ ~60.000 cửa hàng + chuỗi cung ứng dọc; H1/2025 đóng 162 cửa hàng quốc tế, franchisee biểu tình. Quán lẻ đua giá là tự sát.</li>
+      <li><b>1 món hot theo trend (Tiger Sugar):</b> đỉnh ~41 cửa hàng rồi tàn khi hết mốt. Trend qua = chết.</li>
+      <li><b>Marketing từ thiện trên bi kịch (Katinat):</b> "trích 1.000đ/ly" cứu trợ bão → <span class="stat">100.000+ phản ứng tiêu cực/24h</span>, bị tẩy chay. Đừng gắn từ thiện vào từng ly để PR.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">05</span>Đúc kết cho X Cafe — "Chuyên gia ô long của Khu Đô Thị X"</h2>
+  <p class="sublead"><b>Định vị chủ đạo:</b> Micro-Phê La với kỷ luật Gong Cha — <b>sở hữu chữ "ô long"</b> (câu chuyện nguồn gốc + pha thủ công), chất lượng ổn định tuyệt đối, KHÔNG đua giá. Dưới đây là 10 trụ cột hành động (ưu tiên bài học từ quán local/indie), bám số liệu thật của X Cafe.</p>
+  <div class="snap">
+    <span>Doanh thu 2 năm <b>5,92 tỷ</b></span><span>Biên gộp <b>65%</b></span><span>Lãi ròng <b>26,6%</b></span><span>TB/HĐ <b>91k</b></span><span><b>44,6%</b> HĐ chỉ 1 món</span><span>Cao điểm <b>20h &amp; Chủ nhật</b></span><span><b>71,5%</b> không tiền mặt</span><span>Khách: <b>cư dân Khu Đô Thị X</b></span>
+  </div>
+  <div class="pgrid">
+    <div class="pcard"><h4>🎯 Định vị &amp; bản sắc</h4><div class="from">Học từ: Phê La · Cộng</div><ul>
+      <li>Khẩu hiệu 1 dòng: <b>"Ô long đặc sản — pha thủ công tại Khu Đô Thị X"</b>.</li>
+      <li>Kể chuyện nguồn gốc: vùng trà Bảo Lộc/Lâm Đồng, giống trà, cách ủ.</li>
+      <li>Bản sắc riêng (màu/tên/giọng nói) — như Cộng có hoài niệm, Phê La có âm nhạc.</li></ul>
+      <div class="why"><b>Vì sao:</b> ngách + câu chuyện = hào bền, khó sao chép, không cần đua giá.</div></div>
+    <div class="pcard"><h4>🍵 Sản phẩm &amp; thực đơn</h4><div class="from">Học từ: Mono · All Day · Phê La · Gong Cha</div><ul>
+      <li>1 món HERO (<b>Ô Long Nhài Sữa</b> — bán chạy nhất) + 2–3 signature đặt tên riêng.</li>
+      <li>Pha thủ công lộ diện cho khách thấy = minh chứng "đặc sản".</li>
+      <li>Cá nhân hoá (độ ngọt/đá/đậm ô long/topping) — khách VN sẵn trả thêm 15–25%.</li>
+      <li>Seasonal limited theo mùa → lý do quay lại.</li></ul>
+      <div class="why"><b>Vì sao:</b> giữ định vị cao cấp, bảo vệ AOV 91k, không phải giảm giá.</div></div>
+    <div class="pcard"><h4>🎨 Bao bì = truyền thông miễn phí</h4><div class="from">Học từ: Phê La · All Day · Katinat</div><ul>
+      <li><b>Ly/sleeve để khách VẼ</b> (Phê La ly-vẽ đạt 2tr tương tác/tuần, ~0đ).</li>
+      <li>Sleeve limited đổi theo mùa (bản thu nhỏ của Katinat, tinh tế).</li>
+      <li>Ly eco (như All Day) — khác biệt rẻ, chụp đẹp, hợp tệp gia đình.</li></ul>
+      <div class="why"><b>Vì sao:</b> khách tự chụp &amp; chia sẻ = media 0đ.</div></div>
+    <div class="pcard"><h4>📣 Nội dung &amp; người ảnh hưởng</h4><div class="from">Học từ: Chú Long · Mi Ami · All Day</div><ul>
+      <li><b>Chủ quán kể chuyện thật</b> trên TikTok/Zalo (vì sao chọn ô long) — Chú Long 30→500 ly/ngày.</li>
+      <li><b>Micro-KOC cư dân Khu Đô Thị X</b> (đổi bằng sản phẩm / 500k–1tr/video) — chuyển đổi cao hơn KOL lớn.</li>
+      <li>UGC: khách đăng ảnh/tag OA → tặng topping. Đăng 3–5 bài/tuần, giờ vàng 11:30–13h &amp; 19:30–21:30.</li></ul>
+      <div class="why"><b>Vì sao:</b> kênh rẻ nhất, chuyển đổi cao nhất cho quán khu dân cư.</div></div>
+    <div class="pcard"><h4>💬 Zalo OA + cộng đồng cư dân</h4><div class="from">Học từ: Cộng · Phúc Long</div><ul>
+      <li>Lập Zalo OA; kéo follower từ khoảnh khắc <b>quét VietQR</b> (71,5% khách đã quét).</li>
+      <li>Nhóm cộng đồng <b>"X Cafe × Khu Đô Thị X"</b>: menu ngày, đặt trước, flash deal.</li>
+      <li>Broadcast: món mới, ưu đãi giờ ế, "trời mưa freeship".</li></ul>
+      <div class="why"><b>Vì sao:</b> sở hữu kênh liên lạc trực tiếp = kéo khách quay lại bất cứ lúc nào.</div></div>
+    <div class="pcard"><h4>🚚 Tự giao hàng nội khu &lt;5km</h4><div class="from">Học từ: bài học tránh sàn + data X Cafe</div><ul>
+      <li>Đặt qua Zalo/hotline, trả VietQR, tự giao — bỏ hoa hồng ShopeeFood ~25% (≈23k/đơn).</li>
+      <li>Gom đơn theo đợt/toà nhà (9h/14h/20h) → 1 shipper nhiều điểm.</li>
+      <li>Freeship ngưỡng (≥100k / ≥3 ly) → vừa hút vừa nâng giỏ.</li></ul>
+      <div class="why"><b>Vì sao:</b> FB Messenger + ShopeeFood đang kém; kênh riêng giữ khách + margin + data.</div></div>
+    <div class="pcard"><h4>🎁 Giữ khách = TẶNG ĐỒ (không giảm giá)</h4><div class="from">Học từ: Highlands · Phúc Long · khoa học loyalty</div><ul>
+      <li>Thẻ tem số <b>"mua 10 tặng 1 ly ô long", tặng sẵn 2 tem</b> (hiệu ứng tiến-độ: 19%→34%).</li>
+      <li>Quà sinh nhật 1 ly (chặn: đăng ký ≥10 ngày trước).</li>
+      <li>Nhân đôi tem giờ ế (14–16h) để dàn khách.</li></ul>
+      <div class="why"><b>Vì sao:</b> quà chỉ tốn giá vốn ~30% (≈3% doanh thu) — rẻ hơn ~3× giảm giá 10%.</div></div>
+    <div class="pcard"><h4>🥤 Combo &amp; nâng giá trị hoá đơn</h4><div class="from">Học từ: data X Cafe</div><ul>
+      <li><b>44,6% hoá đơn chỉ 1 món</b> → combo "2 ly + tặng topping", combo gia đình/văn phòng.</li>
+      <li>Upsell topping/size ở quầy &amp; Zalo (+10–15k/ly).</li></ul>
+      <div class="why"><b>Vì sao:</b> chỉ cần +0,2 món/HĐ ≈ +10% doanh thu, không giảm giá.</div></div>
+    <div class="pcard"><h4>⭐ Chất lượng &amp; trải nghiệm ổn định</h4><div class="from">Học từ: Gong Cha · cảnh báo Sipping Bar · Mono</div><ul>
+      <li>Chuẩn hoá công thức/định lượng (kỷ luật Gong Cha) — vị ô long ngon mọi lúc.</li>
+      <li>1 góc sống ảo + góc ngồi lâu (WiFi/ổ cắm như Mono) cho cư dân.</li></ul>
+      <div class="why"><b>Vì sao:</b> Sipping Bar viral nhờ vibe nhưng chết vì đồ dở — vibe kéo đến 1 lần, chất lượng giữ khách.</div></div>
+    <div class="pcard"><h4>🎪 Sự kiện &amp; cộng đồng</h4><div class="from">Học từ: Phê La (Phê Cupping) · Cộng</div><ul>
+      <li>Workshop <b>nếm ô long hằng tháng</b> cho 8–10 khách quen → biến họ thành đại sứ.</li>
+      <li>Sự kiện cư dân cuối tuần / nhạc acoustic (như Mi Ami).</li></ul>
+      <div class="why"><b>Vì sao:</b> cộng đồng + cảm giác thuộc-về giữ chân mạnh nhất ở township khách cố định.</div></div>
+  </div>
+
+  <div class="callout red">
+    <h3>⛔ Việc NÊN TRÁNH (đã có brand chết vì nó)</h3>
+    <p>Đua giá (Mixue) · Đốt tiền app/công nghệ (The Coffee House) · Đặt cược 1 món trend (Tiger Sugar) · Bắt trend/từ thiện giật gân (Katinat) · Trải nghiệm mà bỏ quên sản phẩm (The Sipping Bar) · Nhượng quyền ẩu mất chất (Trung Nguyên đời đầu) · Lửng lơ định vị không cao không rẻ (TocoToco).</p>
+  </div>
+
+  <h2 style="font-size:16px;margin-top:22px">Thứ tự ưu tiên 90 ngày</h2>
+  <div class="roadmap">
+    <div class="rc"><div class="ph">Ngay (tuần 1–2)</div><ul><li>Lập Zalo OA + kéo follower từ quầy VietQR</li><li>Đặt tên 2–3 món ô long signature</li><li>Pin câu chuyện nguồn gốc ô long lên OA</li></ul></div>
+    <div class="rc"><div class="ph">Tháng 1</div><ul><li>Combo + thẻ tem tặng-đồ</li><li>Chủ quán quay video kể chuyện (TikTok/Zalo)</li><li>Dựng 1 góc sống ảo</li></ul></div>
+    <div class="rc"><div class="ph">Tháng 2</div><ul><li>Tự giao &lt;5km + gom đơn + freeship</li><li>Lập nhóm cộng đồng Khu Đô Thị X</li><li>Hợp tác micro-KOC cư dân</li></ul></div>
+    <div class="rc"><div class="ph">Tháng 3</div><ul><li>Workshop nếm ô long</li><li>Ly-vẽ UGC + sleeve limited theo mùa</li><li>Đo KPI &amp; tối ưu</li></ul></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const P=[
+ ["Ngách + câu chuyện thắng đua giá","Phê La (ô long Đà Lạt) & Cộng (hoài niệm) sở hữu một ngách/bản sắc — bền & lãi cao. Đua giá/độ phủ chỉ sống nếu có quy mô khổng lồ."],
+ ["Sản phẩm/bao bì = media miễn phí","Phê La ly-vẽ 2tr tương tác/tuần; Katinat ly sưu tầm; All Day ly eco. Biến vật phẩm thành thứ khách tự chụp & chia sẻ."],
+ ["Câu chuyện chủ quán > quảng cáo","Cà Phê Muối Chú Long (U60 khởi nghiệp) & All Day (Khôi Te) lớn nhờ chuyện thật lan truyền. Chủ quán tự làm là lợi thế, không phải điểm yếu."],
+ ["Micro-KOC địa phương > KOL lớn","Mi Ami lớn gần như hoàn toàn nhờ micro-influencer review + hashtag. Người review sống gần → chuyển đổi cao hơn nhiều."],
+ ["Sở hữu kênh & giao hàng","Cộng bỏ app → Zalo; Phúc Long ra Rewards trên Zalo. Tự giao <5km bỏ hoa hồng sàn 25%. Giữ khách + giữ data + giữ margin."],
+ ["Trải nghiệm không cứu nổi sản phẩm dở","The Sipping Bar viral nhờ đạp vịt nhưng bị chê đồ uống dở → cảnh báo: vibe kéo khách đến 1 lần, chất lượng mới giữ khách."],
+];
+// 0 = giá/quy mô ... 100 = ngách/câu chuyện/trải nghiệm
+const SPEC=[["Ông Bầu",30],["Highlands",34],["Trung Nguyên",44],["Chú Long",52],["Gong Cha",56],["Phúc Long",60],["Katinat",63],["Sipping Bar",66],["Mi Ami",70],["Starbucks",72],["Cộng",74],["Mono Lab",80],["All Day",83],["Phê La",86]];
+const B=[
+{g:"big",name:"Starbucks",badge:"warn",bl:"Quy mô/vốn",scale:"Toàn cầu · ~125 CH tại VN",pos:"'Third place' cao cấp toàn cầu; ở VN là biểu tượng phong cách, giá cao nhất thị trường (40–110k).",mkt:"<b>Hệ sinh thái app + thẻ trả trước</b>, cá nhân hoá AI, mùa vụ (cốc Giáng Sinh/thu), <b>bao bì/tumbler làm sưu tầm</b>, hiếm khi giảm giá.",pros:["Bao bì/merch (tumbler) tạo văn hoá sưu tầm & PR miễn phí.","Trải nghiệm & chất lượng đồng nhất toàn cầu.","Không đua giá — giữ định vị cao cấp."],cons:["Cần quy mô + vốn khổng lồ; app/AI vô nghĩa với quán nhỏ.","Ở VN tăng chậm, bị Katinat vượt về độ bàn tán MXH."],brand:"Học <b>bao bì thành vật sưu tầm</b> + kỷ luật 'không giảm giá'; bỏ toàn bộ máy móc app/AI."},
+{g:"big",name:"Highlands Coffee",badge:"win",bl:"Quy mô/thói quen",scale:"~850 CH · dẫn đầu VN · EBITDA ~1.050 tỷ",pos:"Đại chúng tầm trung, 'niềm tự hào Việt', Trà Sen Vàng là món quốc dân.",mkt:"<b>Bất động sản góc phố đẹp</b> + độ phủ dày + menu quốc dân + app & Zalo Mini App; marketing nhẹ, dựa vào hiện diện.",pros:["Vị trí đắc địa + độ phủ = thói quen, không cần quảng cáo ồn.","Món hero (Trà Sen Vàng) dễ nhớ, ai cũng gọi được.","Chạy Zalo Mini App song song app."],cons:["Thắng nhờ 850 CH + vốn, không phải nhờ marketing sáng tạo.","Bản sắc an toàn, ít cảm xúc/câu chuyện."],brand:"Học <b>1 món hero quốc dân</b> (một ly ô long ai cũng gọi) + hiện diện mạnh trong khu Khu Đô Thị X. Quy mô thì không copy được."},
+{g:"big",name:"Phúc Long",badge:"win",bl:"Ngách trà + hệ sinh thái",scale:"~200 CH · thuộc Masan · DT 1.891 tỷ (2025)",pos:"Di sản trà 1968, 'trà đậm vị', vùng nguyên liệu riêng — 'Starbucks Việt' về trà.",mkt:"<b>Tái định vị 2025</b> (đổi nhận diện sau ~58 năm, hướng Gen Z), thuê cựu CEO Starbucks VN, ra <b>Rewards trên Zalo</b>, bao bì tương tác, mùa vụ.",pros:["Di sản + vùng nguyên liệu riêng = câu chuyện khó sao chép.","Biên lãi gộp ~64% (cao nhất Masan) nhờ định vị đậm vị.","Chuyển loyalty lên Zalo — rẻ, bắt data."],cons:["Kiosk trong WinMart lỗ nặng (EBITDA −134 tỷ) → phải đóng.","Cần hệ sinh thái Masan; quán lẻ không có."],brand:"<b>Bài học vàng:</b> 'trà đậm vị + di sản + vùng trồng' — X Cafe kể chuyện ô long tương tự; đưa ưu đãi lên Zalo."},
+{g:"big",name:"Trung Nguyên Legend",badge:"warn",bl:"Câu chuyện founder",scale:"~660 CH (E-Coffee) · G7 xuất 80+ nước",pos:"Chủ nghĩa cà phê Việt + 'cà phê triết đạo/năng lượng' của founder Đặng Lê Nguyên Vũ.",mkt:"<b>PR gắn founder</b> (thiền, đoàn siêu xe tặng sách 'Hành trình từ trái tim' — 500 tỷ, 5tr cuốn), G7 blind-test đấu Nescafé, bảo tàng cà phê.",pros:["Câu chuyện founder + tinh thần dân tộc tạo dấu ấn mạnh.","G7 dùng blind-test PR kinh điển để giành thị phần."],cons:["Phụ thuộc quá mức vào cá nhân founder (rủi ro).","Nhượng quyền ồ ạt thời đầu → mất kiểm soát chất lượng.","Tham vọng lớn nhưng thực thi chậm (China 26/1.000 CH)."],brand:"Học <b>PR bằng câu chuyện người sáng lập</b> (chủ quán kể chuyện ô long) + demo/blind-test vị trà. Đừng nhượng quyền ẩu."},
+{g:"mid",name:"The Coffee House",badge:"avoid",bl:"Đốt tiền công nghệ",scale:"Đỉnh ~150 → ~78 CH · bán 270 tỷ (−75%)",pos:"'Nhà Cà Phê' — không gian thứ ba, trải nghiệm giá hợp lý; app-first/data-driven.",mkt:"App tự xây (25 kỹ sư, ~50% giao dịch), 'Humans of TCH', phim Tết cảm xúc, CloudFee/CloudTea, không bán qua Grab (rồi phải quay lại).",pros:["Kể chuyện cộng đồng ('Nhà') & phim Tết cảm xúc tốt.","App/data từng là lợi thế khi ít ai số hoá."],cons:["<b>Đốt tiền tech, bỏ bê sản phẩm/trải nghiệm</b> (ly thuỷ tinh→nhựa) → lỗ 5 năm, bán −75%.","4 đời CEO, bản sắc nhạt dần; app không phải hào bền."],brand:"<b>CẢNH BÁO:</b> đừng đầu tư tech nặng/app riêng; đừng hy sinh chất lượng ô long để chạy 'công nghệ'."},
+{g:"mid",name:"Katinat",badge:"warn",bl:"Viral/trend",scale:"~95 CH · vượt Starbucks về bàn tán MXH",pos:"'Cà phê Sài Gòn đặc sắc' + văn hoá check-in Gen Z, góc phố đẹp.",mkt:"<b>Ly sưu tầm viral</b> (cầu vồng/đổi màu/hologram, xếp hàng 2–3h), photobooth theo lịch lễ, collab Fujifilm, Facebook+TikTok.",pros:["Biến CHIẾC LY thành vật viral — media miễn phí cực mạnh.","Tốc độ bắt trend nhanh; góc phố đẹp = check-in.","Ly limited kéo quay lại 'săn' bộ sưu tập."],cons:["<b>Bắt trend giật gân → scandal</b> (1.000đ/ly cứu trợ + 'giảm an tây') bị tẩy chay.","Retention mong manh khi hết 'hot'; ly đẹp tốn tiền."],brand:"Học <b>ly/bao bì sưu tầm theo mùa</b> (bản thu nhỏ, tinh tế). TUYỆT ĐỐI tránh marketing giật gân/trên bi kịch."},
+{g:"mid",name:"Phê La",badge:"win",bl:"Ngách ô long + câu chuyện",scale:"~50 CH · DT 300 tỷ / lãi 57 tỷ · top-5 uy tín",pos:"<b>'Chúng tôi bán ô long đặc sản Đà Lạt'</b> — chọn ngách chưa ai làm, thủ công + nguồn gốc + bản sắc âm nhạc.",mkt:"Kể chuyện nguồn gốc (gà trống/rơm rạ), <b>ly vẽ nguệch ngoạc UGC (2tr tương tác/tuần)</b>, workshop 'Phê Cupping', không gian 'cắm trại chill', livestream bán quà.",pros:["Sở hữu ngách ô long = hào bền, khó sao chép (khác Katinat).","UGC ly-vẽ: media miễn phí khổng lồ.","Câu chuyện + trải nghiệm giữ khách bằng cảm xúc, không giảm giá."],cons:["Điểm/hạng chỉ là lớp phụ.","Mở rộng 100 CH có nguy cơ loãng chất 'thủ công'."],brand:"<b>★ HÌNH MẪU SỐ 1.</b> Copy toàn bộ tư duy: sở hữu ô long, kể chuyện nguồn gốc, ly-vẽ UGC, workshop nếm trà, cộng đồng."},
+{g:"mid",name:"Gong Cha",badge:"win",bl:"Cao cấp/kỷ luật",scale:"Chuỗi trà sữa quốc tế · ~20%/năm",pos:"'Trà sữa cung đình' cao cấp, chất lượng là ưu tiên số 1; nhượng quyền thận trọng.",mkt:"Ít quảng cáo, tín hiệu cao (KOL A-list như Mỹ Tâm), <b>quà sưu tầm limited</b>, tuỳ biến ly cá nhân.",pros:["Kỷ luật chất lượng & nhượng quyền chọn lọc → thương hiệu bền.","Quà limited + tuỳ biến ly = giữ chân, không phá giá."],cons:["Biên mỏng (đầu tư nặng), mở chậm → bị vượt về quy mô.","Ít 'sáng tạo viral'."],brand:"Học <b>kỷ luật chất lượng + tuỳ biến ly cá nhân</b> (chọn độ ngọt/đá/topping) — VN 18–30 sẵn trả thêm 15–25% cho đồ uống cá nhân hoá."},
+{g:"mid",name:"TocoToco",badge:"avoid",bl:"Lửng lơ/giảm giá",scale:"~400–600 CH · DT −17% (2023)",pos:"Trà sữa 'thuần Việt' đại chúng (logo 63 tỉnh), tầm trung.",mkt:"Facebook + MoMo + sàn giao hàng, khuyến mãi liên tục (BOGO, thứ 5 đồng giá 28k), <b>chạy đua giá theo Mixue</b>.",pros:["Câu chuyện nguyên liệu Việt (Mộc Châu/Đà Lạt).","Nhượng quyền dễ (0đ phí) → phủ nhanh."],cons:["<b>Kẹt giữa: không cao cấp không rẻ</b> → doanh thu giảm 17%.","Phụ thuộc khuyến mãi/sàn → bào mòn margin."],brand:"<b>Mô hình nên tránh:</b> đừng lửng lơ & đừng quy điểm ra tiền giảm giá. Chọn rõ hướng cao cấp-ngách."},
+{g:"famous",name:"Cộng Cà Phê",badge:"win",bl:"Bản sắc hoài niệm",scale:"~60–80 CH VN + Hàn/Malaysia/Canada",pos:"Hoài niệm thời bao cấp — mỗi quán là 'bảo tàng mini'; món hero cà phê cốt dừa.",mkt:"<b>Không gian CHÍNH là quảng cáo</b> (đồ cổ, radio, xe đạp Phượng Hoàng) → khách tự chụp/check-in; <b>bỏ app riêng → Zalo OA (2024)</b>; xuất khẩu bán giá cao hơn.",pros:["Bản sắc văn hoá độc nhất — không brand nào copy được.","Món hero (cốt dừa) làm calling card + bán retail.","Chọn Zalo thay app = tiết kiệm, đúng hướng."],cons:["Phụ thuộc thẩm mỹ; cần chăm nội dung đều.","Mở rộng nước ngoài phức tạp (giấy tờ ~3 năm)."],brand:"Học <b>1 bản sắc + 1 món hero độc nhất</b> khiến khách tự chụp; chọn Zalo OA làm kênh chính."},
+{g:"famous",name:"Mixue",badge:"avoid",bl:"Giá rẻ/chuỗi cung ứng",scale:"~60.000 CH toàn cầu · ~1.300 CH VN",pos:"Siêu rẻ (kem 10k, trà sữa ~25k) cho học sinh/đại chúng.",mkt:"<b>Mascot 'Snow King' + bài hát viral TikTok</b> (UGC khổng lồ ~0đ), độ phủ dày, BOGO qua sàn.",pros:["Jingle/mascot tạo meme viral cực rẻ.","Giá rẻ + phủ dày = không cần loyalty."],cons:["<b>Chỉ sống nhờ ~60.000 CH + chuỗi cung ứng dọc</b> (lãi từ bán nguyên liệu, không từ quán).","H1/2025 đóng 162 CH quốc tế; franchisee biểu tình vì phá giá."],brand:"<b>Đối lập hoàn toàn — KHÔNG copy.</b> Chỉ học 1 điều: sức mạnh của một <b>jingle/nhân vật thương hiệu vui</b> lan truyền miễn phí."},
+{g:"famous",name:"Tiger Sugar",badge:"avoid",bl:"1 món hot theo trend",scale:"Đỉnh ~41 CH → còn lác đác",pos:"Chuyên trà sữa đường đen 'vằn hổ', nổi nhờ Instagram.",mkt:"Hype sản phẩm + vân hổ đẹp để chụp + BOGO/giảm giá qua sàn.",pros:["Sản phẩm 1-hero dễ nhận diện, viral nhanh lúc đầu."],cons:["<b>Chỉ có hype, không có lợi thế chi phí/chuỗi cung ứng</b> → trend qua là tàn (giống Ding Tea, Bobapop)."],brand:"<b>Bài học:</b> đừng đặt cược vào 1 món trend; xây bản sắc ô long bền, không phải mốt nhất thời."},
+{g:"famous",name:"Cà Phê Muối Chú Long",badge:"win",bl:"Câu chuyện founder + TikTok",scale:"10 triệu vốn → 44 CH trong ~2 năm",pos:"Cà phê muối bình dân (15k) + câu chuyện 'U60 khởi nghiệp' của chú Long.",mkt:"<b>Câu chuyện chủ quán thật lan truyền TikTok miễn phí</b> (30 → 500 ly/ngày trong 3 ngày); từ chối nhượng quyền để giữ chất.",pros:["Câu chuyện đời thật, chạm cảm xúc = UGC miễn phí, chuyển đổi cao.","Mô hình xe đẩy vốn nhỏ, hoàn vốn 2–3 tháng."],cons:["Bị nhái ('Chú Long giả') → phải kiện; cần đăng ký nhãn hiệu sớm.","Rủi ro phụ thuộc 1 câu chuyện/trend."],brand:"<b>Copy trực tiếp:</b> chủ X Cafe kể chuyện thật (vì sao chọn ô long) trên TikTok/Zalo — rẻ nhất, chuyển đổi cao nhất. Đăng ký nhãn hiệu sớm."},
+{g:"famous",name:"Ông Bầu",badge:"warn",bl:"Câu chuyện + vốn nhỏ",scale:"Nhượng quyền vi mô (~60tr/điểm)",pos:"'Cà phê sạch' + câu chuyện 3 ông bầu bóng đá + tinh thần thể thao.",mkt:"Câu chuyện founder + giá rẻ + đam mê bóng đá; nhượng quyền kiosk vốn thấp.",pros:["Câu chuyện + format vi mô vốn thấp → phủ nhanh."],cons:["Thiên giá rẻ, bản sắc dễ mờ; phụ thuộc câu chuyện founder."],brand:"Học <b>format vốn nhỏ + câu chuyện</b>; nhưng X Cafe đi cao cấp-ngách chứ không giá rẻ."},
+{g:"indie",name:"All Day Coffee",badge:"peer",bl:"Signature + founder + thiết kế",scale:"2 CH Hà Nội (2018) · IG ~18k · FB ~38k",pos:"Specialty rang mộc mỗi ngày, chuẩn '5 sao', tên = 'nơi đáng ở cả ngày'. Giá cao 69–89k.",mkt:"<b>Founder Khôi Te (cựu YouTuber) làm gương mặt</b>, nhận diện mạnh (cửa vòm, gạch bông, terracotta), PR earned (Ngoại trưởng Mỹ uống cà phê trứng), dùng POS.",pros:["4 biến thể cà phê trứng = signature khách gọi theo tên.","Founder-storyteller kéo brand; thiết kế nhất quán, dễ chụp.","Bao bì eco = khác biệt rẻ, chụp đẹp."],cons:["Giá cao so với địa phương; hay đông/quá tải."],brand:"<b>Peer sát nhất:</b> làm <b>bộ signature ô long đặt tên riêng</b> + chủ quán làm gương mặt + nhận diện thị giác nhất quán (màu/ly)."},
+{g:"indie",name:"Mono Coffee Lab",badge:"peer",bl:"Signature sáng tạo + workspace",scale:"~3 CH Hà Nội (2019) · specialty",pos:"'Coffee lab' third-wave, tôn robusta Việt, kiêm không gian làm việc cho dân sáng tạo.",mkt:"<b>Món signature đặt tên bắt tai</b> (Cocano, Another Amer, Siesta), không gian tối giản + cửa gỗ gập, WiFi/ổ cắm cho dwell-time.",pros:["Món signature 'chỉ có ở đây' = moat khó copy.","Thiết kế cho ngồi lâu → khách quay lại ngày thường.","Câu chuyện 'tôn robusta Việt' = bản sắc."],cons:["Giá cao cho indie; tệp khá ngách."],brand:"Học <b>đặt tên món signature sáng tạo</b> + thiết kế <b>góc ngồi lâu thoải mái</b> cho cư dân quay lại ngày thường."},
+{g:"indie",name:"Mi Ami Caffè (Miami)",badge:"peer",bl:"Sống ảo + micro-KOL",scale:"~3 điểm Hà Nội · IG ~7k",pos:"Quán 'sống ảo' phong cách vườn cổ tích Địa Trung Hải, nhắm nữ trẻ chụp ảnh.",mkt:"<b>Gần như 100% nhờ micro-KOL review + hashtag</b> (#reviewcafe #cafehanoi #sốngảo), <b>đổi décor theo mùa</b> (Noel tạo sóng check-in), nhạc acoustic.",pros:["Không gian sống ảo + décor theo mùa = UGC/check-in liên tục.","Micro-KOL địa phương chi phí thấp, chuyển đổi cao."],cons:["<b>Sản phẩm là thứ yếu</b>, menu ít đa dạng → rủi ro giữ chân.","Đông nghẹt giờ chụp ảnh."],brand:"Học <b>1 góc sống ảo đổi theo mùa + micro-KOC cư dân</b>; NHƯNG khác Mi Ami: X Cafe phải giữ <b>vị ô long ngon</b> làm lõi."},
+{g:"indie",name:"The Sipping Bar Waterfront",badge:"warn",bl:"Trải nghiệm (cảnh báo)",scale:"~2 điểm Hà Nội · viral",pos:"Quán ven hồ Thống Nhất, 'cà phê + đạp vịt' — bán TRẢI NGHIỆM/địa điểm, không phải cà phê.",mkt:"Viral nhờ <b>trải nghiệm độc (đạp vịt) + view hồ</b>, UGC review blog/TikTok, đặt bàn VR360.",pros:["Trải nghiệm độc đáo tạo viral & lý do đến.","View đẹp, nhiều góc chụp."],cons:["<b>Đồ uống bị chê dở/không ổn định, phục vụ chậm</b> → khách đến 1 lần rồi thôi.","Phụ thuộc địa điểm; giờ hẹp, đông cuối tuần."],brand:"<b>CẢNH BÁO quan trọng:</b> trải nghiệm/sống ảo kéo khách đến MỘT lần; chỉ <b>chất lượng ô long ổn định</b> mới giữ khách quay lại. Đừng đánh đổi."},
+];
+// ---- deep-dive details per brand (bung khi click) ----
+const DET={
+"Starbucks":{s:[
+ {h:"Quy mô & tài chính",li:["Toàn cầu ~40.000 cửa hàng; Mỹ ~35,5 triệu thành viên, chiếm <b>57–59% doanh số</b>.","VN ~125 cửa hàng, tăng chậm (104→127→~149 CH, 2024→2026).","Giữ ~<b>1,8 tỷ USD</b> số dư thẻ trả trước (vốn 0 lãi) + ~200 triệu USD 'breakage' mỗi năm."]},
+ {h:"Sản phẩm & giá",li:["Hero toàn cầu: Frappuccino, PSL (Pumpkin Spice Latte) mùa thu; VN có bản địa hoá trà/bánh Việt.","Giá VN <b>40.000–110.000đ</b> — cao nhất thị trường."]},
+ {h:"Marketing nổi bật",li:["App Mobile Order (~31% giao dịch Mỹ) + thẻ trả trước = khoá chân + data.","Cá nhân hoá AI 'Deep Brew' → +15–20% tỷ lệ đổi thưởng; Double Star Days dàn giờ.","Cốc theo mùa (Giáng Sinh) thành vật sưu tầm; hợp tác Starbucks × Grab tại VN.","Kết quả: thành viên chi gấp ~3×, ghé thường xuyên hơn 5,6×."]}],
+ src:[["Starbucks IR","https://investor.starbucks.com"]]},
+"Highlands Coffee":{s:[
+ {h:"Quy mô & tài chính",li:["~<b>850 cửa hàng</b> VN (2024) + 50 Philippines — dẫn đầu tuyệt đối.","EBITDA ~<b>1.050 tỷ</b>; hệ thống thu ~12–13 tỷ/ngày; ~15–16 triệu/ngày/cửa hàng."]},
+ {h:"Sản phẩm & giá",li:["Hero quốc dân: <b>Trà Sen Vàng</b>, phin sữa đá, freeze. Giá ~35.000–65.000đ."]},
+ {h:"Chiến lược",li:["<b>Bất động sản góc phố đắc địa</b> + độ phủ dày = tạo thói quen, ít cần quảng cáo.","Mô hình phục vụ tại quầy nhanh; chuyển dần sang nhượng quyền.","Chạy Zalo Mini App + thẻ tem điện ttử '9 tem → 1 phin miễn phí' (hết hạn 1–2 tháng)."]}],
+ src:[["CafeF","https://cafef.vn"]]},
+"Phúc Long":{s:[
+ {h:"Quy mô & tài chính",li:["Thành lập <b>1968 tại Bảo Lộc</b>; ~200 cửa hàng. Masan mua 85% (>270 triệu USD).","DT 2025 <b>1.891 tỷ</b> (+16,7%), lãi 195 tỷ, EBITDA 354 tỷ; biên gộp ~<b>64%</b> (cao nhất Masan)."]},
+ {h:"Sản phẩm & giá",li:["'Trà đậm vị' + vùng trà riêng (Thái Nguyên/Bảo Lộc); trà đào, trà sữa ô long. Giá 30–85k.","Đa dạng hoá đồ ăn +45% (mục tiêu ~11% doanh thu 2026)."]},
+ {h:"Phân phối — bài học kiosk",li:["Kiosk trong WinMart <b>THẤT BẠI</b>: đỉnh ~1.000 điểm nhưng EBITDA −134 tỷ → đóng, tốn 42 tỷ dọn.","Pivot về flagship (biên tốt hơn); delivery ~33% doanh thu."]},
+ {h:"Marketing 2025",li:["Tái định vị 8/2025 (đổi logo sau ~58 năm, hướng Gen Z); thuê cựu CEO Starbucks VN Patricia Marques.","Ra 'Phúc Long Rewards' trên Zalo; thông điệp 'đổi mới bằng quay về nguồn cội'."]}],
+ src:[["Masan","https://www.masangroup.com"],["VietnamBiz","https://vietnambiz.vn"]]},
+"Trung Nguyên Legend":{s:[
+ {h:"Quy mô",li:["1996 tại Buôn Ma Thuột; ~<b>660 cửa hàng</b> (548 E-Coffee + 106 Legend); G7 xuất 80+ nước.","DT tập đoàn 6.172 tỷ (2022); China mới 26/1.000 CH mục tiêu."]},
+ {h:"Sản phẩm",li:["G7 (ra 2003), dòng Sáng Tạo 1–8, Legend Capsule, cà phê chồn (Weasel ~68tr/kg / Legendee)."]},
+ {h:"Chiến dịch huyền thoại",li:["<b>G7 blind-test đấu Nescafé</b> tại Dinh Thống Nhất (35.000 người, tự công bố '89% chọn G7' — Nielsen bác).","<b>'Hành trình từ trái tim'</b>: đoàn siêu xe tặng sách (500 tỷ, 5 triệu cuốn).","Rebrand 'Legend' 2018 = 'cà phê năng lượng – cà phê đổi đời'; founder 'Qua' ẩn tu 49 ngày."]},
+ {h:"Rủi ro",li:["Ly hôn 60/40 (~7.900 tỷ) làm hệ thống 'gần tê liệt' — LN 2019 sụt còn ~90 tỷ.","Nhượng quyền ồ ạt thời đầu → mất kiểm soát chất lượng."]}]},
+"The Coffee House":{s:[
+ {h:"Quy mô & sụp đổ",li:["Đỉnh ~150–180 CH (2019–21) → còn ~<b>78 CH</b> (2025).","DT standalone đỉnh 862 tỷ (2019) → 700 tỷ (2023); lỗ luỹ kế ~800 tỷ–1,17 nghìn tỷ.","Bán cho Golden Gate <b>240,6 tỷ</b> (−75% so định giá 1.171 tỷ năm 2021); 4 đời CEO."]},
+ {h:"Canh bạc công nghệ",li:["App tự xây: 25 kỹ sư, 1,8 triệu user, ~50% giao dịch.","Ban đầu từ chối Grab/Now để giữ data → sau phải quay lại các sàn.","Mua Cầu Đất Farm 33ha (2018) rồi bán lại (2021)."]},
+ {h:"Vì sao thất bại",li:["Đốt tiền tech nhưng <b>bỏ bê sản phẩm/trải nghiệm</b> (ly thuỷ tinh→nhựa, phục vụ tận bàn→chuông rung).","App không phải 'hào' bền khi ai cũng số hoá; bản sắc nhạt sau khi founder rời đi.","Golden Gate era: đổi menu (coffee >50%, thêm pizza/pasta) nhưng vẫn lỗ 73,7 tỷ."]}]},
+"Katinat":{s:[
+ {h:"Quy mô",li:["2016; 10 CH (2021) → 73 (2023) → 93 (2024) → ~120 (2026).","DT 300 tỷ (2022, +403%), 470 tỷ (2023); vượt Starbucks về độ bàn tán MXH (2023)."]},
+ {h:"Vũ khí: ly sưu tầm",li:["Ly cầu vồng (2022, xếp hàng 2–3h); ly đổi màu 'vườn' (2023).","'Ly Phép Màu' hologram (2025): 1 post đạt <b>555.000 share</b> + collab Fujifilm.","Photobooth khổng lồ theo lịch lễ; kênh chính Facebook + TikTok."]},
+ {h:"Scandal (bài học tránh)",li:["'Trích 1.000đ/ly' cứu trợ bão Yagi (9/2024) → <b>100.000+ phản ứng tiêu cực/24h</b>, bị tẩy chay → chuyển sang tặng thẳng 1 tỷ.","Nhân viên ghi 'giảm an tây' theo drama (11/2024) → chỉ trích tiếp."]}]},
+"Phê La":{s:[
+ {h:"Quy mô",li:["3/2021; 20 CH (2023) → 31 (9/2024) → ~50 (2025), mục tiêu 100.","DT <b>300 tỷ / lãi 57 tỷ</b> (2023); vào top-5 uy tín thay The Coffee House.","Chung chủ (D1 Concepts) với Katinat."]},
+ {h:"Sản phẩm & giá",li:["Hero: <b>Ô long nhài sữa</b>; ~20 món ô long; pha Syphon, trân châu thủ công (quế/vani).","Line 2025 dễ tiếp cận (sữa chua bòng bưởi); hộp quà ô long. Giá 39–83k."]},
+ {h:"Marketing đỉnh cao",li:["'Nốt Hương Đặc Sản': đặt gà trống/rơm rạ cạnh ly → kể chuyện nông sản.","<b>'Ly vẽ nguệch ngoạc' (UGC)</b>: 300+ bài, <b>2 triệu tương tác trong 1 tuần</b>, ~0đ.","Workshop 'Phê Cupping' nếm trà; không gian 'cắm trại chill' Đà Lạt; 'Công ty giải trí Phê La'."]}],
+ src:[["CukCuk","https://www.cukcuk.vn/36941/chien-luoc-marketing-cua-phe-la/"]]},
+"Gong Cha":{s:[
+ {h:"Quy mô & unit economics",li:["VN từ 2014 (Golden Trust); ~37 CH (2018); ~50% own / 50% nhượng quyền chọn lọc.","Build 4–6 tỷ/CH; biên ròng chỉ 10–15%; hoà vốn ~1,5 năm; tăng ~20%/năm."]},
+ {h:"Sản phẩm",li:["Hero: <b>Earl Grey (Bá Tước) milk tea</b>, Hokkaido; 3 loại trân châu; tuỳ biến đầy đủ. Giá 55–65k."]},
+ {h:"Marketing",li:["Ít quảng cáo, tín hiệu cao: KOL A-list (Mỹ Tâm); quà sưu tầm limited dịp 30/4–1/5.","Từ chối mở nhanh/nhượng quyền ẩu, thu hồi quyền nếu can thiệp công thức."]}]},
+"TocoToco":{s:[
+ {h:"Quy mô",li:["~400–600 CH, ~70% nhượng quyền (0đ phí, đầu tư từ ~365tr).","DT 380 tỷ (2023, <b>−17%</b>) — kẹt giữa Mixue rẻ và newcomer cao cấp."]},
+ {h:"Sản phẩm & marketing",li:["Nguyên liệu Việt (Mộc Châu, Nghệ An); Panda tea, 'Ba anh em'. Giá 30–50k.","MoMo + sàn giao hàng; đồng giá 28k thứ 5; <b>đua giá theo Mixue</b> (kem 10k→8k)."]}]},
+"Cộng Cà Phê":{s:[
+ {h:"Quy mô",li:["2007; ~60–80 CH VN + Hàn Quốc (~7–14), Malaysia, Canada."]},
+ {h:"Bản sắc & sản phẩm",li:["Không gian 'bảo tàng bao cấp' (radio, xe đạp Phượng Hoàng) — <b>chính là quảng cáo</b>.","Hero: <b>cà phê cốt dừa</b> (bán cả bản retail); món bao cấp (mì tôm, đỗ đen)."]},
+ {h:"Kênh",li:["<b>Bỏ app riêng → Zalo OA (7/2024)</b> — tiết kiệm, đúng hướng.","Xuất khẩu bán giá cao (định vị premium ở nước ngoài)."]}]},
+"Mixue":{s:[
+ {h:"Quy mô khổng lồ",li:["1997 (TQ); ~<b>60.000 cửa hàng</b> toàn cầu (vượt Starbucks & McDonald's); ~1.300 CH VN.","VN DT 1.260 tỷ (2023, +160%), lãi 204 tỷ; IPO Hồng Kông 3/2025 (oversubscribe 5.125×)."]},
+ {h:"Mô hình (không copy được)",li:["<b>Lãi từ bán nguyên liệu/thiết bị cho franchisee</b> (5 nhà máy + cold-chain), KHÔNG từ quán.","Phí nhượng quyền ~70tr, build ~1 tỷ; siết khoảng cách 500m → 200m."]},
+ {h:"Marketing & khủng hoảng",li:["Mascot 'Snow King' + jingle viral TikTok = UGC khổng lồ ~0đ.","9/2023 phá giá 25% bán lẻ nhưng chỉ giảm 8–10% giá nguyên liệu → <b>40 franchisee biểu tình</b>.","H1/2025 đóng 162 CH quốc tế (VN & Indonesia nặng nhất)."]}]},
+"Tiger Sugar":{s:[
+ {h:"Vòng đời hype",li:["2017 (Đài Trung); VN 8/2018, đỉnh ~41 CH → nay còn lác đác.","Trend đường đen do The Alley khơi mào; qua mốt → lỗ, rút âm thầm (giống Ding Tea −35%)."]},
+ {h:"Sản phẩm & marketing",li:["1 hero: đường đen + trân châu + kem cheese, 'vân hổ' đẹp để chụp.","Hype Instagram + BOGO/giảm giá qua sàn — không có lợi thế chi phí/chuỗi cung ứng."]}]},
+"Cà Phê Muối Chú Long":{s:[
+ {h:"Câu chuyện bùng nổ",li:["2/2023, <b>10 triệu vốn</b> xe đẩy → <b>44 cửa hàng</b> trong ~2 năm.","Ngày 1: 30 ly → sau 3 ngày TikTok chú ý: <b>500 ly/ngày</b>."]},
+ {h:"Bài học",li:["Câu chuyện 'U60 khởi nghiệp' thật, chạm cảm xúc → UGC miễn phí, chuyển đổi cao. Giá 15k.","Từ chối nhượng quyền để giữ chất; bị nhái ('Chú Long giả') → phải kiện. <b>Đăng ký nhãn hiệu sớm.</b>"]}]},
+"Ông Bầu":{s:[
+ {h:"Định vị & mô hình",li:["Hậu thuẫn 3 'bầu' bóng đá (HAGL/Đồng Tâm/Nutifood); định vị <b>'cà phê sạch' + câu chuyện bóng đá</b>.","3 trụ: cà phê sạch + giá rẻ + đam mê thể thao."]},
+ {h:"Mở rộng",li:["Nhượng quyền <b>vi mô vốn thấp</b> (~60tr, kiosk <100tr), miễn phí phí NQ năm đầu → phủ nhanh.","Tham vọng chuỗi lớn ĐNA (thực thi chưa rõ)."]},
+ {h:"→ Áp dụng cho X Cafe",li:["Học <b>format vốn nhỏ + câu chuyện thương hiệu</b> làm điểm tựa.","Nhưng X Cafe đi hướng <b>cao cấp-ngách ô long</b>, KHÔNG đua giá rẻ."]}]},
+"All Day Coffee":{s:[
+ {h:"Định vị",li:["Specialty châu Âu 'chuẩn 5 sao' ngay trung tâm Hà Nội; tên = 'nơi đáng ở cả ngày'.","Một trong những brand HN đầu (2018) rang mộc mỗi ngày; founder mê Starbucks."]},
+ {h:"Sản phẩm & giá",li:["Signature <b>cà phê trứng 4 biến thể</b> (truyền thống/muối/đá/dừa), cà phê cốt dừa, affogato, cold brew ~85k.","Giá cao <b>69–89k</b>, biện minh bằng chất lượng + thiết kế + dịch vụ; bao bì eco (ống hút/ly giấy)."]},
+ {h:"Không gian (nhận diện)",li:["Nhận diện nhất quán: <b>cửa vòm đặc trưng</b>, gạch bông, gỗ, tông terracotta/nâu, đèn vàng ấm, góc kệ sách.","Cơ sở Hàng Bún là toà góc di sản cải tạo — rất 'Instagrammable'."]},
+ {h:"Marketing & quy mô",li:["2 CH Hà Nội (2018, 2019); IG ~18k, FB ~38k; dùng POS.","<b>Founder Khôi Te (cựu YouTuber)</b> làm gương mặt cá nhân → engine kể chuyện; earned media: Ngoại trưởng Mỹ Blinken uống cà phê trứng."]},
+ {h:"→ Áp dụng cho X Cafe",li:["Làm <b>bộ signature ô long đặt tên riêng</b> + <b>nhận diện thị giác nhất quán</b> (màu/cửa/ly) để dễ chụp & nhớ.","Chủ quán làm gương mặt kể chuyện; bao bì eco = khác biệt rẻ, chụp đẹp."]}],
+ src:[["POS","https://pos.vn/thuong-hieu-all-day-coffee/"]]},
+"Mono Coffee Lab":{s:[
+ {h:"Định vị",li:["'Coffee lab' third-wave (từ 2019, ~3 CH Hà Nội); pha thủ công + không gian làm việc cho dân sáng tạo.","Bản sắc: <b>tôn vinh robusta Việt</b>, đưa vào đồ uống sáng tạo — câu chuyện khác biệt."]},
+ {h:"Sản phẩm & giá",li:["3 nhánh: phin Việt, espresso máy, pour-over + cold brew.","Signature đặt tên bắt tai: <b>Cocano</b> (espresso + nước dừa), <b>Another Amer</b> (Americano + kem muối), <b>Siesta</b> (espresso + sữa + earl grey). Giá 30–75k."]},
+ {h:"Không gian & tệp khách",li:["Tối giản, tường texture, <b>3 dãy cửa gỗ gập</b> mở ra vỉa hè, gác lửng work-loft, WiFi/ổ cắm nhiều.","Thiết kế cho <b>ngồi lâu</b> → khách quay lại ngày thường (dân làm việc/sáng tạo)."]},
+ {h:"→ Áp dụng cho X Cafe",li:["Đặt tên món ô long signature sáng tạo (kiểu Cocano/Siesta) khách gọi theo tên.","Bố trí <b>góc ngồi lâu thoải mái</b> (WiFi/ổ cắm) cho cư dân Khu Đô Thị X quay lại ngày thường."]}]},
+"Mi Ami Caffè (Miami)":{s:[
+ {h:"Định vị",li:["~3 điểm Hà Nội (flagship Ngoại Giao Đoàn); IG ~7k. Quán 'sống ảo' phong cách <b>vườn cổ tích Địa Trung Hải / Hà Nội xưa</b>.","Nhắm nữ trẻ / 'nàng thơ' chụp ảnh; sản phẩm (cà phê, trà trái cây, bánh) là thứ yếu. Giá 40–70k."]},
+ {h:"Marketing (điểm mạnh copy được)",li:["Gần như 100% nhờ <b>micro-KOL/KOC review + hashtag</b> (#reviewcafe #cafehanoi #cafehanoidep #sốngảo #xuhuong) trên TikTok/IG.","Reviewer HN tiêu biểu: @habunbun, @chillwithdu, @lthivanh…","<b>Đổi décor theo mùa</b> (Noel hoành tráng) tạo sóng check-in; nhạc acoustic live."]},
+ {h:"Điểm yếu (cảnh báo)",li:["Menu ít đa dạng, sản phẩm thứ yếu → rủi ro giữ chân; đông nghẹt sau ~9h sáng (giờ chụp)."]},
+ {h:"→ Áp dụng cho X Cafe",li:["Dựng <b>1 góc sống ảo đổi theo mùa</b> + hợp tác <b>micro-KOC cư dân Khu Đô Thị X</b> (đổi bằng sản phẩm / 500k–1tr/video).","KHÁC Mi Ami: X Cafe phải giữ <b>vị ô long ngon</b> làm lõi, không để sản phẩm thành thứ yếu."]}]},
+"The Sipping Bar Waterfront":{s:[
+ {h:"Định vị",li:["~2 điểm Hà Nội; quán ven hồ Thống Nhất — <b>'cà phê + đạp vịt'</b> (đạp vịt trên hồ), bán TRẢI NGHIỆM/địa điểm, không phải cà phê.","Nhà nổi bê tông/thép, view hồ, ban công tầng 2; đặt bàn VR360 (YooLife)."]},
+ {h:"Sản phẩm & giá",li:["Menu rộng (cà phê, trà, trà sữa) + bánh; signature Matcha Latte, Alpenliebe (best-seller), Black Forest. Giá 40–60k."]},
+ {h:"⚠️ Cảnh báo quan trọng",li:["Viral nhờ trải nghiệm độc + view hồ, UGC blog/TikTok.","NHƯNG bị chê nhiều: <b>đồ uống dở/không ổn định, ít lựa chọn, phục vụ chậm, WiFi yếu, ồn, đông cuối tuần, phải trả vé công viên + gửi xe</b>."]},
+ {h:"→ Bài học cho X Cafe",li:["Trải nghiệm/sống ảo kéo khách đến MỘT lần; chỉ <b>chất lượng ô long ổn định</b> mới giữ khách quay lại.","Đừng đánh đổi vị & tốc độ phục vụ để chạy theo 'vibe'."]}]}
+};
+const $=s=>document.querySelector(s);
+const HIDE=new Set(["The Coffee House","TocoToco","Mixue","Tiger Sugar"]); // mô hình không phù hợp với quán lẻ
+const badgeLabel={win:["win","🏆 Nên học"],warn:["warn","⚠️ Học có chọn lọc"],avoid:["avoid","⛔ Nên tránh"],peer:["peer","★ Peer cùng quy mô"]};
+function render(){
+ $('#patterns').innerHTML=P.map((p,i)=>`<div class="pat"><h4>${i+1}. ${p[0]}</h4><p>${p[1]}</p></div>`).join('');
+ const sb=$('#specbar');const zone=`<div class="zone" style="left:78%;width:12%"></div>`;
+ const dots=SPEC.map((d,i)=>{const up=i%2===0;return `<div class="specdot" style="left:${d[1]}%"></div><div class="speclab" style="left:${d[1]}%;${up?'top:-22px':'top:16px'}">${d[0]}</div>`;}).join('');
+ sb.innerHTML=zone+dots+`<div class="specdot brand" style="left:88%"></div><div class="speclab" style="left:88%;top:-40px;color:var(--gold);font-weight:800;font-size:12px">X CAFE ▾</div>`;
+ const rows=B.filter(b=>!HIDE.has(b.name)).map(b=>`<tr><td>${b.name}</td><td>${b.g==='big'?'Lớn':b.g==='mid'?'Vừa':b.g==='indie'?'Indie':'Nổi tiếng'}</td><td>${b.bl}</td><td>${badgeLabel[b.badge][1]}</td><td>${b.scale}</td></tr>`).join('');
+ $('#cmp').innerHTML=`<thead><tr><th>Thương hiệu</th><th>Nhóm</th><th>Chiến lược lõi</th><th>Với X Cafe</th><th>Quy mô</th></tr></thead><tbody>${rows}</tbody>`;
+ const detHtml=b=>{const d=DET[b.name];if(!d)return '';
+   const secs=(d.s||[]).map(s=>`<div class="dsec"><h6>${s.h}</h6><ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+   const src=d.src?`<div class="dsrc">Nguồn: ${d.src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</div>`:'';
+   return `<div class="detail" hidden>${secs}${src}</div>`;};
+ const card=b=>{const bl=badgeLabel[b.badge];const has=!!DET[b.name];return `<div class="card ${b.badge}">
+   <div class="chead${has?' toggle':''}"${has?' role="button" tabindex="0" aria-expanded="false"':''}><h3>${has?'<span class="chev">▸</span>':''}${b.name}${has?'<span class="hint">chi tiết</span>':''}</h3><span class="scale">${b.scale}</span></div>
+   <div class="badges"><span class="b ${bl[0]}">${bl[1]}</span><span class="b">${b.bl}</span></div>
+   <div class="pos"><b>Định vị:</b> ${b.pos}</div>
+   <div class="mkt"><b>Marketing:</b> ${b.mkt}</div>
+   <div class="pc"><div class="pros"><h5>✔ Ưu điểm</h5><ul>${b.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="cons"><h5>✘ Nhược điểm</h5><ul>${b.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <div class="brand"><b>→ Bài học X Cafe:</b> ${b.brand}</div>${detHtml(b)}</div>`;};
+ const keep=g=>B.filter(b=>b.g===g&&!HIDE.has(b.name)).map(card).join('');
+ $('#big').innerHTML=keep('big');
+ $('#mid').innerHTML=keep('mid');
+ $('#famous').innerHTML=keep('famous');
+ $('#indie').innerHTML=keep('indie');
+ $('#foot').innerHTML='Nguồn: tổng hợp đa nguồn — CafeF, CafeBiz, VietnamBiz, ZNews, Tuổi Trẻ, Momentum Works, trang chính thức các brand, POS, và các blog review (cho quán indie). Một số số liệu quy mô/tài chính khác nhau theo nguồn & thời điểm — mang tính tham khảo. "The Shipping Bar" = The Sipping Bar Waterfront; "Miami" = Mi Ami Caffè. Lập riêng cho quán X Cafe (ô long · Khu Đô Thị X), 2026.';
+ // click-to-expand chi tiết
+ document.querySelectorAll('.chead.toggle').forEach(t=>{
+   const toggle=()=>{const card=t.closest('.card');const d=card.querySelector('.detail');if(!d)return;
+     const open=d.hasAttribute('hidden');
+     if(open){d.removeAttribute('hidden');t.setAttribute('aria-expanded','true');card.classList.add('open');}
+     else{d.setAttribute('hidden','');t.setAttribute('aria-expanded','false');card.classList.remove('open');}};
+   t.addEventListener('click',toggle);
+   t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+ });
+}
+$('#themeBtn').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',c==='dark'?'light':'dark');});
+render();
+</script>
+
+</body>
+</html>

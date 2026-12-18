@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Từ quán trà đến chuỗi — X Cafe</title>
+</head>
+<body>
+<style>
+:root{
+  --bg:#f0ece2; --panel:#faf8f2; --panel-2:#f5f2ea; --ink:#211f1b; --muted:#6c6559; --faint:#9a9184;
+  --line:#e4ddce; --line-strong:#d6cdba; --brand:#12674f; --accent:#bd6f26;
+  --s1:#0E7A5B; --s2:#C8792E; --s3:#2C68A8; --up:#12674f; --down:#b0463a;
+  --shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+    --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+    --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+  --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+  --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 90px;}
+
+/* ---- shared top nav ---- */
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;gap:2px;align-items:center;flex-wrap:nowrap;
+  overflow-x:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 14px;}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);
+  text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+
+/* ---- masthead ---- */
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:26px 0 4px;}
+.mast .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+  background:radial-gradient(120% 120% at 30% 20%,var(--accent),var(--brand));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;box-shadow:var(--shadow);}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;}
+.mast h1{margin:2px 0 0;font-size:31px;font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.2;}
+.mast .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:62ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.rule{height:1px;background:var(--line);margin:22px 0 26px;}
+
+/* ---- table of contents ---- */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 34px;}
+.toc h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
+.toc ol{margin:0;padding-left:18px;columns:2;column-gap:28px;font-size:13.6px;}
+.toc li{margin:0 0 6px;break-inside:avoid;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;}
+.toc a:hover{border-bottom-color:var(--brand);color:var(--brand);}
+@media(max-width:700px){.toc ol{columns:1}}
+
+/* ---- section headers ---- */
+.part{margin:52px 0 6px;padding-top:8px;border-top:2px solid var(--brand);}
+.part .n{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-weight:800;}
+.part h2{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.015em;text-wrap:balance;}
+.part p.lede{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:70ch;}
+h3{font-size:17.5px;margin:32px 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;}
+h4{font-size:14.5px;margin:22px 0 8px;font-weight:700;color:var(--brand);}
+p{margin:0 0 13px;max-width:74ch;}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:74ch;}
+li{margin:0 0 7px;}
+strong{font-weight:700;}
+em{color:var(--muted);}
+
+/* ---- theory callout ---- */
+.theory{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0 22px;}
+.theory .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s3);font-weight:800;}
+.theory h4{margin:5px 0 8px;color:var(--ink);font-size:15px;}
+.theory p:last-child{margin-bottom:0;}
+.theory .src{font-size:12px;color:var(--faint);margin-top:9px;font-style:italic;}
+
+/* ---- data callout ---- */
+.data{background:color-mix(in srgb,var(--s1) 8%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--s1);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.data .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s1);font-weight:800;}
+.data p:last-child{margin-bottom:0;}
+
+/* ---- warning ---- */
+.warn{background:color-mix(in srgb,var(--down) 7%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--down);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.warn .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--down);font-weight:800;}
+.warn p:last-child{margin-bottom:0;}
+
+/* ---- formula ---- */
+.formula{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;line-height:1.75;overflow-x:auto;}
+.formula b{color:var(--brand);}
+.formula .cmt{color:var(--faint);}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);}
+table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px;}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--panel-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.good{color:var(--up);font-weight:700;}
+.bad{color:var(--down);font-weight:700;}
+
+/* ---- stage cards ---- */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:22px 0;box-shadow:var(--shadow);border-top:3px solid var(--s1);}
+.stage.s2{border-top-color:var(--s2);} .stage.s3{border-top-color:var(--s3);}
+.stage.s4{border-top-color:var(--accent);} .stage.s5{border-top-color:var(--brand);}
+.stage .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.stage .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--s1);color:#fff;padding:4px 10px;border-radius:999px;flex:0 0 auto;}
+.stage.s2 .badge{background:var(--s2)} .stage.s3 .badge{background:var(--s3)}
+.stage.s4 .badge{background:var(--accent)} .stage.s5 .badge{background:var(--brand)}
+.stage h3{margin:0;font-size:19px;}
+.stage .when{font-size:12.5px;color:var(--faint);font-weight:600;}
+.stage .goal{font-size:14.5px;color:var(--muted);margin:6px 0 16px;}
+
+/* ---- gate ---- */
+.gate{background:var(--panel-2);border:1px dashed var(--line-strong);border-radius:10px;padding:14px 17px;margin:16px 0;}
+.gate .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800;}
+.gate ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;}
+
+/* ---- checklist ---- */
+.check{list-style:none;padding-left:0;}
+.check li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14px;}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;
+  border:1.5px solid var(--line-strong);border-radius:4px;background:var(--bg);}
+
+/* ---- KPI grid ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 24px;}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700;}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.02em;}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:2px;}
+
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:12px;line-height:1.75;}
+.foot a{color:var(--muted);}
+</style>
+
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+
+  <div class="mast">
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div class="logo serif">X</div>
+      <div>
+        <div class="eyebrow">Sổ tay vận hành &amp; phát triển</div>
+        <h1 class="serif">Từ quán trà đến chuỗi</h1>
+        <p class="sub">Lộ trình phát triển X Cafe — 5 giai đoạn, mỗi giai đoạn có nền lý thuyết,
+          cổng kiểm tra bằng số, việc phải làm và bẫy thường gặp. Toàn bộ số liệu nền lấy từ
+          <strong>70.480 hoá đơn thật</strong> trong 765 ngày bán của quán.</p>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="toc">
+    <h2>Nội dung</h2>
+    <ol>
+      <li><a href="#huongdan">Cách dùng sổ tay này</a></li>
+      <li><a href="#chandoan">Phần I — Chẩn đoán: quán đang ở đâu?</a></li>
+      <li><a href="#phathien">5 phát hiện quyết định từ dữ liệu</a></li>
+      <li><a href="#lythuyet">Phần II — Bảy nền lý thuyết cần nắm</a></li>
+      <li><a href="#lotrinh">Phần III — Lộ trình 5 giai đoạn</a></li>
+      <li><a href="#gd1">GĐ 1 — Chuẩn hoá một quán</a></li>
+      <li><a href="#gd2">GĐ 2 — Chứng minh mô hình lặp lại</a></li>
+      <li><a href="#gd3">GĐ 3 — Cụm 3–10 quán</a></li>
+      <li><a href="#gd4">GĐ 4 — Chuỗi 10–30 quán</a></li>
+      <li><a href="#gd5">GĐ 5 — Nhân rộng &amp; nhượng quyền</a></li>
+      <li><a href="#congthuc">Phần IV — Công thức &amp; mẫu tính</a></li>
+      <li><a href="#chiso">Phần V — Bộ chỉ số theo dõi</a></li>
+      <li><a href="#thuatngu">Phụ lục — Thuật ngữ &amp; nguồn</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= HƯỚNG DẪN ================= -->
+  <section id="huongdan">
+    <div class="part"><div class="n">Mở đầu</div><h2>Cách dùng sổ tay này</h2>
+      <p class="lede">Đọc một lần từ đầu đến cuối để hiểu bức tranh. Sau đó chỉ mở đúng giai đoạn
+        bạn đang đứng, và làm hết checklist trước khi bước sang giai đoạn kế.</p>
+    </div>
+
+    <p>Sổ tay được viết theo ba lớp, lặp lại ở mọi phần:</p>
+    <ol>
+      <li><strong>Lý thuyết nền</strong> — vì sao việc này đúng, dựa trên mô hình quản trị đã được kiểm chứng.
+        Bạn cần hiểu nguyên nhân, nếu không sẽ áp dụng máy móc và sai bối cảnh.</li>
+      <li><strong>Số liệu thật của quán</strong> — lý thuyết được quy về con số cụ thể của X Cafe,
+        không phải ví dụ chung chung.</li>
+      <li><strong>Việc phải làm</strong> — checklist thao tác được, và <strong>cổng ra</strong>
+        (exit gate): các con số phải đạt trước khi được phép sang giai đoạn sau.</li>
+    </ol>
+
+    <div class="warn">
+      <div class="tag">Nguyên tắc số một</div>
+      <p><strong>Không được nhảy cóc giai đoạn.</strong> Phần lớn chuỗi F&amp;B Việt Nam chết ở quán
+        thứ 2–5, không phải quán đầu tiên. Lý do gần như luôn giống nhau: mở quán mới khi quán gốc
+        chưa chạy được nếu thiếu chủ. Cổng ra của mỗi giai đoạn tồn tại để chặn đúng sai lầm đó.</p>
+    </div>
+  </section>
+
+  <!-- ================= PHẦN I — CHẨN ĐOÁN ================= -->
+  <section id="chandoan">
+    <div class="part"><div class="n">Phần I</div><h2>Chẩn đoán — quán đang ở đâu?</h2>
+      <p class="lede">Không thể lập lộ trình nếu không biết điểm xuất phát. Đây là ảnh chụp
+        hiện trạng, tính từ toàn bộ hoá đơn POS chứ không phải ước lượng.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">Doanh thu luỹ kế</div><div class="v">6,28 tỷ</div><div class="d">765 ngày bán</div></div>
+      <div class="kpi"><div class="k">Doanh thu / ngày</div><div class="v">8,21 tr</div><div class="d">trung bình toàn kỳ</div></div>
+      <div class="kpi"><div class="k">Số hoá đơn</div><div class="v">70.480</div><div class="d">~92 hđ/ngày</div></div>
+      <div class="kpi"><div class="k">Giá trị / hoá đơn</div><div class="v">89.064 ₫</div><div class="d">2,14 món/hđ</div></div>
+      <div class="kpi"><div class="k">Biên gộp</div><div class="v good">65,4%</div><div class="d">giá vốn 34,6%</div></div>
+      <div class="kpi"><div class="k">Biên ròng</div><div class="v good">27,5%</div><div class="d">gần đây 34–43%</div></div>
+      <div class="kpi"><div class="k">Không tiền mặt</div><div class="v">71,8%</div><div class="d">chủ yếu chuyển khoản</div></div>
+      <div class="kpi"><div class="k">Số món trên menu</div><div class="v">82</div><div class="d">có dữ liệu giá vốn</div></div>
+    </div>
+
+    <h3>Cấu trúc chi phí thật</h3>
+    <p>Đây là phần quan trọng nhất để hiểu vì sao quán có lãi, và điều gì sẽ vỡ khi nhân bản.
+      Số liệu luỹ kế toàn kỳ:</p>
+
+    <div class="tw"><table>
+      <thead><tr><th>Khoản mục</th><th class="num">Luỹ kế 27 tháng (₫)</th><th class="num">~ / tháng</th><th class="num">% doanh thu</th><th>Bản chất</th></tr></thead>
+      <tbody>
+        <tr><td>Doanh thu</td><td class="num">6.277.452.500</td><td class="num">232,5 tr</td><td class="num">100%</td><td>—</td></tr>
+        <tr><td>Giá vốn nguyên liệu</td><td class="num">2.172.452.271</td><td class="num">80,5 tr</td><td class="num">34,6%</td><td>Biến đổi</td></tr>
+        <tr><td><strong>Lợi nhuận gộp</strong></td><td class="num"><strong>4.105.000.229</strong></td><td class="num">152,0 tr</td><td class="num good">65,4%</td><td>—</td></tr>
+        <tr><td>Chi phí vận hành</td><td class="num">1.772.627.000</td><td class="num">65,7 tr</td><td class="num">28,2%</td><td>Hỗn hợp</td></tr>
+        <tr><td>Công cụ dụng cụ &amp; đầu tư</td><td class="num">607.000.000</td><td class="num">22,5 tr</td><td class="num">9,7%</td><td>Đầu tư</td></tr>
+        <tr><td><strong>Lợi nhuận ròng</strong></td><td class="num"><strong>1.725.373.229</strong></td><td class="num">63,9 tr</td><td class="num good">27,5%</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Chi phí vận hành gồm những gì</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Khoản mục</th><th class="num">Luỹ kế (₫)</th><th class="num">~ / tháng</th><th class="num">% doanh thu</th><th>Bản chất</th></tr></thead>
+      <tbody>
+        <tr><td>Lương nhân viên</td><td class="num">673.500.000</td><td class="num">24,9 tr</td><td class="num">10,7%</td><td>Bán cố định</td></tr>
+        <tr><td>Thuê mặt bằng</td><td class="num">642.590.000</td><td class="num">23,8 tr</td><td class="num">10,2%</td><td><strong>Cố định</strong></td></tr>
+        <tr><td>Điện</td><td class="num">234.100.000</td><td class="num">8,7 tr</td><td class="num">3,7%</td><td>Bán biến đổi</td></tr>
+        <tr><td>Thuế</td><td class="num">100.077.000</td><td class="num">3,7 tr</td><td class="num">1,6%</td><td>Biến đổi</td></tr>
+        <tr><td>Chi phí khác</td><td class="num">46.669.000</td><td class="num">1,7 tr</td><td class="num">0,7%</td><td>Hỗn hợp</td></tr>
+        <tr><td>Đầu tư mở rộng</td><td class="num">37.200.000</td><td class="num">1,4 tr</td><td class="num">0,6%</td><td>Đầu tư</td></tr>
+        <tr><td>Công cụ dụng cụ</td><td class="num">15.840.000</td><td class="num">0,6 tr</td><td class="num">0,3%</td><td>Đầu tư</td></tr>
+        <tr><td>Internet</td><td class="num">11.700.000</td><td class="num">0,5 tr</td><td class="num">0,2%</td><td>Cố định</td></tr>
+        <tr><td>Nguyên liệu phụ</td><td class="num">9.451.000</td><td class="num">0,4 tr</td><td class="num">0,2%</td><td>Biến đổi</td></tr>
+        <tr><td>Sửa chữa</td><td class="num">1.050.000</td><td class="num">0,04 tr</td><td class="num">0,02%</td><td>Bất thường</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:12.5px;color:var(--faint);margin:-8px 0 22px">
+      Bảng này lấy từ sổ quỹ chi tiền, tổng 1.772.177.000 ₫ — lệch 450.000 ₫ (0,03%) so với
+      chi phí vận hành trong báo cáo P&amp;L do khác thời điểm ghi nhận. Không ảnh hưởng tới kết luận.</p>
+
+    <div class="data">
+      <div class="tag">Đọc con số này thế nào</div>
+      <p><strong>Lương + mặt bằng = 20,8% doanh thu và gần như cố định.</strong> Đây là đòn bẩy vận hành
+        (operating leverage): mỗi đồng doanh thu tăng thêm trên cùng mặt bằng đó gần như rơi thẳng
+        vào lợi nhuận. Ngược lại, khi doanh thu giảm, lợi nhuận giảm nhanh gấp nhiều lần.
+        Toàn bộ chiến lược tăng trưởng ở GĐ 1 xoay quanh đúng một câu: <em>bán thêm trên chính
+        mặt bằng đang thuê, trước khi thuê mặt bằng thứ hai.</em></p>
+    </div>
+
+    <h3>Xu hướng 6 tháng gần nhất</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Tháng</th><th class="num">Doanh thu</th><th class="num">Giá vốn %</th><th class="num">Chi phí VH</th><th class="num">Lợi nhuận</th><th class="num">Biên ròng</th></tr></thead>
+      <tbody>
+        <tr><td>2026-03</td><td class="num">301.869.000</td><td class="num">34,6%</td><td class="num">93.737.000</td><td class="num">102.526.317</td><td class="num">34,0%</td></tr>
+        <tr><td>2026-04</td><td class="num">263.699.000</td><td class="num">33,5%</td><td class="num">75.874.000</td><td class="num">98.625.689</td><td class="num">37,4%</td></tr>
+        <tr><td>2026-05</td><td class="num">256.295.000</td><td class="num">33,6%</td><td class="num">81.452.000</td><td class="num">87.788.080</td><td class="num">34,2%</td></tr>
+        <tr><td>2026-06</td><td class="num">247.600.000</td><td class="num">33,5%</td><td class="num">73.952.000</td><td class="num">89.620.162</td><td class="num">36,2%</td></tr>
+        <tr><td>2026-07</td><td class="num">243.265.000</td><td class="num">33,5%</td><td class="num">56.511.000</td><td class="num">104.267.408</td><td class="num good">42,9%</td></tr>
+        <tr><td>2026-08 <em>(chưa hết tháng)</em></td><td class="num">218.620.000</td><td class="num">33,4%</td><td class="num">56.788.000</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="warn">
+      <div class="tag">Tín hiệu cần xử lý ngay</div>
+      <p><strong>Doanh thu đang đi xuống 5 tháng liên tiếp: 302 → 264 → 256 → 248 → 243 triệu.</strong>
+        Giá vốn giữ rất ổn định ở 33,5% — nghĩa là vấn đề <em>không nằm ở bếp hay công thức</em>,
+        mà ở lượng khách hoặc giá trị mỗi hoá đơn. Biên ròng vẫn đẹp (34–43%) chỉ vì chi phí vận hành
+        cũng được cắt xuống. Đây là mô hình đang <em>co lại để giữ lãi</em>, không phải đang tăng trưởng.
+        <strong>Không được mở quán thứ hai khi đường doanh thu còn dốc xuống.</strong></p>
+    </div>
+  </section>
+
+  <!-- ================= 5 PHÁT HIỆN ================= -->
+  <section id="phathien">
+    <div class="part"><div class="n">Phần I.b</div><h2>Năm phát hiện quyết định từ dữ liệu</h2>
+      <p class="lede">Mỗi phát hiện dưới đây đến từ việc đọc lại 70.480 hoá đơn, và mỗi cái đều
+        dẫn tới một hành động cụ thể trong lộ trình.</p>
+    </div>
+
+    <h3>1. Kênh mang về gần như bằng không</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Kênh</th><th class="num">Hoá đơn</th><th class="num">Doanh thu</th><th class="num">Tỷ trọng</th></tr></thead>
+      <tbody>
+        <tr><td>Tại chỗ</td><td class="num">69.537</td><td class="num">6.185.512.500</td><td class="num">99,8%</td></tr>
+        <tr><td>Mang về</td><td class="num">158</td><td class="num">11.815.000</td><td class="num bad">0,2%</td></tr>
+      </tbody>
+    </table></div>
+    <p>158 hoá đơn mang về trong hơn hai năm là con số gần như bằng không. Với một quán trà sữa,
+      đây vừa là điểm yếu chí mạng vừa là cơ hội lớn nhất: <strong>doanh thu hiện đang bị chặn cứng
+      bởi số chỗ ngồi và số giờ mở cửa.</strong> Một quán chỉ bán tại chỗ không thể vượt qua trần
+      công suất vật lý của nó, dù marketing tốt đến đâu.</p>
+
+    <h3>2. Gần một nửa hoá đơn chỉ có đúng một món</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Số món / hoá đơn</th><th class="num">Số hoá đơn</th><th class="num">Tỷ trọng</th></tr></thead>
+      <tbody>
+        <tr><td>1 món</td><td class="num">31.151</td><td class="num bad">44,7%</td></tr>
+        <tr><td>2 món</td><td class="num">21.000</td><td class="num">30,1%</td></tr>
+        <tr><td>3 món</td><td class="num">8.458</td><td class="num">12,1%</td></tr>
+        <tr><td>4 món</td><td class="num">4.189</td><td class="num">6,0%</td></tr>
+        <tr><td>5 món trở lên</td><td class="num">4.897</td><td class="num">7,0%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Trung bình 2,14 món/hoá đơn nhưng phân bố lệch mạnh về phía 1 món. Đây là chỉ số dễ cải thiện
+      nhất trong toàn bộ mô hình, vì nó không cần thêm khách, không cần thêm mặt bằng, không cần thêm giờ mở cửa.</p>
+
+    <h3>3. Khung giờ tối gánh gần một phần ba doanh thu</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Khung giờ</th><th class="num">Doanh thu</th><th class="num">Tỷ trọng</th></tr></thead>
+      <tbody>
+        <tr><td>Tối (17–20h)</td><td class="num">1.934.440.000</td><td class="num good">31,2%</td></tr>
+        <tr><td>Sáng (≤10h)</td><td class="num">1.211.225.500</td><td class="num">19,5%</td></tr>
+        <tr><td>Chiều (14–16h)</td><td class="num">1.066.748.000</td><td class="num">17,2%</td></tr>
+        <tr><td>Trưa (11–13h)</td><td class="num">1.058.210.000</td><td class="num">17,1%</td></tr>
+        <tr><td>Khuya (≥21h)</td><td class="num">926.704.000</td><td class="num">15,0%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Doanh thu trải khá đều, không có khung giờ chết. Điều này tốt cho hiệu suất mặt bằng, nhưng
+      cũng có nghĩa là <strong>không còn nhiều dư địa "lấp giờ trống"</strong> — muốn tăng doanh thu
+      phải tăng thông lượng giờ cao điểm hoặc tăng giá trị hoá đơn, chứ không phải mở thêm khung giờ.</p>
+
+    <h3>4. Menu có đuôi dài gần như không bán được</h3>
+    <p>Trong 82 món có dữ liệu giá vốn, nhóm dẫn đầu tạo phần lớn doanh thu, trong khi hàng chục
+      món chỉ bán được <strong>1–6 đơn vị trong suốt hơn hai năm</strong> (ví dụ Bánh Mỳ Pate Chả: 2 phần;
+      Ô Long Sơ Ri Vải: 1 ly; Hạt sen: 3 phần).</p>
+    <div class="tw"><table>
+      <thead><tr><th>Món dẫn đầu</th><th class="num">SL bán</th><th class="num">Doanh thu</th><th class="num">Giá bán</th><th class="num">Giá vốn</th><th class="num">Biên</th></tr></thead>
+      <tbody>
+        <tr><td>Ô Long Nhài Sữa</td><td class="num">17.637</td><td class="num">705.480.000</td><td class="num">40.000</td><td class="num">14.000</td><td class="num good">65%</td></tr>
+        <tr><td>Ô Long Trứng Nướng</td><td class="num">9.590</td><td class="num">431.550.000</td><td class="num">45.000</td><td class="num">15.750</td><td class="num good">65%</td></tr>
+        <tr><td>Ô long mãng cầu</td><td class="num">—</td><td class="num">388.350.000</td><td class="num">—</td><td class="num">—</td><td class="num good">65%</td></tr>
+        <tr><td>Ô long dâu Đà Lạt</td><td class="num">—</td><td class="num">284.400.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td>Ô Long Sen Vàng</td><td class="num">—</td><td class="num">284.130.000</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table></div>
+    <p>Mỗi món trong đuôi dài đều tốn chỗ trong kho, tốn nguyên liệu dễ hỏng, tốn thời gian đào tạo
+      và làm chậm quyết định của khách. Đây chính là bài toán <em>menu engineering</em> ở Phần II.</p>
+
+    <h3>5. Doanh thu theo ngày trong tuần rất phẳng</h3>
+    <p>Chênh lệch giữa các ngày trong tuần chỉ ở mức vài phần trăm (Thứ Hai 744 tr, Thứ Ba 723 tr,
+      Thứ Tư 759 tr, Thứ Năm 778 tr…). Không có hiệu ứng cuối tuần rõ rệt — đặc trưng của quán phục vụ
+      <strong>cư dân sống quanh đó</strong> chứ không phải khách vãng lai hay khách du lịch.
+      Điều này rất quan trọng khi chọn mặt bằng thứ hai: mô hình này chỉ lặp lại được ở nơi có
+      mật độ dân cư tương đương, không lặp được ở phố du lịch hay khu văn phòng thuần tuý.</p>
+  </section>
+
+  <!-- ================= PHẦN II — LÝ THUYẾT ================= -->
+  <section id="lythuyet">
+    <div class="part"><div class="n">Phần II</div><h2>Bảy nền lý thuyết cần nắm</h2>
+      <p class="lede">Không phải để trích dẫn cho sang, mà vì mỗi mô hình dưới đây trả lời đúng
+        một câu hỏi bạn sẽ gặp trên đường mở chuỗi.</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 1</div>
+      <h4>Kinh tế đơn vị (Unit Economics) — “một quán có thực sự lãi không?”</h4>
+      <p>Một chuỗi chỉ là phép nhân của một đơn vị. Nếu đơn vị đó lãi giả, nhân lên chỉ làm lỗ nhanh hơn.
+        Kinh tế đơn vị tách chi phí thành <strong>biến đổi</strong> (theo từng ly bán ra) và
+        <strong>cố định</strong> (thuê nhà, lương cứng), từ đó tính ra biên đóng góp và điểm hoà vốn.</p>
+      <p>Với X Cafe: biên đóng góp ≈ <strong>65,4%</strong>. Có hai mức hoà vốn cần phân biệt:</p>
+      <ul>
+        <li><strong>Hoà vốn lõi</strong> — chỉ tính chi phí thật sự cố định (thuê 23,8 tr + lương 24,9 tr
+          = 48,7 tr/tháng): <strong>74,5 tr doanh thu/tháng</strong>.</li>
+        <li><strong>Hoà vốn toàn phần</strong> — tính cả vận hành và công cụ dụng cụ
+          (88,1 tr/tháng): <strong>134,8 tr doanh thu/tháng</strong>.</li>
+      </ul>
+      <p>Quán đang chạy ~232 tr/tháng, tức <strong>gấp 1,7 lần điểm hoà vốn toàn phần</strong>.
+        Đây là vùng an toàn, nhưng không rộng như con số biên ròng 27,4% thoạt nhìn gợi ra —
+        và nó đang thu hẹp lại theo đà doanh thu giảm.</p>
+      <p class="src">Nền tảng: kế toán quản trị chi phí — biên đóng góp &amp; phân tích CVP
+        (Cost–Volume–Profit), Horngren, <em>Cost Accounting</em>.</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 2</div>
+      <h4>Đòn bẩy vận hành (Operating Leverage) — “vì sao lãi biến động mạnh hơn doanh thu?”</h4>
+      <p>Tỷ trọng chi phí cố định càng cao thì lợi nhuận càng nhạy với doanh thu. Hệ số đòn bẩy
+        vận hành (DOL) = Lợi nhuận gộp ÷ Lợi nhuận ròng.</p>
+      <div class="formula">DOL = 152 tr ÷ 63,9 tr ≈ <b>2,4</b>
+<span class="cmt">→ doanh thu giảm 10% thì lợi nhuận ròng giảm ~24%</span></div>
+      <p>Đây chính là lý do đường doanh thu đi xuống 5 tháng liên tiếp là tín hiệu nguy hiểm,
+        dù biên ròng hiện tại vẫn đẹp.</p>
+      <p class="src">Nền tảng: tài chính doanh nghiệp — Brealey &amp; Myers, <em>Principles of Corporate Finance</em>.</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 3</div>
+      <h4>Lý thuyết điểm nghẽn (Theory of Constraints) — “tăng cái gì thì mới ra tiền?”</h4>
+      <p>Goldratt chỉ ra rằng mọi hệ thống đều bị giới hạn bởi <strong>đúng một</strong> điểm nghẽn
+        tại một thời điểm. Tối ưu bất kỳ chỗ nào khác đều là lãng phí. Quy trình 5 bước:
+        (1) tìm điểm nghẽn, (2) khai thác tối đa nó, (3) bắt mọi thứ khác phục tùng nó,
+        (4) nâng năng lực nó, (5) khi nó hết nghẽn, quay lại bước 1.</p>
+      <p>Với X Cafe, dữ liệu cho thấy điểm nghẽn <strong>không phải</strong> là bếp hay công thức
+        (giá vốn ổn định 33,5%), mà là <strong>trần công suất chỗ ngồi × giờ mở cửa</strong> —
+        vì 99,8% doanh thu đến từ khách tại chỗ.</p>
+      <p class="src">Nền tảng: Eliyahu M. Goldratt, <em>The Goal</em> (1984).</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 4</div>
+      <h4>Định luật Little — “bao nhiêu khách thì quán chịu được?”</h4>
+      <p>Trong mọi hệ thống hàng đợi ổn định: <strong>L = λ × W</strong>, với L là số khách
+        trung bình trong quán, λ là tốc độ khách đến (khách/giờ), W là thời gian trung bình
+        mỗi khách lưu lại. Đảo lại, công suất tối đa của quán là:</p>
+      <div class="formula">λ<sub>max</sub> = Số chỗ ngồi ÷ Thời gian lưu lại trung bình
+<span class="cmt">VD: 30 chỗ ÷ 45 phút (0,75 giờ) = 40 khách/giờ</span></div>
+      <p>Đây là công cụ để trả lời chính xác câu hỏi “quán đã chạm trần chưa?”. Nếu giờ cao điểm
+        đã chạm λ<sub>max</sub> thì mọi đồng marketing đổ thêm vào đều lãng phí — khách đến sẽ bỏ đi
+        vì không có chỗ. Khi đó chỉ còn ba lối thoát: giảm W (quay vòng nhanh hơn),
+        tăng chỗ ngồi, hoặc <strong>mở kênh mang về</strong> (kênh này có W ≈ 0 nên không chiếm chỗ).</p>
+      <p class="src">Nền tảng: John D. C. Little (1961); ứng dụng trong quản trị vận hành dịch vụ.</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 5</div>
+      <h4>Kỹ thuật menu (Menu Engineering) — “giữ món nào, bỏ món nào?”</h4>
+      <p>Kasavana &amp; Smith phân loại mọi món theo hai trục: <strong>độ phổ biến</strong> (số lượng bán)
+        và <strong>biên đóng góp</strong> (lãi tuyệt đối mỗi phần):</p>
+      <div class="tw"><table>
+        <thead><tr><th>Nhóm</th><th>Phổ biến</th><th>Biên</th><th>Hành động</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ngôi sao</strong> (Star)</td><td>Cao</td><td>Cao</td><td>Giữ nguyên công thức, đặt vị trí nổi bật, không giảm giá</td></tr>
+          <tr><td><strong>Ngựa kéo</strong> (Plowhorse)</td><td>Cao</td><td>Thấp</td><td>Tăng giá nhẹ hoặc giảm giá vốn; bán kèm topping</td></tr>
+          <tr><td><strong>Câu đố</strong> (Puzzle)</td><td>Thấp</td><td>Cao</td><td>Đổi tên, đổi vị trí menu, cho nhân viên gợi ý</td></tr>
+          <tr><td><strong>Con chó</strong> (Dog)</td><td>Thấp</td><td>Thấp</td><td><strong>Cắt khỏi menu</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>Ô Long Nhài Sữa (17.637 ly, biên 65%) là Ngôi sao điển hình. Nhóm bán được 1–6 phần
+        trong hai năm là Con chó — cắt là hành động đúng, không phải "để cho menu phong phú".</p>
+      <p class="src">Nền tảng: Michael Kasavana &amp; Donald Smith, <em>Menu Engineering</em> (1982).</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 6</div>
+      <h4>Đường cong học tập (Learning Curve) — “vì sao phải viết quy trình trước khi mở quán 2?”</h4>
+      <p>Định luật Wright: mỗi khi sản lượng tích luỹ tăng gấp đôi, chi phí đơn vị giảm một tỷ lệ
+        cố định. Nhưng điều này chỉ đúng khi <strong>kinh nghiệm được ghi lại thành quy trình</strong>.
+        Nếu kiến thức chỉ nằm trong đầu người chủ, quán thứ hai bắt đầu lại từ con số 0 — thậm chí
+        tệ hơn, vì chủ không còn ở đó.</p>
+      <p>Hệ quả thực tế: <strong>SOP không phải thủ tục hành chính, nó là tài sản chuyển giao được.</strong>
+        Giá trị của chuỗi nằm ở bộ SOP, không nằm ở cái quán.</p>
+      <p class="src">Nền tảng: T. P. Wright (1936); Bruce Henderson / BCG mở rộng thành experience curve.</p>
+    </div>
+
+    <div class="theory">
+      <div class="tag">Lý thuyết 7</div>
+      <h4>Lý thuyết người đại diện &amp; nhượng quyền (Agency Theory) — “khi nào nên nhượng quyền?”</h4>
+      <p>Khi chủ không thể trực tiếp giám sát từng điểm bán, phát sinh chi phí đại diện: quản lý làm thuê
+        không có động lực như chủ. Nhượng quyền giải bài toán này bằng cách biến người vận hành thành
+        người sở hữu phần lợi nhuận còn lại. Rubin (1978) chỉ ra: nhượng quyền hiệu quả nhất khi
+        điểm bán <strong>ở xa trung tâm giám sát</strong> và <strong>kết quả phụ thuộc mạnh vào nỗ lực
+        của người vận hành</strong>.</p>
+      <p>Ngược lại: quán ở gần, dễ giám sát, quy trình chuẩn hoá cao thì nên tự vận hành, vì
+        giữ được toàn bộ biên lợi nhuận.</p>
+      <p class="src">Nền tảng: Paul H. Rubin (1978); Jensen &amp; Meckling (1976) về chi phí đại diện.</p>
+    </div>
+  </section>
+
+  <!-- ================= PHẦN III — LỘ TRÌNH ================= -->
+  <section id="lotrinh">
+    <div class="part"><div class="n">Phần III</div><h2>Lộ trình 5 giai đoạn</h2>
+      <p class="lede">Mỗi giai đoạn có mục tiêu, cổng ra bằng số, checklist và bẫy. Chỉ được bước
+        sang giai đoạn kế khi <strong>toàn bộ</strong> điều kiện cổng ra đã đạt.</p>
+    </div>
+
+    <!-- GĐ1 -->
+    <div class="stage" id="gd1">
+      <div class="hd"><span class="badge">Giai đoạn 1</span><h3>Chuẩn hoá một quán</h3><span class="when">0–6 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> đảo chiều đường doanh thu đang đi xuống, và biến quán
+        thành một hệ thống chạy được khi chủ vắng mặt.</p>
+
+      <h4>Vì sao là giai đoạn này</h4>
+      <p>Dữ liệu đang nói rất rõ: doanh thu giảm 5 tháng liên tiếp, 99,8% phụ thuộc khách tại chỗ,
+        44,7% hoá đơn chỉ 1 món. Cả ba đều sửa được <em>trên chính mặt bằng hiện tại</em>,
+        với chi phí gần bằng 0 so với việc mở quán mới.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Mở kênh mang về / đặt trước.</strong> Hiện 0,2%. Đây là cách duy nhất vượt trần
+          công suất chỗ ngồi mà không tốn thêm tiền thuê. Mục tiêu 6 tháng: <strong>≥ 15% doanh thu</strong>.</li>
+        <li><strong>Tăng số món / hoá đơn từ 2,13 lên 2,5.</strong> Chỉ cần combo mặc định và một câu
+          gợi ý bán kèm chuẩn hoá cho thu ngân. Tác động: +17% doanh thu, không cần thêm khách nào.</li>
+        <li><strong>Cắt menu.</strong> Loại các món bán &lt; 50 phần/năm. Giữ lại nhóm Ngôi sao và Ngựa kéo.
+          Kỳ vọng: giảm hao hụt nguyên liệu, rút ngắn thời gian đào tạo.</li>
+        <li><strong>Viết SOP cho 10 món bán chạy nhất</strong> — định lượng chính xác tới gram và ml,
+          kèm ảnh thành phẩm chuẩn.</li>
+        <li><strong>Chuẩn hoá ca làm &amp; bảng phân công</strong>, để không ca nào phụ thuộc một cá nhân.</li>
+        <li><strong>Tách tài khoản POS riêng cho từng nhân viên</strong> (hiện đang dùng chung) —
+          không có việc này thì không thể quy trách nhiệm hụt quỹ hay huỷ đơn.</li>
+        <li><strong>Đo thời gian lưu lại trung bình (W)</strong> ở giờ cao điểm để tính λ<sub>max</sub>
+          theo Định luật Little — biết chính xác quán còn dư địa bao nhiêu.</li>
+      </ul>
+
+      <div class="gate">
+        <div class="tag">Cổng ra — phải đạt đủ cả 5</div>
+        <ul>
+          <li>Doanh thu tăng trở lại <strong>3 tháng liên tiếp</strong></li>
+          <li>Kênh mang về ≥ <strong>15%</strong> doanh thu</li>
+          <li>Số món/hoá đơn ≥ <strong>2,4</strong></li>
+          <li>Biên ròng giữ ≥ <strong>30%</strong></li>
+          <li>Chủ vắng mặt <strong>2 tuần liên tục</strong> mà doanh thu không giảm quá 5%</li>
+        </ul>
+      </div>
+
+      <div class="warn"><div class="tag">Bẫy</div>
+        <p>Điều kiện cuối cùng là điều kiện khó nhất và hay bị bỏ qua nhất. Nếu quán chỉ chạy tốt
+          khi có chủ đứng đó, thì cái bạn đang sở hữu là <em>một công việc</em>, không phải
+          <em>một mô hình kinh doanh</em> — và mô hình đó không nhân bản được.</p>
+      </div>
+    </div>
+
+    <!-- GĐ2 -->
+    <div class="stage s2" id="gd2">
+      <div class="hd"><span class="badge">Giai đoạn 2</span><h3>Chứng minh mô hình lặp lại — quán thứ 2</h3><span class="when">6–18 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> trả lời một câu hỏi duy nhất — thành công của quán 1
+        đến từ <em>mô hình</em> hay từ <em>mặt bằng và cá nhân người chủ</em>?</p>
+
+      <h4>Vì sao quán thứ 2 là giai đoạn nguy hiểm nhất</h4>
+      <p>Quán 1 có lợi thế mà bạn không nhìn thấy: chủ có mặt hàng ngày, khách quen tích luỹ nhiều năm,
+        mặt bằng có thể là may mắn. Quán 2 bóc trần tất cả. Đây là lý do phần lớn chuỗi chết ở đây,
+        chứ không phải ở quán 1.</p>
+
+      <div class="data"><div class="tag">Ràng buộc từ dữ liệu</div>
+        <p>Doanh thu theo ngày trong tuần rất phẳng → tệp khách là <strong>cư dân sống quanh quán</strong>.
+          Vì vậy quán 2 <strong>bắt buộc</strong> phải đặt ở khu dân cư có mật độ tương đương.
+          Đặt ở phố du lịch, khu văn phòng thuần tuý hay trung tâm thương mại là đổi sang một mô hình
+          kinh doanh khác hẳn — và mọi số liệu chuẩn của bạn sẽ vô nghĩa.</p>
+      </div>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Viết hồ sơ mặt bằng chuẩn</strong>: mật độ dân cư tối thiểu, số hộ trong bán kính 500 m,
+          tiền thuê tối đa (đặt trần ở <strong>≤ 11% doanh thu dự kiến</strong>, theo đúng tỷ lệ quán 1).</li>
+        <li><strong>Áp mô hình trọng lực Huff</strong> để ước lượng thị phần: xác suất khách chọn quán
+          tỷ lệ thuận với sức hút (diện tích, mức độ nhận biết) và tỷ lệ nghịch với khoảng cách luỹ thừa.</li>
+        <li><strong>Tuyển và đào tạo quản lý quán 2 <em>tại quán 1</em></strong> ít nhất 2 tháng
+          trước ngày khai trương.</li>
+        <li><strong>Chuẩn hoá toàn bộ nhà cung cấp</strong> — cùng nguyên liệu, cùng giá, cùng quy cách.</li>
+        <li><strong>Dùng chung một hệ thống POS và một bộ báo cáo</strong>, để so sánh hai quán trên
+          cùng thước đo ngay từ ngày đầu.</li>
+        <li><strong>Chuẩn bị vốn lưu động cho 6 tháng lỗ</strong> của quán 2 — không được lấy từ dòng
+          tiền quán 1 tới mức làm quán 1 suy yếu.</li>
+      </ul>
+
+      <div class="gate">
+        <div class="tag">Cổng ra</div>
+        <ul>
+          <li>Quán 2 đạt điểm hoà vốn trong <strong>≤ 6 tháng</strong></li>
+          <li>Biên gộp quán 2 trong khoảng <strong>60–68%</strong> (tương đương quán 1)</li>
+          <li>Chênh lệch doanh thu/ngày giữa 2 quán <strong>≤ 25%</strong> sau khi ổn định</li>
+          <li>Quán 1 <strong>không suy giảm</strong> trong suốt quá trình mở quán 2</li>
+          <li>Thời gian hoàn vốn đầu tư quán 2 <strong>≤ 24 tháng</strong></li>
+        </ul>
+      </div>
+
+      <div class="warn"><div class="tag">Bẫy</div>
+        <p>Nếu quán 2 chỉ đạt 60% doanh thu quán 1, đừng vội mở quán 3 để "lấy trung bình".
+          Hãy tìm cho ra nguyên nhân: sai mặt bằng, sai người, hay sai mô hình. Mở tiếp khi chưa
+          biết nguyên nhân là nhân bản chính cái lỗi đó.</p>
+      </div>
+    </div>
+
+    <!-- GĐ3 -->
+    <div class="stage s3" id="gd3">
+      <div class="hd"><span class="badge">Giai đoạn 3</span><h3>Cụm 3–10 quán</h3><span class="when">18–36 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> chuyển từ "nhiều quán" sang "một hệ thống" —
+        đạt lợi thế quy mô trong mua hàng, sản xuất và quản lý.</p>
+
+      <h4>Nguyên tắc cụm địa lý</h4>
+      <p>Mở tập trung trong bán kính 5–7 km thay vì rải rác. Lý do: chung nhà cung cấp, chung kho,
+        quản lý vùng đi được nhiều quán trong ngày, nhân viên điều động qua lại được khi thiếu người,
+        và chi phí marketing dùng chung cho cả cụm.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Lập bếp trung tâm</strong> cho các bán thành phẩm (siro, trân châu, topping) —
+          đây là đòn bẩy lớn nhất để hạ giá vốn xuống dưới 30% và đồng nhất chất lượng.</li>
+        <li><strong>Đàm phán lại toàn bộ hợp đồng nguyên liệu theo sản lượng cụm</strong>.
+          Mỗi 1% giá vốn giảm được ≈ <strong>2,4 triệu/tháng/quán</strong> ở quy mô doanh thu hiện tại.</li>
+        <li><strong>Tuyển quản lý vùng</strong> (area manager) cho mỗi 4–5 quán.</li>
+        <li><strong>Xây bộ chỉ số so sánh chéo</strong>: doanh thu/m², doanh thu/giờ công,
+          giá vốn %, hao hụt %, điểm kiểm tra chất lượng.</li>
+        <li><strong>Kiểm soát tiền mặt tập trung</strong> — với 28,3% giao dịch còn dùng tiền mặt,
+          đây là rủi ro thất thoát lớn nhất khi số quán tăng.</li>
+        <li><strong>Chuẩn hoá thiết kế và thi công</strong> để chi phí mở quán mới giảm dần theo
+          đường cong học tập.</li>
+      </ul>
+
+      <div class="gate">
+        <div class="tag">Cổng ra</div>
+        <ul>
+          <li>Giá vốn toàn cụm <strong>≤ 32%</strong> (hiện 34,6%)</li>
+          <li>Chi phí mở quán mới giảm <strong>≥ 20%</strong> so với quán 2</li>
+          <li>Mỗi quán đạt biên ròng <strong>≥ 20%</strong> sau khi phân bổ chi phí trung tâm</li>
+          <li>Có <strong>quản lý vùng</strong> vận hành độc lập, chủ không can thiệp hàng ngày</li>
+          <li>Bộ SOP đủ để một quán mới <strong>đạt chuẩn trong ≤ 30 ngày</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GĐ4 -->
+    <div class="stage s4" id="gd4">
+      <div class="hd"><span class="badge">Giai đoạn 4</span><h3>Chuỗi 10–30 quán</h3><span class="when">3–5 năm</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> xây bộ máy quản trị và tài chính đủ sức chịu tải,
+        trước khi quy mô làm vỡ cách quản lý cũ.</p>
+
+      <div class="theory">
+        <div class="tag">Lý thuyết áp dụng</div>
+        <h4>Khủng hoảng tăng trưởng của Greiner</h4>
+        <p>Greiner (1972) chỉ ra doanh nghiệp lớn lên qua các giai đoạn, mỗi giai đoạn kết thúc bằng
+          một cuộc khủng hoảng đặc thù. Ở quy mô 10–30 điểm bán, khủng hoảng điển hình là
+          <strong>khủng hoảng tự chủ</strong>: cách quản lý tập trung từng-người-báo-cáo-cho-chủ
+          không còn chạy được, phải chuyển sang phân quyền có kiểm soát bằng hệ thống chỉ số.</p>
+        <p class="src">Nền tảng: Larry E. Greiner, “Evolution and Revolution as Organizations Grow”,
+          <em>Harvard Business Review</em> (1972).</p>
+      </div>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Tách bạch sở hữu và vận hành</strong>: chủ chuyển sang vai trò chiến lược,
+          có giám đốc vận hành chịu trách nhiệm P&amp;L.</li>
+        <li><strong>Xây phòng ban chức năng</strong>: vận hành, cung ứng, nhân sự, marketing, tài chính.</li>
+        <li><strong>Hệ thống ERP / quản lý kho tập trung</strong> — Excel và POS đơn lẻ sẽ vỡ ở quy mô này.</li>
+        <li><strong>Chương trình khách hàng thân thiết toàn chuỗi</strong>, đo bằng phân tích
+          nhóm khách theo thời gian (cohort) và RFM.</li>
+        <li><strong>Chuẩn hoá báo cáo tài chính theo chuẩn kiểm toán</strong> — bắt buộc nếu định gọi vốn.</li>
+        <li><strong>Quản trị vốn lưu động</strong>: theo dõi chu kỳ tiền mặt, đàm phán công nợ
+          nhà cung cấp để tài trợ cho tăng trưởng.</li>
+      </ul>
+
+      <div class="gate">
+        <div class="tag">Cổng ra</div>
+        <ul>
+          <li>ROIC toàn chuỗi <strong>≥ 25%</strong></li>
+          <li>Doanh thu mỗi quán <strong>không giảm</strong> khi số quán tăng (không tự ăn thịt nhau)</li>
+          <li>Tỷ lệ nghỉ việc quản lý quán <strong>&lt; 20%/năm</strong></li>
+          <li>Báo cáo tài chính hợp nhất, được kiểm toán</li>
+        </ul>
+      </div>
+
+      <div class="warn"><div class="tag">Bẫy: tự ăn thịt nhau (cannibalization)</div>
+        <p>Khi mở dày trong một khu vực, quán mới có thể lấy khách của quán cũ thay vì tạo khách mới.
+          Cách kiểm tra: theo dõi <strong>tổng doanh thu của cụm</strong>, không phải doanh thu quán mới.
+          Nếu cụm không tăng tương ứng, bạn đang chia lại chiếc bánh cũ nhưng phải trả thêm một tiền thuê.</p>
+      </div>
+    </div>
+
+    <!-- GĐ5 -->
+    <div class="stage s5" id="gd5">
+      <div class="hd"><span class="badge">Giai đoạn 5</span><h3>Nhân rộng &amp; nhượng quyền</h3><span class="when">5 năm +</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> tăng trưởng bằng vốn và nỗ lực của người khác,
+        trong khi vẫn giữ được chất lượng thương hiệu.</p>
+
+      <h4>Chỉ nhượng quyền khi đã có đủ ba thứ</h4>
+      <ol>
+        <li><strong>Mô hình đã được chứng minh ở nhiều địa bàn khác nhau</strong> — không chỉ một khu.</li>
+        <li><strong>Bộ SOP hoàn chỉnh</strong> đủ để người ngoài vận hành đạt chuẩn.</li>
+        <li><strong>Kinh tế đơn vị đủ hấp dẫn cho cả hai bên</strong> — bên nhận quyền phải hoàn vốn
+          trong 18–30 tháng, sau khi đã trả phí.</li>
+      </ol>
+
+      <div class="theory">
+        <div class="tag">Quyết định tự vận hành hay nhượng quyền</div>
+        <h4>Áp dụng lý thuyết người đại diện</h4>
+        <p>Theo Rubin: <strong>nhượng quyền</strong> ở địa bàn xa, khó giám sát, kết quả phụ thuộc nhiều
+          vào nỗ lực người vận hành. <strong>Tự vận hành</strong> ở địa bàn gần trung tâm, dễ kiểm soát,
+          quy trình đã chuẩn hoá cao — vì bạn giữ được toàn bộ biên lợi nhuận thay vì chỉ thu phí.</p>
+      </div>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Đăng ký bảo hộ nhãn hiệu</strong> trước mọi thứ khác.</li>
+        <li><strong>Xây bộ tài liệu nhượng quyền</strong>: cẩm nang vận hành, tiêu chuẩn thiết kế,
+          hợp đồng mẫu, chính sách phí.</li>
+        <li><strong>Thiết kế cơ cấu phí</strong>: phí ban đầu + phí vận hành theo % doanh thu
+          (thị trường F&amp;B Việt Nam phổ biến 3–8%) + đóng góp quỹ marketing.</li>
+        <li><strong>Lập đội kiểm tra chất lượng độc lập</strong> — không nhượng quyền nào sống sót
+          nếu không kiểm soát được chất lượng.</li>
+        <li><strong>Xây trung tâm đào tạo</strong> cho bên nhận quyền.</li>
+      </ul>
+
+      <div class="warn"><div class="tag">Bẫy lớn nhất của nhượng quyền</div>
+        <p>Bán quyền cho người có tiền nhưng không có năng lực vận hành. Một điểm nhượng quyền tệ
+          làm hỏng thương hiệu ở cả vùng, và bạn không có quyền điều hành trực tiếp để sửa.
+          Sàng lọc đối tác quan trọng hơn tốc độ mở điểm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHẦN IV — CÔNG THỨC ================= -->
+  <section id="congthuc">
+    <div class="part"><div class="n">Phần IV</div><h2>Công thức &amp; mẫu tính</h2>
+      <p class="lede">Mọi công thức đều đã thay sẵn số thật của X Cafe, để bạn dùng lại được ngay
+        cho quán tiếp theo.</p>
+    </div>
+
+    <h4>1. Điểm hoà vốn tháng</h4>
+    <div class="formula">Hoà vốn lõi      = 48.744.000 ÷ 0,654 = <b>74.540.000 ₫/tháng</b>
+<span class="cmt">chỉ gồm thuê mặt bằng + lương</span>
+Hoà vốn toàn phần = 88.134.000 ÷ 0,654 = <b>134.777.000 ₫/tháng</b>
+<span class="cmt">gồm toàn bộ chi phí ngoài nguyên liệu (vận hành + CCDC)</span>
+Thực tế: ~232.500.000 ₫/tháng → <b>gấp 1,7 lần</b> hoà vốn toàn phần</div>
+
+    <h4>2. Biên đóng góp mỗi ly</h4>
+    <div class="formula">Ô Long Nhài Sữa: 40.000 − 14.000 = <b>26.000 ₫/ly</b> (65%)
+Số ly cần bán để bù chi phí cố định lõi = 48.744.000 ÷ 26.000 ≈ <b>1.875 ly/tháng</b>
+<span class="cmt">Thực tế bán ~17.637 ly riêng món này trong 27 tháng ≈ 653 ly/tháng,
+nên phần còn lại do các món khác gánh</span></div>
+
+    <h4>3. Đòn bẩy vận hành</h4>
+    <div class="formula">DOL = Lợi nhuận gộp ÷ Lợi nhuận ròng = 152 ÷ 63,9 ≈ <b>2,4</b>
+<span class="cmt">Doanh thu −10% → lợi nhuận −24%. Doanh thu +10% → lợi nhuận +24%</span></div>
+
+    <h4>4. Công suất tối đa theo Định luật Little</h4>
+    <div class="formula">λ<sub>max</sub> = Số chỗ ngồi ÷ Thời gian lưu lại (giờ)
+<span class="cmt">Cần đo W thực tế ở giờ cao điểm. Nếu λ thực ≈ λmax → đã chạm trần,
+mọi chi phí marketing thêm sẽ lãng phí, phải mở kênh mang về</span></div>
+
+    <h4>5. Thời gian hoàn vốn quán mới</h4>
+    <div class="formula">Hoàn vốn (tháng) = Tổng đầu tư ÷ Lợi nhuận ròng tháng
+<span class="cmt">Ngưỡng chấp nhận: ≤ 24 tháng. Trên 30 tháng → xem lại mặt bằng hoặc mô hình</span></div>
+
+    <h4>6. Trần tiền thuê khi chọn mặt bằng</h4>
+    <div class="formula">Tiền thuê tối đa ≤ 11% × Doanh thu dự kiến tháng
+<span class="cmt">Quán 1 đang ở 10,4% — đây là tỷ lệ đã được chứng minh là chạy được.
+Vượt 15% thì gần như chắc chắn không có lãi</span></div>
+
+    <h4>7. Tác động của việc tăng số món/hoá đơn</h4>
+    <div class="formula">Hiện tại: 2,14 món/hđ → 89.064 ₫/hđ
+Mục tiêu:  2,50 món/hđ → ~104.047 ₫/hđ  (<b>+16,8%</b>)
+Trên ~33.600 hoá đơn/năm → <b>+~504 triệu doanh thu/năm</b>
+<span class="cmt">Không cần thêm khách, thêm chỗ ngồi hay thêm tiền thuê</span></div>
+  </section>
+
+  <!-- ================= PHẦN V — CHỈ SỐ ================= -->
+  <section id="chiso">
+    <div class="part"><div class="n">Phần V</div><h2>Bộ chỉ số theo dõi</h2>
+      <p class="lede">Mỗi giai đoạn chỉ cần theo dõi đúng vài chỉ số. Theo dõi quá nhiều
+        cũng tệ như không theo dõi gì.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Ngưỡng tốt</th><th>Theo dõi ở GĐ</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td>Biên gộp</td><td class="num good">65,4%</td><td class="num">≥ 62%</td><td>1–5</td><td>Sức khoẻ công thức &amp; giá bán</td></tr>
+        <tr><td>Giá vốn %</td><td class="num">34,6%</td><td class="num">≤ 32%</td><td>1–5</td><td>Hiệu quả mua hàng &amp; hao hụt</td></tr>
+        <tr><td>Biên ròng</td><td class="num good">27,4%</td><td class="num">≥ 20%</td><td>1–5</td><td>Lãi thật sau mọi chi phí</td></tr>
+        <tr><td>Món / hoá đơn</td><td class="num bad">2,13</td><td class="num">≥ 2,5</td><td>1–2</td><td>Hiệu quả bán kèm</td></tr>
+        <tr><td>Giá trị hoá đơn</td><td class="num">89.064 ₫</td><td class="num">≥ 100.000 ₫</td><td>1–3</td><td>Chất lượng tệp khách</td></tr>
+        <tr><td>Tỷ trọng mang về</td><td class="num bad">0,2%</td><td class="num">≥ 15%</td><td>1–3</td><td>Khả năng vượt trần công suất</td></tr>
+        <tr><td>Tiền thuê / doanh thu</td><td class="num good">10,4%</td><td class="num">≤ 11%</td><td>2–5</td><td>Kỷ luật chọn mặt bằng</td></tr>
+        <tr><td>Lương / doanh thu</td><td class="num good">10,4%</td><td class="num">≤ 18%</td><td>1–5</td><td>Năng suất lao động</td></tr>
+        <tr><td>Không tiền mặt</td><td class="num">71,7%</td><td class="num">≥ 80%</td><td>3–5</td><td>Kiểm soát thất thoát</td></tr>
+        <tr><td>Hoàn vốn quán mới</td><td class="num">—</td><td class="num">≤ 24 tháng</td><td>2–5</td><td>Chất lượng quyết định mở rộng</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="data"><div class="tag">Nhịp theo dõi đề xuất</div>
+      <p><strong>Hàng ngày:</strong> doanh thu, số hoá đơn, giá trị hoá đơn.
+        <strong>Hàng tuần:</strong> món/hoá đơn, tỷ trọng mang về, hao hụt nguyên liệu.
+        <strong>Hàng tháng:</strong> toàn bộ bảng trên + P&amp;L.
+        <strong>Hàng quý:</strong> rà soát menu theo ma trận Kasavana–Smith, đánh giá cổng ra giai đoạn.</p>
+    </div>
+  </section>
+
+  <!-- ================= PHỤ LỤC ================= -->
+  <section id="thuatngu">
+    <div class="part"><div class="n">Phụ lục</div><h2>Thuật ngữ &amp; nguồn tham khảo</h2></div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Thuật ngữ</th><th>Giải thích ngắn</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Biên đóng góp</strong> (contribution margin)</td><td>Doanh thu trừ chi phí biến đổi. Phần còn lại dùng để bù chi phí cố định và tạo lãi.</td></tr>
+        <tr><td><strong>Điểm hoà vốn</strong> (break-even)</td><td>Mức doanh thu mà tại đó lãi bằng 0.</td></tr>
+        <tr><td><strong>Đòn bẩy vận hành</strong> (operating leverage)</td><td>Mức độ khuếch đại của lợi nhuận khi doanh thu thay đổi, do chi phí cố định gây ra.</td></tr>
+        <tr><td><strong>Điểm nghẽn</strong> (constraint)</td><td>Khâu yếu nhất quyết định năng lực của toàn hệ thống.</td></tr>
+        <tr><td><strong>SOP</strong></td><td>Quy trình thao tác chuẩn — tài liệu để người mới làm ra kết quả giống người cũ.</td></tr>
+        <tr><td><strong>ROIC</strong></td><td>Tỷ suất lợi nhuận trên vốn đầu tư — thước đo chất lượng của quyết định mở rộng.</td></tr>
+        <tr><td><strong>Cannibalization</strong></td><td>Quán mới lấy khách của quán cũ thay vì tạo khách mới.</td></tr>
+        <tr><td><strong>Cohort / RFM</strong></td><td>Phương pháp phân tích hành vi khách theo nhóm thời gian và theo mức độ gần đây – tần suất – giá trị.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Nguồn lý thuyết</h4>
+    <ul>
+      <li>Eliyahu M. Goldratt — <em>The Goal</em> (1984): lý thuyết điểm nghẽn.</li>
+      <li>John D. C. Little (1961): định luật hàng đợi L = λW.</li>
+      <li>Michael Kasavana &amp; Donald Smith — <em>Menu Engineering</em> (1982).</li>
+      <li>Larry E. Greiner — “Evolution and Revolution as Organizations Grow”, <em>HBR</em> (1972).</li>
+      <li>Paul H. Rubin (1978); Jensen &amp; Meckling (1976): lý thuyết người đại diện &amp; nhượng quyền.</li>
+      <li>T. P. Wright (1936): đường cong học tập.</li>
+      <li>Charles T. Horngren — <em>Cost Accounting</em>: phân tích CVP và biên đóng góp.</li>
+      <li>David L. Huff (1964): mô hình trọng lực bán lẻ để ước lượng thị phần theo khoảng cách.</li>
+    </ul>
+
+    <div class="foot">
+      Sổ tay này được lập từ dữ liệu POS thật của quán: <strong>70.480 hoá đơn</strong>,
+      <strong>150.541 sản phẩm</strong>, <strong>765 ngày bán</strong>, cập nhật tự động hàng ngày.
+      Các con số hiện trạng sẽ thay đổi theo mỗi lần làm mới dữ liệu — hãy đọc lại
+      <a href="dashboard.html">Dashboard</a> và <a href="financial-report.html">Báo cáo tài chính</a>
+      trước khi ra quyết định lớn. Phần lý thuyết dựa trên các mô hình quản trị đã công bố,
+      được diễn giải lại cho bối cảnh một quán trà tại Việt Nam.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'); if(!b) return;
+  var K='brand-theme';
+  try{var s=localStorage.getItem(K); if(s) document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(K,next);}catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

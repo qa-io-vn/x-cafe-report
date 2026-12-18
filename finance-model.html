@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô hình tài chính — X Cafe</title>
+</head>
+<body>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<style>
+:root{
+  --bg:#f0ece2; --panel:#faf8f2; --panel-2:#f5f2ea; --ink:#211f1b; --muted:#6c6559; --faint:#9a9184;
+  --line:#e4ddce; --line-strong:#d6cdba; --brand:#12674f; --accent:#bd6f26;
+  --s1:#0E7A5B; --s2:#C8792E; --s3:#2C68A8; --up:#12674f; --down:#b0463a;
+  --shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+    --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+    --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+  --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+  --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 90px;}
+
+/* ---- shared top nav ---- */
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;gap:2px;align-items:center;flex-wrap:nowrap;
+  overflow-x:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 14px;}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);
+  text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+
+/* ---- masthead ---- */
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:26px 0 4px;}
+.mast .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+  background:radial-gradient(120% 120% at 30% 20%,var(--accent),var(--brand));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;box-shadow:var(--shadow);}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;}
+.mast h1{margin:2px 0 0;font-size:31px;font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.2;}
+.mast .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:62ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.rule{height:1px;background:var(--line);margin:22px 0 26px;}
+
+/* ---- table of contents ---- */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 34px;}
+.toc h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
+.toc ol{margin:0;padding-left:18px;columns:2;column-gap:28px;font-size:13.6px;}
+.toc li{margin:0 0 6px;break-inside:avoid;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;}
+.toc a:hover{border-bottom-color:var(--brand);color:var(--brand);}
+@media(max-width:700px){.toc ol{columns:1}}
+
+/* ---- section headers ---- */
+.part{margin:52px 0 6px;padding-top:8px;border-top:2px solid var(--brand);}
+.part .n{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-weight:800;}
+.part h2{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.015em;text-wrap:balance;}
+.part p.lede{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:70ch;}
+h3{font-size:17.5px;margin:32px 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;}
+h4{font-size:14.5px;margin:22px 0 8px;font-weight:700;color:var(--brand);}
+p{margin:0 0 13px;max-width:74ch;}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:74ch;}
+li{margin:0 0 7px;}
+strong{font-weight:700;}
+em{color:var(--muted);}
+
+/* ---- theory callout ---- */
+.theory{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0 22px;}
+.theory .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s3);font-weight:800;}
+.theory h4{margin:5px 0 8px;color:var(--ink);font-size:15px;}
+.theory p:last-child{margin-bottom:0;}
+.theory .src{font-size:12px;color:var(--faint);margin-top:9px;font-style:italic;}
+
+/* ---- data callout ---- */
+.data{background:color-mix(in srgb,var(--s1) 8%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--s1);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.data .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s1);font-weight:800;}
+.data p:last-child{margin-bottom:0;}
+
+/* ---- warning ---- */
+.warn{background:color-mix(in srgb,var(--down) 7%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--down);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.warn .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--down);font-weight:800;}
+.warn p:last-child{margin-bottom:0;}
+
+/* ---- formula ---- */
+.formula{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;line-height:1.75;overflow-x:auto;}
+.formula b{color:var(--brand);}
+.formula .cmt{color:var(--faint);}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);}
+table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px;}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--panel-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.good{color:var(--up);font-weight:700;}
+.bad{color:var(--down);font-weight:700;}
+
+/* ---- stage cards ---- */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:22px 0;box-shadow:var(--shadow);border-top:3px solid var(--s1);}
+.stage.s2{border-top-color:var(--s2);} .stage.s3{border-top-color:var(--s3);}
+.stage.s4{border-top-color:var(--accent);} .stage.s5{border-top-color:var(--brand);}
+.stage .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.stage .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--s1);color:#fff;padding:4px 10px;border-radius:999px;flex:0 0 auto;}
+.stage.s2 .badge{background:var(--s2)} .stage.s3 .badge{background:var(--s3)}
+.stage.s4 .badge{background:var(--accent)} .stage.s5 .badge{background:var(--brand)}
+.stage h3{margin:0;font-size:19px;}
+.stage .when{font-size:12.5px;color:var(--faint);font-weight:600;}
+.stage .goal{font-size:14.5px;color:var(--muted);margin:6px 0 16px;}
+
+/* ---- gate ---- */
+.gate{background:var(--panel-2);border:1px dashed var(--line-strong);border-radius:10px;padding:14px 17px;margin:16px 0;}
+.gate .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800;}
+.gate ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;}
+
+/* ---- checklist ---- */
+.check{list-style:none;padding-left:0;}
+.check li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14px;}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;
+  border:1.5px solid var(--line-strong);border-radius:4px;background:var(--bg);}
+
+/* ---- KPI grid ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 24px;}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700;}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.02em;}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:2px;}
+
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:12px;line-height:1.75;}
+.foot a{color:var(--muted);}
+</style>
+
+<div class="wrap">
+  <div class="mast">
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div class="logo serif">X</div>
+      <div>
+        <div class="eyebrow">Mô hình tài chính · Khung chuẩn MBA</div>
+        <h1 class="serif">Tiền vào đâu, tiền ra đâu, và mở quán 2 có đáng không</h1>
+        <p class="sub">Dự báo 5 năm, thẩm định đầu tư bằng NPV/IRR, phân tích kịch bản và độ nhạy,
+          định giá doanh nghiệp — dựng trên <strong>25 tháng P&amp;L thật</strong>.</p>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+  <div class="rule"></div>
+
+  <div class="toc"><h2>Nội dung</h2><ol>
+    <li><a href="#phamvi">I — Phạm vi &amp; giả định</a></li>
+    <li><a href="#unit">II — Kinh tế đơn vị thật</a></li>
+    <li><a href="#dubao">III — Dự báo 5 năm, 3 kịch bản</a></li>
+    <li><a href="#quan2">IV — Thẩm định đầu tư quán 2</a></li>
+    <li><a href="#donhay">V — Phân tích độ nhạy</a></li>
+    <li><a href="#dongtien">VI — Dòng tiền &amp; vốn lưu động</a></li>
+    <li><a href="#dinhgia">VII — Định giá doanh nghiệp</a></li>
+    <li><a href="#canhbao">VIII — Chỉ số &amp; ngưỡng cảnh báo</a></li>
+  </ol></div>
+
+  <section id="phamvi">
+    <div class="part"><div class="n">Phần I</div><h2>Phạm vi &amp; giả định</h2>
+      <p class="lede">Nguyên tắc: tách bạch rõ đâu là <strong>số liệu thật</strong> và
+        đâu là <strong>giả định</strong>. Mọi kết luận chỉ đáng tin bằng giả định yếu nhất của nó.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Đầu vào</th><th class="num">Giá trị</th><th>Nguồn</th></tr></thead>
+      <tbody>
+        <tr><td>Doanh thu/tháng (run-rate)</td><td class="num">249.053.333 ₫</td><td class="good">Thật — 3 tháng đầy đủ gần nhất</td></tr>
+        <tr><td>Biên gộp</td><td class="num">66,5%</td><td class="good">Thật — 3 tháng gần nhất</td></tr>
+        <tr><td>Chi phí vận hành/tháng</td><td class="num">70.638.333 ₫</td><td class="good">Thật — 3 tháng gần nhất</td></tr>
+        <tr><td>Vốn đầu tư quán 2</td><td class="num">600.000.000 ₫</td><td class="bad">Giả định — tương đương CCDC luỹ kế quán 1 (606 tr)</td></tr>
+        <tr><td>Tỷ suất chiết khấu (WACC)</td><td class="num">15%</td><td class="bad">Giả định — mức phổ biến cho F&amp;B nhỏ tại VN</td></tr>
+        <tr><td>Đường cong khởi động quán 2</td><td class="num">65% → 80% → 90%</td><td class="bad">Giả định — theo cổng ra ở Sổ tay chuỗi</td></tr>
+        <tr><td>Lạm phát chi phí vận hành</td><td class="num">5%/năm</td><td class="bad">Giả định</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><div class="tag">Cảnh báo về chất lượng số liệu</div>
+      <p>Biên ròng ~38% là <strong>cao bất thường</strong> so với mặt bằng ngành F&amp;B (thường 10–20%).
+        Có hai khả năng: (a) quán thực sự vận hành rất hiệu quả nhờ mặt bằng tốt và biên gộp cao,
+        hoặc (b) <strong>chi phí P&amp;L chưa phản ánh đủ</strong> — ví dụ công sức của chủ chưa
+        được tính thành lương, hoặc khấu hao tài sản chưa được ghi nhận. Trước khi dùng con số này
+        để gọi vốn hay bán lại, <strong>phải kiểm tra lại điểm (b)</strong>.</p>
+    </div>
+  </section>
+
+  <section id="unit">
+    <div class="part"><div class="n">Phần II</div><h2>Kinh tế đơn vị thật</h2>
+      <p class="lede">Phát hiện quan trọng nhất của toàn bộ mô hình.</p></div>
+
+    <div class="data"><div class="tag">Kinh tế hiện tại tốt hơn nhiều so với con số luỹ kế</div>
+      <p>Biên ròng <strong>luỹ kế</strong> toàn kỳ là 27,4%, nhưng biên ròng <strong>3 tháng gần nhất</strong>
+        là <strong>37,7%</strong>. Chênh lệch đến từ chi phí công cụ dụng cụ &amp; đầu tư ban đầu:
+        trung bình <strong>24,2 triệu/tháng</strong> trên toàn kỳ nhưng chỉ còn
+        <strong>1 triệu/tháng</strong> hiện nay — tức phần lớn là chi phí thiết lập ban đầu đã trả xong.</p>
+      <p><strong>Hệ quả:</strong> khi thẩm định quán 2, phải dùng kinh tế <em>trạng thái ổn định</em>
+        (~38% biên ròng) chứ không phải con số luỹ kế 27,4%. Dùng nhầm sẽ đánh giá thấp cơ hội đáng kể.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ tiêu</th><th class="num">Luỹ kế 25 tháng</th><th class="num">12 tháng gần nhất</th><th class="num">3 tháng gần nhất</th></tr></thead>
+      <tbody>
+        <tr><td>Doanh thu / tháng</td><td class="num">239.148.300</td><td class="num">264.301.125</td><td class="num">249.053.333</td></tr>
+        <tr><td>Biên gộp</td><td class="num">65,3%</td><td class="num">66,0%</td><td class="num good">66,5%</td></tr>
+        <tr><td>Chi phí vận hành / tháng</td><td class="num">67.518.640</td><td class="num">72.858.500</td><td class="num">70.638.333</td></tr>
+        <tr><td>CCDC &amp; đầu tư / tháng</td><td class="num bad">24.200.000</td><td class="num">416.667</td><td class="num good">1.000.000</td></tr>
+        <tr><td>Lợi nhuận ròng / tháng</td><td class="num">64.523.682</td><td class="num">101.266.339</td><td class="num good">93.891.883</td></tr>
+        <tr><td>Biên ròng</td><td class="num">27,0%</td><td class="num good">38,3%</td><td class="num good">37,7%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Điểm hoà vốn &amp; biên an toàn (theo run-rate hiện tại)</h4>
+    <div class="formula">Hoà vốn/tháng = 70.638.333 ÷ 0,665 = <b>106.223.000 ₫</b>
+Doanh thu thực tế       = 249.053.000 ₫
+<b>Biên an toàn = 57,3%</b>  <span class="cmt">doanh thu có thể giảm 57% trước khi lỗ</span>
+DOL = 1,74              <span class="cmt">doanh thu −10% ⇒ lợi nhuận −17%</span></div>
+    <p>Biên an toàn 57,3% là vùng rất an toàn. Kết hợp với DOL chỉ 1,74 (thấp), mô hình này
+      <strong>chịu được cú sốc doanh thu tốt</strong> — điều kiện thuận lợi để chấp nhận rủi ro mở rộng.</p>
+  </section>
+
+  <section id="dubao">
+    <div class="part"><div class="n">Phần III</div><h2>Dự báo 5 năm — quán hiện tại</h2>
+      <p class="lede">Ba kịch bản, khác nhau ở đúng một biến: tốc độ tăng trưởng doanh thu.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Kịch bản</th><th>Giả định</th><th class="num">LN ròng Năm 1</th><th class="num">LN ròng Năm 5</th><th class="num">Tổng LN 5 năm</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Thận trọng</strong></td><td>Doanh thu tiếp tục giảm 5%/năm (xu hướng hiện tại)</td><td class="num">1.139.785.601</td><td class="num bad">588.450.838</td><td class="num">4.308.105.033</td></tr>
+        <tr><td><strong>Cơ sở</strong></td><td>Doanh thu đi ngang, chi phí tăng 5%/năm</td><td class="num">1.139.785.601</td><td class="num">957.109.574</td><td class="num">5.253.371.423</td></tr>
+        <tr><td><strong>Tích cực</strong></td><td>Tăng 12%/năm nhờ thực thi lộ trình (combo + mang về)</td><td class="num">1.139.785.601</td><td class="num good">2.096.948.101</td><td class="num good">7.942.081.953</td></tr>
+      </tbody>
+    </table></div>
+    <div class="data"><div class="tag">Khoảng cách giữa các kịch bản</div>
+      <p>Chênh lệch giữa kịch bản Thận trọng và Tích cực là <strong>3,63 tỷ ₫ lợi nhuận trong 5 năm</strong> —
+        gấp hơn 6 lần vốn đầu tư một quán mới. Đáng chú ý: kịch bản Tích cực <strong>không cần thêm
+        mặt bằng nào</strong>, chỉ cần thực thi ba việc đã nêu (combo, mang về, giữ chân khách).
+        Đây là lập luận tài chính mạnh nhất cho việc <em>tối ưu quán hiện tại trước khi mở rộng</em>.</p>
+    </div>
+    <div class="warn"><div class="tag">Lưu ý</div>
+      <p>Kịch bản Thận trọng không phải là bi quan — nó chính là <strong>ngoại suy xu hướng đang diễn ra</strong>
+        (doanh thu giảm 5 tháng liên tiếp). Nếu không can thiệp gì, đây mới là kịch bản mặc định.</p>
+    </div>
+  </section>
+
+  <section id="quan2">
+    <div class="part"><div class="n">Phần IV</div><h2>Thẩm định đầu tư quán 2</h2>
+      <p class="lede">Câu hỏi: bỏ 600 triệu mở quán thứ hai có tạo ra giá trị không?</p></div>
+
+    <div class="theory"><div class="tag">Nền lý thuyết</div>
+      <h4>Thẩm định dự án đầu tư: NPV, IRR, thời gian hoàn vốn</h4>
+      <p><strong>NPV</strong> (giá trị hiện tại thuần) là thước đo đúng nhất: quy mọi dòng tiền tương lai
+        về hiện tại theo chi phí vốn. <strong>NPV &gt; 0 nghĩa là dự án tạo ra giá trị.</strong>
+        <strong>IRR</strong> là tỷ suất sinh lời nội tại — so với chi phí vốn để biết biên độ an toàn.
+        Thời gian hoàn vốn dễ hiểu nhưng bỏ qua giá trị tiền theo thời gian, nên chỉ dùng bổ trợ.</p>
+      <p class="src">Nền tảng: Brealey, Myers &amp; Allen — <em>Principles of Corporate Finance</em>.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Năm</th><th class="num">% quán 1</th><th class="num">Doanh thu</th><th class="num">LN gộp</th><th class="num">CP vận hành</th><th class="num">LN ròng</th><th class="num">Biên</th></tr></thead>
+      <tbody>
+        <tr><td>0 (đầu tư)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num bad">−600.000.000</td><td class="num">—</td></tr>
+        <tr><td>1</td><td class="num">65%</td><td class="num">1.942.615.997</td><td class="num">1.291.839.638</td><td class="num">840.000.000</td><td class="num">451.839.638</td><td class="num">23,3%</td></tr>
+        <tr><td>2</td><td class="num">80%</td><td class="num">2.390.911.997</td><td class="num">1.589.956.478</td><td class="num">882.000.000</td><td class="num">707.956.478</td><td class="num">29,6%</td></tr>
+        <tr><td>3</td><td class="num">90%</td><td class="num">2.689.775.996</td><td class="num">1.788.701.038</td><td class="num">926.100.000</td><td class="num">862.601.038</td><td class="num">32,1%</td></tr>
+        <tr><td>4</td><td class="num">90%</td><td class="num">2.689.775.996</td><td class="num">1.788.701.038</td><td class="num">972.405.000</td><td class="num">816.296.038</td><td class="num">30,3%</td></tr>
+        <tr><td>5</td><td class="num">90%</td><td class="num">2.689.775.996</td><td class="num">1.788.701.038</td><td class="num">1.021.025.250</td><td class="num">767.675.788</td><td class="num">28,5%</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">NPV @ 15%</div><div class="v good">1,74 tỷ ₫</div><div class="d">&gt; 0 → tạo giá trị</div></div>
+      <div class="kpi"><div class="k">IRR</div><div class="v good">97,7%</div><div class="d">so với WACC 15%</div></div>
+      <div class="kpi"><div class="k">Hoàn vốn</div><div class="v good">14,5 tháng</div><div class="d">ngưỡng ≤ 24 tháng</div></div>
+      <div class="kpi"><div class="k">Kết luận</div><div class="v good">Khả thi</div><div class="d">nếu đạt giả định</div></div>
+    </div>
+
+    <div class="warn"><div class="tag">Đọc con số IRR 97,7% cho đúng</div>
+      <p>IRR gần 100% là rất cao và <strong>không nên tin tuyệt đối</strong>. Nó phản ánh hai điều:
+        biên gộp thật sự cao (66,5%), và vốn đầu tư giả định tương đối thấp so với dòng tiền tạo ra.
+        <strong>Vốn đầu tư 600 triệu là giả định, không phải số liệu thật</strong> — nếu chi phí
+        mặt bằng, đặt cọc và thi công thực tế cao gấp đôi, IRR sẽ giảm mạnh.
+        <strong>Việc cần làm trước tiên là lấy báo giá thi công thật</strong>, rồi chạy lại mô hình này.</p>
+    </div>
+  </section>
+
+  <section id="donhay">
+    <div class="part"><div class="n">Phần V</div><h2>Phân tích độ nhạy</h2>
+      <p class="lede">Dự án chịu được cú sốc đến mức nào trước khi hết hấp dẫn?</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Kịch bản</th><th class="num">NPV @ 15%</th><th class="num">IRR</th><th>Đánh giá</th></tr></thead>
+      <tbody>
+        <tr><td>Cơ sở</td><td class="num good">1.743.785.476</td><td class="num good">97,7%</td><td>Rất hấp dẫn</td></tr>
+        <tr><td>Doanh thu −20%</td><td class="num good">661.051.382</td><td class="num good">49,7%</td><td>Vẫn tốt</td></tr>
+        <tr><td>Doanh thu −30%</td><td class="num">119.684.334</td><td class="num">21,9%</td><td>Chấp nhận được, biên mỏng</td></tr>
+        <tr><td>Chi phí vận hành +20%</td><td class="num good">1.129.808.477</td><td class="num good">70,3%</td><td>Vẫn tốt</td></tr>
+        <tr><td>Doanh thu −20% <em>và</em> chi phí +20%</td><td class="num">47.074.383</td><td class="num">17,7%</td><td class="bad">Sát ngưỡng — gần như không còn biên an toàn</td></tr>
+      </tbody>
+    </table></div>
+    <div class="data"><div class="tag">Kết luận từ độ nhạy</div>
+      <p>Dự án chịu được <strong>một</strong> cú sốc lớn, nhưng <strong>không chịu được hai cú sốc cùng lúc</strong>.
+        Kịch bản xấu nhất (doanh thu thấp hơn 20% <em>và</em> chi phí cao hơn 20%) cho IRR 17,7% —
+        chỉ nhỉnh hơn chi phí vốn 15%, tức gần như không được đền bù cho rủi ro.
+        <strong>Biến rủi ro nhất là tiền thuê mặt bằng</strong>, vì nó vừa lớn vừa cố định vừa
+        không đàm phán lại được sau khi ký. Đây chính là lý do Sổ tay chuỗi đặt trần
+        <strong>tiền thuê ≤ 11% doanh thu dự kiến</strong>.</p>
+    </div>
+  </section>
+
+  <section id="dongtien">
+    <div class="part"><div class="n">Phần VI</div><h2>Dòng tiền &amp; vốn lưu động</h2></div>
+    <div class="data"><div class="tag">Lợi thế lớn của mô hình quán trà</div>
+      <p><strong>Chu kỳ tiền mặt âm.</strong> Khách trả tiền ngay (71,7% chuyển khoản, phần còn lại tiền mặt),
+        trong khi nhà cung cấp thường cho công nợ. Nghĩa là quán <strong>thu tiền trước khi phải trả tiền</strong> —
+        tăng trưởng tự tài trợ được, không cần vay vốn lưu động. Đây là đặc điểm tài chính hấp dẫn nhất
+        của mô hình này và cần được nêu rõ khi gọi vốn.</p>
+    </div>
+    <h4>Nguyên tắc quản trị dòng tiền khi mở rộng</h4>
+    <ul>
+      <li><strong>Dự phòng 6 tháng chi phí vận hành</strong> cho quán mới (≈ 420 triệu) —
+        tách riêng, không lấy từ dòng tiền quán 1 tới mức làm quán 1 suy yếu.</li>
+      <li><strong>Không dùng vốn vay ngắn hạn</strong> cho đầu tư dài hạn (fit-out) — sai lệch kỳ hạn
+        là nguyên nhân phá sản phổ biến nhất của chuỗi nhỏ.</li>
+      <li><strong>Tách quỹ đầu tư và quỹ vận hành</strong>, hai tài khoản khác nhau.</li>
+      <li><strong>Đẩy tỷ lệ không tiền mặt lên ≥ 80%</strong> (hiện 71,7%) để dòng tiền minh bạch
+        và giảm rủi ro thất thoát khi số điểm bán tăng.</li>
+    </ul>
+  </section>
+
+  <section id="dinhgia">
+    <div class="part"><div class="n">Phần VII</div><h2>Định giá doanh nghiệp</h2>
+      <p class="lede">Hữu ích khi gọi vốn, bán lại, hoặc chia phần cho đối tác.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Phương pháp</th><th class="num">Giá trị ước tính</th><th>Nhận xét</th></tr></thead>
+      <tbody>
+        <tr><td>Bội số 2× lợi nhuận năm</td><td class="num">2.279.571.203</td><td>Mức người mua thận trọng trả cho quán đơn lẻ</td></tr>
+        <tr><td>Bội số 3× lợi nhuận năm</td><td class="num">3.419.356.804</td><td><strong>Mức hợp lý nhất</strong> cho quán vận hành tốt, có dữ liệu minh bạch</td></tr>
+        <tr><td>Bội số 4× lợi nhuận năm</td><td class="num">4.559.142.405</td><td>Chỉ đạt được nếu đã hết phụ thuộc chủ và có SOP đầy đủ</td></tr>
+        <tr><td>DCF (WACC 15%, g 3%)</td><td class="num">8.684.697.537</td><td class="bad">Trần lý thuyết — xem cảnh báo bên dưới</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><div class="tag">Vì sao KHÔNG nên dùng con số DCF</div>
+      <p>DCF giả định doanh nghiệp hoạt động vĩnh viễn. Nhưng quán này <strong>phụ thuộc vào một hợp đồng
+        thuê có thời hạn</strong> và vào sự hiện diện của chủ — hai điều kiện không vĩnh viễn.
+        Thị trường thực tế cho quán F&amp;B đơn lẻ tại Việt Nam giao dịch quanh <strong>2–4 lần
+        lợi nhuận năm</strong>. Vì vậy khoảng <strong>2,3–4,6 tỷ ₫</strong> là con số nên dùng khi đàm phán,
+        và DCF chỉ nên xem như trần lý thuyết nếu mô hình được hệ thống hoá thành chuỗi.</p>
+    </div>
+    <div class="data"><div class="tag">Cách tăng giá trị doanh nghiệp nhanh nhất</div>
+      <p>Bội số định giá phụ thuộc chủ yếu vào <strong>mức độ độc lập với người chủ</strong>.
+        Cùng một mức lợi nhuận, quán chạy được khi chủ vắng mặt được trả bội số cao hơn hẳn quán
+        không chạy được. Nói cách khác, việc hoàn thành Lớp 1–2 và Lớp 4 trong
+        <a href="management-handbook.html">Sổ tay quản trị</a> có thể làm tăng giá trị doanh nghiệp
+        thêm <strong>1–2 tỷ ₫</strong> mà không cần tăng thêm một đồng doanh thu nào.</p>
+    </div>
+  </section>
+
+  <section id="canhbao">
+    <div class="part"><div class="n">Phần VIII</div><h2>Chỉ số &amp; ngưỡng cảnh báo</h2></div>
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Ngưỡng an toàn</th><th class="num">Báo động khi</th><th>Nhịp</th></tr></thead>
+      <tbody>
+        <tr><td>Biên gộp</td><td class="num good">66,5%</td><td class="num">≥ 62%</td><td class="num bad">&lt; 60%</td><td>Tháng</td></tr>
+        <tr><td>Biên ròng</td><td class="num good">37,7%</td><td class="num">≥ 25%</td><td class="num bad">&lt; 15%</td><td>Tháng</td></tr>
+        <tr><td>Biên an toàn</td><td class="num good">57,3%</td><td class="num">≥ 40%</td><td class="num bad">&lt; 25%</td><td>Tháng</td></tr>
+        <tr><td>Tiền thuê / doanh thu</td><td class="num good">10,4%</td><td class="num">≤ 11%</td><td class="num bad">&gt; 15%</td><td>Tháng</td></tr>
+        <tr><td>Lương / doanh thu</td><td class="num good">10,4%</td><td class="num">≤ 18%</td><td class="num bad">&gt; 25%</td><td>Tháng</td></tr>
+        <tr><td>Giá vốn / doanh thu</td><td class="num">33,5%</td><td class="num">≤ 35%</td><td class="num bad">&gt; 38%</td><td>Tuần</td></tr>
+        <tr><td>Tăng trưởng doanh thu</td><td class="num bad">giảm 5 tháng</td><td class="num">≥ 0%</td><td class="num bad">giảm 3 tháng liên tiếp</td><td>Tháng</td></tr>
+        <tr><td>Dự phòng tiền mặt</td><td class="num">—</td><td class="num">≥ 3 tháng CP</td><td class="num bad">&lt; 1 tháng</td><td>Tháng</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Công thức cần thuộc</h4>
+    <div class="formula">Hoà vốn        = Chi phí cố định ÷ Biên đóng góp %
+Biên an toàn   = (Doanh thu − Hoà vốn) ÷ Doanh thu
+DOL            = Lợi nhuận gộp ÷ Lợi nhuận ròng
+NPV            = Σ [ Dòng tiền năm t ÷ (1 + WACC)^t ] − Vốn đầu tư
+IRR            = tỷ suất chiết khấu làm NPV = 0
+Hoàn vốn       = Vốn đầu tư ÷ Dòng tiền ròng năm
+Định giá       = Lợi nhuận ròng năm × Bội số (2–4× với quán đơn lẻ)</div>
+
+    <div class="foot">
+      Số liệu thật lấy từ <strong>25 tháng P&amp;L</strong> và <strong>69.695 hoá đơn</strong>,
+      cập nhật tự động hàng ngày — chạy lại mô hình sau mỗi lần làm mới dữ liệu.
+      Các giả định (vốn đầu tư, WACC, đường cong khởi động) được đánh dấu rõ ở Phần I và
+      <strong>cần thay bằng số liệu thật trước khi ra quyết định đầu tư</strong>.
+      Xem thêm <a href="chain-roadmap.html">Sổ tay chuỗi</a>,
+      <a href="strategy-analysis.html">Phân tích chiến lược</a>,
+      <a href="management-handbook.html">Sổ tay quản trị</a>,
+      <a href="financial-report.html">Báo cáo tài chính</a>.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'); if(!b) return;
+  var K='brand-theme';
+  try{var s=localStorage.getItem(K); if(s) document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(K,next);}catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

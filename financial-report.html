@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo tài chính — X Cafe</title>
+</head>
+<body>
+<style>
+:root{
+  --bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;
+  --line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;
+  --up:#12674f;--down:#b0463a;--shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);}}
+:root[data-theme="light"]{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;}
+:root[data-theme="dark"]{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;line-height:1.5;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 70px;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--brand);padding-bottom:16px;margin-bottom:6px;}
+.head h1{margin:0;font-size:25px;font-weight:700;letter-spacing:-.01em;}
+.head .m{color:var(--muted);font-size:13.5px;margin-top:4px;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:38px;height:34px;border-radius:10px;font-size:16px;}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+.note{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--muted);margin:14px 0;}
+h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--brand);margin:30px 0 12px;border-bottom:1px solid var(--line);padding-bottom:7px;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 4px;box-shadow:var(--shadow);overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);border-bottom:1.5px solid var(--line-strong);}
+th:first-child,td:first-child{text-align:left;}
+tbody td{border-bottom:1px solid var(--line);}
+tr.group td{font-weight:700;background:var(--panel-2);}
+tr.sub td:first-child{padding-left:26px;color:var(--muted);font-weight:400;}
+tr.total td{font-weight:700;border-top:1.5px solid var(--line-strong);border-bottom:2px solid var(--line-strong);}
+tr.total.hi td{color:var(--brand);font-size:14px;}
+.pct{color:var(--faint);font-size:11.5px;}
+.pos{color:var(--up);font-weight:600}.neg{color:var(--down);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 4px;}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow);}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+.kpi .v{font-size:22px;font-weight:700;margin-top:5px;}
+.kpi .s{font-size:12px;color:var(--faint);margin-top:2px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+svg{display:block;width:100%;height:auto;overflow:visible}text{fill:var(--muted)}
+.gridln{stroke:var(--line);stroke-dasharray:2 4}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:3px}
+.foot{margin-top:30px;color:var(--faint);font-size:11.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media print{.tbtn{display:none}body{background:#fff}}
+</style>
+<style>
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:4px;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;overflow-x:auto;white-space:nowrap;box-shadow:var(--shadow);}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+</style>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="tag">Báo cáo quản trị nội bộ</div>
+      <h1 class="serif">Báo cáo Kết quả Hoạt động Kinh doanh</h1>
+      <div class="m" id="sub"></div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+  <div class="note" id="basis"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2 class="sec">I. Báo cáo kết quả kinh doanh (theo năm)</h2>
+  <div class="card"><table id="pnl"></table></div>
+  <div class="note">Đơn vị: đồng (₫). Cột <b>% DT</b> = tỷ lệ trên doanh thu thuần. 2024 chỉ gồm 6 tháng (7–12); 2026 là số luỹ kế đến hết kỳ dữ liệu.</div>
+
+  <h2 class="sec">II. Chỉ số tài chính &amp; xu hướng</h2>
+  <div class="two">
+    <div class="card" style="padding:14px 16px"><h3 style="margin:0 0 2px;font-size:14px">Biên lợi nhuận theo năm</h3><div style="font-size:12px;color:var(--muted);margin-bottom:8px">lãi gộp & lãi ròng (%)</div><div id="c_margin"></div><div class="legend"><span><span class="dot" style="background:var(--s1)"></span>Biên lãi gộp</span><span><span class="dot" style="background:var(--s2)"></span>Biên lãi ròng</span></div></div>
+    <div class="card" style="padding:14px 16px"><h3 style="margin:0 0 2px;font-size:14px">Doanh thu &amp; lợi nhuận theo quý</h3><div style="font-size:12px;color:var(--muted);margin-bottom:8px">doanh thu thuần (cột) · lợi nhuận ròng (cột)</div><div id="c_quarter"></div><div class="legend"><span><span class="dot" style="background:var(--s3)"></span>Doanh thu thuần</span><span><span class="dot" style="background:var(--s1)"></span>Lợi nhuận ròng</span></div></div>
+  </div>
+
+  <h2 class="sec">III. Cơ cấu doanh thu</h2>
+  <div class="card"><table id="mix"></table></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const F={"meta":{"generated":"2026-07-25 08:01","brand":"X Cafe","store":"X Cafe - Khu Đô Thị X","range":"2024-07 .. 2026-07","note":"Doanh thu & giá vốn từ giao dịch POS + báo cáo giá vốn POS. Chưa gồm bảng cân đối kế toán (POS không có dữ liệu tài sản/nợ/vốn)."},"total":{"rev_gross":5958705000,"deduct":41142500,"rev_net":5917562500,"cogs":2052904941,"salary":646500000,"rent":616250000,"utilities":245800000,"tax":73077000,"other_op":105526000,"depreciation":605000000,"profit":1572504559,"gross_profit":3864657559,"opex":1614076000,"ebt":1645581559,"net_profit":1572504559,"ebitda":2250581559,"gross_margin":65.3,"net_margin":26.6,"cogs_pct":34.7,"opex_pct":37.5,"period":"Toàn kỳ","months":25,"range":"2024-07..2026-07"},"years":[{"period":"2024","months":6,"range":"2024-07..2024-12","rev_gross":1184475000,"deduct":40422000,"rev_net":1144053000,"cogs":420169626,"salary":127000000,"rent":125000000,"utilities":53900000,"tax":0,"other_op":20098000,"depreciation":250000000,"profit":147885374,"gross_profit":723883374,"opex":325998000,"ebt":147885374,"net_profit":147885374,"ebitda":397885374,"gross_margin":63.3,"net_margin":12.9,"cogs_pct":36.7,"opex_pct":50.3},{"period":"2025","months":12,"range":"2025-01..2025-12","rev_gross":2917211000,"deduct":475000,"rev_net":2916736000,"cogs":1003895265,"salary":331500000,"rent":307000000,"utilities":140600000,"tax":9000000,"other_op":40084000,"depreciation":350000000,"profit":734656735,"gross_profit":1912840735,"opex":819184000,"ebt":743656735,"net_profit":734656735,"ebitda":1093656735,"gross_margin":65.6,"net_margin":25.2,"cogs_pct":34.4,"opex_pct":40.1},{"period":"2026","months":7,"range":"2026-01..2026-07","rev_gross":1857019000,"deduct":245500,"rev_net":1856773500,"cogs":628840050,"salary":188000000,"rent":184250000,"utilities":51300000,"tax":64077000,"other_op":45344000,"depreciation":5000000,"profit":689962450,"gross_profit":1227933450,"opex":468894000,"ebt":754039450,"net_profit":689962450,"ebitda":759039450,"gross_margin":66.1,"net_margin":37.2,"cogs_pct":33.9,"opex_pct":25.5}],"quarters":[{"rev_gross":511540000,"deduct":38858500,"rev_net":472681500,"cogs":182323276,"salary":50000000,"rent":50000000,"utilities":15300000,"tax":0,"other_op":5037000,"depreciation":100000000,"profit":70021224,"gross_profit":290358224,"opex":120337000,"ebt":70021224,"net_profit":70021224,"ebitda":170021224,"gross_margin":61.4,"net_margin":14.8,"cogs_pct":38.6,"opex_pct":46.6,"period":"2024-Q3","months":3},{"rev_gross":672935000,"deduct":1563500,"rev_net":671371500,"cogs":237846350,"salary":77000000,"rent":75000000,"utilities":38600000,"tax":0,"other_op":15061000,"depreciation":150000000,"profit":77864150,"gross_profit":433525150,"opex":205661000,"ebt":77864150,"net_profit":77864150,"ebitda":227864150,"gross_margin":64.6,"net_margin":11.6,"cogs_pct":35.4,"opex_pct":53.0,"period":"2024-Q4","months":3},{"rev_gross":667327000,"deduct":121000,"rev_net":667206000,"cogs":231927034,"salary":80000000,"rent":75000000,"utilities":29900000,"tax":0,"other_op":10145000,"depreciation":150000000,"profit":90233966,"gross_profit":435278966,"opex":195045000,"ebt":90233966,"net_profit":90233966,"ebitda":240233966,"gross_margin":65.2,"net_margin":13.5,"cogs_pct":34.8,"opex_pct":51.7,"period":"2025-Q1","months":3},{"rev_gross":728685000,"deduct":0,"rev_net":728685000,"cogs":251356724,"salary":82000000,"rent":75000000,"utilities":35000000,"tax":9000000,"other_op":15981000,"depreciation":150000000,"profit":110347276,"gross_profit":477328276,"opex":207981000,"ebt":119347276,"net_profit":110347276,"ebitda":269347276,"gross_margin":65.5,"net_margin":15.1,"cogs_pct":34.5,"opex_pct":49.1,"period":"2025-Q2","months":3},{"rev_gross":795675000,"deduct":126500,"rev_net":795548500,"cogs":273292179,"salary":90000000,"rent":78000000,"utilities":47700000,"tax":0,"other_op":7857000,"depreciation":50000000,"profit":248699321,"gross_profit":522256321,"opex":223557000,"ebt":248699321,"net_profit":248699321,"ebitda":298699321,"gross_margin":65.6,"net_margin":31.3,"cogs_pct":34.4,"opex_pct":34.4,"period":"2025-Q3","months":3},{"rev_gross":725524000,"deduct":227500,"rev_net":725296500,"cogs":247319328,"salary":79500000,"rent":79000000,"utilities":28000000,"tax":0,"other_op":6101000,"depreciation":0,"profit":285376172,"gross_profit":477977172,"opex":192601000,"ebt":285376172,"net_profit":285376172,"ebitda":285376172,"gross_margin":65.9,"net_margin":39.3,"cogs_pct":34.1,"opex_pct":26.6,"period":"2025-Q4","months":3},{"rev_gross":907069000,"deduct":9500,"rev_net":907059500,"cogs":309815907,"salary":79000000,"rent":79000000,"utilities":15000000,"tax":40735000,"other_op":32260000,"depreciation":1000000,"profit":350248593,"gross_profit":597243593,"opex":205260000,"ebt":390983593,"net_profit":350248593,"ebitda":391983593,"gross_margin":65.8,"net_margin":38.6,"cogs_pct":34.2,"opex_pct":22.7,"period":"2026-Q1","months":3},{"rev_gross":767830000,"deduct":236000,"rev_net":767594000,"cogs":257479569,"salary":82500000,"rent":79000000,"utilities":36300000,"tax":23342000,"other_op":10136000,"depreciation":3000000,"profit":275836431,"gross_profit":510114431,"opex":207936000,"ebt":299178431,"net_profit":275836431,"ebitda":302178431,"gross_margin":66.5,"net_margin":35.9,"cogs_pct":33.5,"opex_pct":27.5,"period":"2026-Q2","months":3},{"rev_gross":182120000,"deduct":0,"rev_net":182120000,"cogs":61544574,"salary":26500000,"rent":26250000,"utilities":0,"tax":0,"other_op":2948000,"depreciation":1000000,"profit":63877426,"gross_profit":120575426,"opex":55698000,"ebt":63877426,"net_profit":63877426,"ebitda":64877426,"gross_margin":66.2,"net_margin":35.1,"cogs_pct":33.8,"opex_pct":31.1,"period":"2026-Q3","months":1}],"monthly":[{"rev_gross":4700000,"deduct":480000,"rev_net":4220000,"cogs":1637511,"salary":0,"rent":0,"utilities":0,"tax":0,"other_op":0,"depreciation":0,"profit":2582489,"period":"2024-07"},{"rev_gross":283415000,"deduct":38350000,"rev_net":245065000,"cogs":100728355,"salary":0,"rent":25000000,"utilities":3300000,"tax":0,"other_op":3738000,"depreciation":50000000,"profit":62298645,"period":"2024-08"},{"rev_gross":223425000,"deduct":28500,"rev_net":223396500,"cogs":79957410,"salary":50000000,"rent":25000000,"utilities":12000000,"tax":0,"other_op":1299000,"depreciation":50000000,"profit":5140090,"period":"2024-09"},{"rev_gross":240565000,"deduct":808500,"rev_net":239756500,"cogs":85574153,"salary":25000000,"rent":25000000,"utilities":12000000,"tax":0,"other_op":965000,"depreciation":50000000,"profit":41217347,"period":"2024-10"},{"rev_gross":220860000,"deduct":90000,"rev_net":220770000,"cogs":78308571,"salary":26000000,"rent":25000000,"utilities":12000000,"tax":0,"other_op":11595000,"depreciation":50000000,"profit":17866429,"period":"2024-11"},{"rev_gross":211510000,"deduct":665000,"rev_net":210845000,"cogs":73963626,"salary":26000000,"rent":25000000,"utilities":14600000,"tax":0,"other_op":2501000,"depreciation":50000000,"profit":18780374,"period":"2024-12"},{"rev_gross":222035000,"deduct":83000,"rev_net":221952000,"cogs":77322222,"salary":27000000,"rent":25000000,"utilities":8000000,"tax":0,"other_op":8368000,"depreciation":50000000,"profit":26261778,"period":"2025-01"},{"rev_gross":214890000,"deduct":0,"rev_net":214890000,"cogs":74136223,"salary":30000000,"rent":25000000,"utilities":7000000,"tax":0,"other_op":695000,"depreciation":50000000,"profit":28058777,"period":"2025-02"},{"rev_gross":230402000,"deduct":38000,"rev_net":230364000,"cogs":80468589,"salary":23000000,"rent":25000000,"utilities":14900000,"tax":0,"other_op":1082000,"depreciation":50000000,"profit":35913411,"period":"2025-03"},{"rev_gross":230355000,"deduct":0,"rev_net":230355000,"cogs":79590015,"salary":27000000,"rent":25000000,"utilities":6500000,"tax":0,"other_op":12600000,"depreciation":50000000,"profit":29664985,"period":"2025-04"},{"rev_gross":257275000,"deduct":0,"rev_net":257275000,"cogs":88900857,"salary":27000000,"rent":25000000,"utilities":13000000,"tax":9000000,"other_op":1665000,"depreciation":50000000,"profit":42709143,"period":"2025-05"},{"rev_gross":241055000,"deduct":0,"rev_net":241055000,"cogs":82865852,"salary":28000000,"rent":25000000,"utilities":15500000,"tax":0,"other_op":1716000,"depreciation":50000000,"profit":37973148,"period":"2025-06"},{"rev_gross":267150000,"deduct":0,"rev_net":267150000,"cogs":92080646,"salary":32000000,"rent":25000000,"utilities":16000000,"tax":0,"other_op":2640000,"depreciation":50000000,"profit":49429354,"period":"2025-07"},{"rev_gross":260210000,"deduct":0,"rev_net":260210000,"cogs":89448742,"salary":30000000,"rent":26500000,"utilities":15700000,"tax":0,"other_op":2732000,"depreciation":0,"profit":95829258,"period":"2025-08"},{"rev_gross":268315000,"deduct":126500,"rev_net":268188500,"cogs":91762791,"salary":28000000,"rent":26500000,"utilities":16000000,"tax":0,"other_op":2485000,"depreciation":0,"profit":103440709,"period":"2025-09"},{"rev_gross":263975000,"deduct":0,"rev_net":263975000,"cogs":90486920,"salary":27000000,"rent":26250000,"utilities":14000000,"tax":0,"other_op":2892000,"depreciation":0,"profit":103346080,"period":"2025-10"},{"rev_gross":230794000,"deduct":227500,"rev_net":230566500,"cogs":78662046,"salary":26500000,"rent":26500000,"utilities":7000000,"tax":0,"other_op":1654000,"depreciation":0,"profit":90250454,"period":"2025-11"},{"rev_gross":230755000,"deduct":0,"rev_net":230755000,"cogs":78170362,"salary":26000000,"rent":26250000,"utilities":7000000,"tax":0,"other_op":1555000,"depreciation":0,"profit":91779638,"period":"2025-12"},{"rev_gross":235235000,"deduct":9500,"rev_net":235225500,"cogs":79554750,"salary":25000000,"rent":26250000,"utilities":8000000,"tax":10585000,"other_op":4115000,"depreciation":0,"profit":81720750,"period":"2026-01"},{"rev_gross":369965000,"deduct":0,"rev_net":369965000,"cogs":125655474,"salary":26000000,"rent":26250000,"utilities":7000000,"tax":16605000,"other_op":2453000,"depreciation":0,"profit":166001526,"period":"2026-02"},{"rev_gross":301869000,"deduct":0,"rev_net":301869000,"cogs":104605683,"salary":28000000,"rent":26500000,"utilities":0,"tax":13545000,"other_op":25692000,"depreciation":1000000,"profit":102526317,"period":"2026-03"},{"rev_gross":263875000,"deduct":176000,"rev_net":263699000,"cogs":88199311,"salary":26500000,"rent":26500000,"utilities":8000000,"tax":11800000,"other_op":3074000,"depreciation":1000000,"profit":98625689,"period":"2026-04"},{"rev_gross":256295000,"deduct":0,"rev_net":256295000,"cogs":86054920,"salary":26000000,"rent":26250000,"utilities":14300000,"tax":11542000,"other_op":3360000,"depreciation":1000000,"profit":87788080,"period":"2026-05"},{"rev_gross":247660000,"deduct":60000,"rev_net":247600000,"cogs":83225338,"salary":30000000,"rent":26250000,"utilities":14000000,"tax":0,"other_op":3702000,"depreciation":1000000,"profit":89422662,"period":"2026-06"},{"rev_gross":182120000,"deduct":0,"rev_net":182120000,"cogs":61544574,"salary":26500000,"rent":26250000,"utilities":0,"tax":0,"other_op":2948000,"depreciation":1000000,"profit":63877426,"period":"2026-07"}],"channel_by_year":{"2024":{"TẠI CHỖ":1137953000.0,"MANG VỀ":6100000.0},"2025":{"TẠI CHỖ":2913601000.0,"MANG VỀ":3135000.0},"2026":{"TẠI CHỖ":1855008500.0,"MANG VỀ":1765000.0}},"pay_by_year":{"2024":{"Không tiền mặt":802053000.0,"Tiền mặt":342000000.0},"2025":{"Không tiền mặt":2086966000.0,"Tiền mặt":829770000.0},"2026":{"Không tiền mặt":1344413500.0,"Tiền mặt":512360000.0}}};
+const $=s=>document.querySelector(s);
+const grp=n=>Math.round(n).toLocaleString('vi-VN');
+const vnd=n=>grp(n);
+function vndC(n){n=+n||0;const a=Math.abs(n);if(a>=1e9)return(n/1e9).toFixed(2).replace(/\.?0+$/,'')+' tỷ';if(a>=1e6)return(n/1e6).toFixed(0)+' tr';if(a>=1e3)return Math.round(n/1e3)+'k';return grp(n);}
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const NS='http://www.w3.org/2000/svg';
+function svg(w,h){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);return s;}
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+function render(){
+  const M=F.meta,T=F.total,Y=F.years;
+  $('#sub').innerHTML=`${M.brand} · ${M.store}<br>Kỳ báo cáo: ${M.range.replace('..','→')} · Lập ngày ${M.generated}`;
+  $('#basis').innerHTML='<b>Cơ sở lập:</b> '+M.note+' Số liệu đối chiếu khớp với báo cáo giá vốn/lợi nhuận của hệ thống POS.';
+  // KPIs (toàn kỳ)
+  const k=[['Doanh thu thuần (toàn kỳ)',vndC(T.rev_net)+' ₫',`${Y.length} năm dữ liệu`],
+    ['Lãi gộp',vndC(T.gross_profit)+' ₫',`biên ${T.gross_margin}%`],
+    ['Lợi nhuận sau thuế',vndC(T.net_profit)+' ₫',`biên ròng ${T.net_margin}%`],
+    ['EBITDA',vndC(T.ebitda)+' ₫','trước khấu hao & thuế']];
+  $('#kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+
+  // P&L table
+  const cols=[...Y,T]; const head=['Chỉ tiêu',...Y.map(y=>y.period.replace('20','')),'Toàn kỳ'];
+  const pctOf=(v,c)=>c.rev_net?`<span class="pct">${(v/c.rev_net*100).toFixed(1)}%</span>`:'';
+  const rows=[
+    ['g','Doanh thu bán hàng','rev_gross'],
+    ['s','(-) Các khoản giảm trừ (giảm giá, voucher)','deduct'],
+    ['t','Doanh thu thuần','rev_net'],
+    ['s','(-) Giá vốn hàng bán (NVL)','cogs'],
+    ['th','Lợi nhuận gộp','gross_profit'],
+    ['s','(-) Chi phí nhân công','salary'],
+    ['s','(-) Chi phí thuê mặt bằng','rent'],
+    ['s','(-) Điện, nước, internet','utilities'],
+    ['s','(-) Khấu hao & phân bổ công cụ','depreciation'],
+    ['s','(-) Chi phí khác','other_op'],
+    ['t','Lợi nhuận trước thuế','ebt'],
+    ['s','(-) Thuế, phí','tax'],
+    ['th','LỢI NHUẬN SAU THUẾ','net_profit'],
+  ];
+  let h=`<thead><tr><th>${head[0]}</th>`+head.slice(1).map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>';
+  for(const [cls,label,key] of rows){
+    const cl=cls==='g'?'group':cls==='t'?'total':cls==='th'?'total hi':'sub';
+    h+=`<tr class="${cl}"><td>${label}</td>`;
+    for(const c of cols){const v=c[key]||0;const showp=(cls!=='g');h+=`<td>${vnd(v)}${showp?' '+pctOf(Math.abs(v),c):''}</td>`;}
+    h+='</tr>';
+  }
+  // margin rows
+  h+=`<tr class="sub"><td>Biên lãi gộp</td>${cols.map(c=>`<td>${c.gross_margin}%</td>`).join('')}</tr>`;
+  h+=`<tr class="sub"><td>Biên lãi ròng</td>${cols.map(c=>`<td class="${c.net_margin>=20?'pos':''}">${c.net_margin}%</td>`).join('')}</tr>`;
+  h+='</tbody>';$('#pnl').innerHTML=h;
+
+  // margin trend chart
+  marginChart();
+  quarterChart();
+
+  // revenue mix table
+  const yrs=Object.keys(F.channel_by_year).sort();
+  let mh=`<thead><tr><th>Cơ cấu doanh thu</th>${yrs.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>`;
+  mh+='<tr class="group"><td>Theo kênh bán</td>'+yrs.map(()=>'<td></td>').join('')+'</tr>';
+  const chanKeys=[...new Set(yrs.flatMap(y=>Object.keys(F.channel_by_year[y])))];
+  for(const ck of chanKeys){mh+=`<tr class="sub"><td>${ck}</td>`+yrs.map(y=>{const t=Object.values(F.channel_by_year[y]).reduce((a,b)=>a+b,0);const v=F.channel_by_year[y][ck]||0;return `<td>${vndC(v)} <span class="pct">${t?(v/t*100).toFixed(0):0}%</span></td>`;}).join('')+'</tr>';}
+  mh+='<tr class="group"><td>Theo thanh toán</td>'+yrs.map(()=>'<td></td>').join('')+'</tr>';
+  for(const pk of ['Không tiền mặt','Tiền mặt']){mh+=`<tr class="sub"><td>${pk}</td>`+yrs.map(y=>{const t=Object.values(F.pay_by_year[y]).reduce((a,b)=>a+b,0);const v=F.pay_by_year[y][pk]||0;return `<td>${vndC(v)} <span class="pct">${t?(v/t*100).toFixed(0):0}%</span></td>`;}).join('')+'</tr>';}
+  mh+='</tbody>';$('#mix').innerHTML=mh;
+
+  $('#foot').innerHTML='<b>Ghi chú &amp; giới hạn:</b> Báo cáo lập theo cơ sở dồn tích doanh thu POS. '+
+    'Chưa bao gồm <b>Bảng cân đối kế toán</b> và <b>Báo cáo lưu chuyển tiền tệ</b> vì dữ liệu POS không chứa tài sản cố định, công nợ, vốn chủ sở hữu. '+
+    'Giá vốn = định mức NVL khai báo × sản lượng (cửa hàng chưa bật module quản lý kho POS Inventory nên chưa có giá vốn theo nhập–xuất–tồn thực tế). '+
+    'Với hộ kinh doanh nộp thuế theo phương pháp kê khai: doanh thu thuần là căn cứ tính thuế GTGT & TNCN. Nguồn: pos-data/raw · financials.py.';
+}
+
+function marginChart(){
+  const box=$('#c_margin');const W=box.clientWidth||460,H=210,ml=34,mr=10,mt=10,mb=26;const s=svg(W,H);
+  const iw=W-ml-mr,ih=H-mt-mb,Y=F.years,n=Y.length,max=80;
+  for(let t=0;t<=4;t++){const gy=mt+ih-ih*t/4;el('line',{x1:ml,y1:gy,x2:W-mr,y2:gy,class:'gridln'},s);el('text',{x:ml-6,y:gy+4,'text-anchor':'end','font-size':10},s).textContent=(max*t/4)+'%';}
+  const bw=iw/n;
+  Y.forEach((y,i)=>{const cx=ml+bw*i+bw/2;
+    [['gross_margin',css('--s1'),-1],['net_margin',css('--s2'),1]].forEach(([k,c,off])=>{const v=y[k],bh=ih*v/max,bx=cx+off*11-9;
+      const r=el('rect',{x:bx,y:mt+ih-bh,width:17,height:bh,rx:3,fill:c},s);
+      el('text',{x:bx+8.5,y:mt+ih-bh-4,'text-anchor':'middle','font-size':10,fill:'var(--ink)'},s).textContent=v+'%';});
+    el('text',{x:cx,y:H-8,'text-anchor':'middle','font-size':11},s).textContent=y.period;});
+  box.innerHTML='';box.appendChild(s);
+}
+function quarterChart(){
+  const box=$('#c_quarter');const W=box.clientWidth||460,H=210,ml=40,mr=10,mt=10,mb=30;const s=svg(W,H);
+  const Q=F.quarters,iw=W-ml-mr,ih=H-mt-mb,n=Q.length;
+  const max=Math.max(...Q.map(q=>q.rev_net))*1.1;const bw=iw/n;
+  for(let t=0;t<=4;t++){const gy=mt+ih-ih*t/4;el('line',{x1:ml,y1:gy,x2:W-mr,y2:gy,class:'gridln'},s);el('text',{x:ml-6,y:gy+4,'text-anchor':'end','font-size':10},s).textContent=vndC(max*t/4);}
+  Q.forEach((q,i)=>{const cx=ml+bw*i+bw/2;
+    const rh=ih*q.rev_net/max;el('rect',{x:cx-bw*0.34,y:mt+ih-rh,width:bw*0.3,height:rh,rx:2,fill:css('--s3')},s);
+    const ph=ih*Math.max(0,q.net_profit)/max;el('rect',{x:cx+bw*0.04,y:mt+ih-ph,width:bw*0.3,height:ph,rx:2,fill:css('--s1')},s);
+    el('text',{x:cx,y:H-16,'text-anchor':'middle','font-size':9},s).textContent=q.period.slice(2);
+    el('text',{x:cx,y:H-5,'text-anchor':'middle','font-size':8.5,fill:'var(--faint)'},s).textContent=q.net_margin+'%';});
+  box.innerHTML='';box.appendChild(s);
+}
+$('#themeBtn').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',c==='dark'?'light':'dark');render();});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+render();
+</script>
+
+</body>
+</html>

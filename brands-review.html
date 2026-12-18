@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiến lược loyalty — X Cafe</title>
+</head>
+<body>
+<style>
+:root{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;--gold:#b8860b;--shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--gold:#d8a640;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);}}
+:root[data-theme="light"]{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;--gold:#b8860b;}
+:root[data-theme="dark"]{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--gold:#d8a640;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 22px 80px;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;}
+.head{border-bottom:2px solid var(--brand);padding-bottom:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.head h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.12;}
+.head .m{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:70ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+h2{font-size:19px;font-weight:700;margin:36px 0 6px;color:var(--brand);letter-spacing:-.01em;}
+h2 .n{color:var(--faint);margin-right:9px;}
+h2.grp{font-size:16px;text-transform:uppercase;letter-spacing:.05em;margin:30px 0 4px;}
+.sublead{color:var(--muted);font-size:13.5px;margin:0 0 12px;}
+.patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+.pat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);border-top:3px solid var(--accent);}
+.pat h4{margin:0 0 5px;font-size:14px;}
+.pat p{margin:0;font-size:12.8px;color:var(--muted);}
+/* spectrum */
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 18px 14px;box-shadow:var(--shadow);margin:14px 0;}
+.specbar{position:relative;height:8px;border-radius:6px;margin:34px 10px 40px;background:linear-gradient(90deg,var(--s1),var(--panel-2) 50%,var(--s2));}
+.specdot{position:absolute;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--panel);cursor:default;}
+.speclab{position:absolute;font-size:10.5px;color:var(--muted);white-space:nowrap;transform:translateX(-50%);}
+.specend{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin:0 4px;}
+.specend .l{color:var(--s1)}.specend .r{color:var(--s2)}
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin:14px 0;}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;min-width:860px;}
+table.cmp th,table.cmp td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+table.cmp th{background:var(--panel-2);font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);position:sticky;top:0;}
+table.cmp td:first-child{font-weight:700;white-space:nowrap;}
+table.cmp tr:hover td{background:var(--panel-2);}
+/* brand cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin:14px 0;}
+.card.star{border-color:var(--gold);border-left:4px solid var(--gold);}
+.card.warn{border-left:4px solid var(--down);}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:2px;}
+.chead h3{margin:0;font-size:19px;font-weight:700;}
+.chead .scale{font-size:12.5px;color:var(--muted);}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px;}
+.b{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--muted);}
+.b.gift{color:#fff;background:var(--s1);border-color:transparent;}
+.b.disc{color:#fff;background:var(--s2);border-color:transparent;}
+.b.both{color:#fff;background:var(--s3);border-color:transparent;}
+.b.price{color:#fff;background:var(--down);border-color:transparent;}
+.mech{font-size:13px;color:var(--ink);background:var(--panel-2);border-radius:9px;padding:9px 12px;margin-bottom:12px;}
+.mech b{color:var(--brand);}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.pc h5{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
+.pc .pros h5{color:var(--up);}.pc .cons h5{color:var(--down);}
+.pc ul{margin:0;padding-left:18px;font-size:13px;}
+.pc li{margin:5px 0;}
+.pc li b{font-weight:600;}
+.brand{margin-top:13px;background:linear-gradient(135deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:9px;padding:10px 13px;font-size:13px;}
+.brand b{color:var(--brand);}
+.callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow);}
+.callout.red{border-left-color:var(--down);}
+.callout h3{margin:0 0 6px;font-size:16px;}
+.callout p,.callout li{font-size:13.3px;}
+.stat{display:inline-block;font-weight:700;color:var(--accent);}
+.foot{margin-top:34px;color:var(--faint);font-size:11.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px;}
+@media(max-width:800px){.patterns{grid-template-columns:1fr}.pc{grid-template-columns:1fr}}
+</style>
+<style>
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:4px;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;overflow-x:auto;white-space:nowrap;box-shadow:var(--shadow);}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+</style>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="tag">Nghiên cứu cạnh tranh · Chiến lược giữ chân khách</div>
+      <h1 class="serif">Ưu &amp; nhược chiến lược loyalty — các chuỗi trà/cà phê</h1>
+      <div class="m">Phân tích cơ chế loyalty/giữ khách của các thương hiệu Lớn, Vừa và một số chuỗi nổi tiếng — kèm số liệu thật &amp; bài học cho quán X Cafe (ô long, Khu Đô Thị X). Tổng hợp từ nghiên cứu đa nguồn (báo chí VN, trang chính thức, nghiên cứu học thuật).</div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+
+  <h2><span class="n">01</span>5 quy luật lớn (đúng ở gần như mọi brand)</h2>
+  <div class="patterns" id="patterns"></div>
+
+  <h2><span class="n">02</span>Phổ chiến lược: Tặng đồ ↔ Giảm giá</h2>
+  <p class="sublead">Vị trí mỗi brand trên trục thưởng. Brand cao cấp/trải nghiệm nghiêng <b style="color:var(--s1)">Tặng đồ</b>; brand giá rẻ nghiêng <b style="color:var(--s2)">Giảm giá</b>. X Cafe nên ở nửa trái.</p>
+  <div class="spec">
+    <div class="specend"><span class="l">← TẶNG ĐỒ (bảo vệ giá, chỉ tốn giá vốn)</span><span class="r">GIẢM GIÁ (ăn margin, tập săn giá) →</span></div>
+    <div class="specbar" id="specbar"></div>
+  </div>
+
+  <h2><span class="n">03</span>Bảng so sánh nhanh</h2>
+  <div class="tblwrap"><table class="cmp" id="cmp"></table></div>
+
+  <h2><span class="n">04</span>Phân tích chi tiết từng thương hiệu</h2>
+
+  <h2 class="grp" style="color:var(--accent)">▸ Nhóm LỚN / dẫn đầu</h2>
+  <div id="big"></div>
+  <h2 class="grp" style="color:var(--accent)">▸ Nhóm VỪA / chuỗi trẻ đang lên</h2>
+  <div id="mid"></div>
+  <h2 class="grp" style="color:var(--accent)">▸ Chuỗi / quán nổi tiếng khác</h2>
+  <div id="other"></div>
+
+  <div class="callout red">
+    <h3>⚠️ Case study: The Coffee House — công nghệ xịn nhất ngành vẫn sụp đổ</h3>
+    <p>TCH tự xây app với đội <span class="stat">25 kỹ sư</span>, thu thập data khách 360° (tần suất, thời gian ngồi qua WiFi, sở thích), bot xử lý <span class="stat">~50% đơn</span>. Nhưng: lỗ <span class="stat">5 năm liền</span>, đóng <span class="stat">30–40+</span> cửa hàng (150 → ~78), bán mình cho Golden Gate <span class="stat">~270 tỷ</span> — mất <span class="stat">~75% giá trị</span> trong 4 năm, 4 lần đổi CEO.</p>
+    <p><b>Vì sao thất bại (bài học xương máu):</b> (1) Công nghệ tối ưu được chi phí biến đổi nhưng <b>không cứu được tiền thuê mặt bằng đắt đỏ</b>. (2) "Hào" dữ liệu/app <b>tan biến khi ai cũng số hoá</b> (Zalo, Grab commoditize). (3) Đầu tư data trong khi <b>trải nghiệm/sản phẩm đi xuống</b> (ly thuỷ tinh → nắp nhựa, phục vụ tận bàn → chuông rung). (4) Bản sắc mờ nhạt trong khi Katinat/Phê La chiếm sóng.</p>
+    <p><b>→ Với X Cafe:</b> Loyalty/công nghệ chỉ là <b>gia vị nhân lên</b> một business khoẻ — <b>không thay được</b> sản phẩm + trải nghiệm + vị trí + bản sắc. Đừng đốt tiền vào tech; đừng hy sinh chất lượng ô long để chạy chương trình.</p>
+  </div>
+
+  <div class="callout">
+    <h3>🧪 Khoa học đằng sau "thẻ tem" (vì sao nó hiệu quả)</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li><b>Hiệu ứng "tiến độ tặng sẵn"</b> (Nunes &amp; Drèze, thí nghiệm rửa xe): thẻ 10 ô <b>tặng sẵn 2 tem</b> (vẫn cần mua 8) → tỷ lệ hoàn thành tăng <span class="stat">19% → 34%</span>, và khách hoàn thành <b>nhanh hơn</b>.</li>
+      <li><b>Hiệu ứng goal-gradient</b> (Kivetz, nghiên cứu thẻ cà phê thật): khách <b>tăng tốc mua ~<span class="stat">20%</span></b> khi gần đủ tem; người tăng tốc nhiều → giữ chân &amp; quay lại chu kỳ sau tốt hơn.</li>
+      <li><b>Có đi có lại</b> (Cialdini, thí nghiệm kẹo bạc hà nhà hàng): tặng thêm bất ngờ "riêng cho anh/chị" → tip tăng <span class="stat">~23%</span>. Giá trị quà nhỏ nhưng <b>cử chỉ cá nhân</b> tạo thiện cảm lớn.</li>
+      <li><b>Kinh tế giữ khách</b> (Bain): giữ khách rẻ hơn <span class="stat">5–25×</span> so với tìm khách mới; tăng giữ chân 5% → lợi nhuận tăng <span class="stat">25–95%</span>.</li>
+    </ul>
+    <p><b>→ Công thức vàng cho X Cafe:</b> thẻ tem số <b>"12 ô, tặng sẵn 2 → mua 10 tặng 1 ly ô long"</b>, thưởng bằng đồ (giá vốn ~30% ≈ 3% doanh thu, rẻ hơn ~3 lần so với giảm giá 10%).</p>
+  </div>
+
+  <h2><span class="n">05</span>Đúc kết cho X Cafe</h2>
+  <div class="callout">
+    <p><b>NÊN copy:</b> thẻ tem số tặng-đồ có tiến-độ-tặng-sẵn (Highlands + khoa học) · Zalo thay app riêng (Cộng, Phúc Long) · định vị ngách + kể chuyện + cộng đồng ô long (Phê La) · quà sinh nhật có chặn lạm dụng (Cộng) · nhân tem giờ ế (Starbucks/Highlands) · quà là chính, giảm giá chỉ cho khách VIP (Phúc Long).</p>
+    <p><b>NÊN tránh:</b> app riêng &amp; đầu tư tech nặng (TCH) · điểm nhiều tầng phức tạp/đổi quà chằng chịt (BEAN) · điểm quy ra tiền = giảm giá (TocoToco) · giá rẻ làm lõi (Mixue) · bắt trend giật gân (Katinat) · thẻ giấy (gian lận + không data) · AI/NFT (Starbucks đã dẹp Odyssey).</p>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+<div class="wrap" style="display:none"></div>
+
+<script>
+const P=[
+ ["Tặng đồ &gt; Giảm giá","Brand cao cấp (Phúc Long, Phê La, Gong Cha, Cộng) thưởng bằng đồ uống free; chỉ brand giá rẻ mới giảm giá. Quà chỉ tốn giá vốn, bảo vệ giá niêm yết."],
+ ["Zalo &gt; App riêng","Cộng bỏ app → Zalo OA (2024); Phúc Long ra Rewards trên Zalo (2025); Highlands chạy Zalo Mini App. The Coffee House xây app xịn nhất ngành → vẫn sụp."],
+ ["Đơn giản &gt; Phức tạp","Thẻ tem 'mua N tặng 1' dễ nhớ, chuyển đổi cao. Điểm nhiều tầng + đổi quà chằng chịt chỉ hợp brand lớn, làm khách nhỏ bỏ cuộc."],
+ ["Bản sắc &amp; cộng đồng giữ khách","Phê La (câu chuyện ô long) &amp; Cộng (tên hạng cảm xúc) giữ khách bằng thuộc-về, gần như miễn phí — mạnh hơn cơ chế điểm."],
+ ["Loyalty là gia vị, không phải phao cứu sinh","TCH có loyalty/data xịn nhất nhưng sản phẩm/trải nghiệm/vị trí kém → chết. Nền tảng phải khoẻ trước."],
+];
+// spectrum position 0=gift ... 100=discount
+const SPEC=[["Gong Cha",15],["Cộng",20],["Starbucks",28],["Katinat",30],["Phúc Long",34],["Highlands",36],["Phê La",40],["The Coffee House",46],["Trung Nguyên",60],["Tiger Sugar",76],["TocoToco",86],["Mixue",95]];
+
+const B=[
+{g:"big",name:"Starbucks",scale:"Toàn cầu · ~125 cửa hàng VN · 35,5tr thành viên (Mỹ)",reward:"both",rlabel:"Sao → quà (chính) + 60 sao=$2",chan:"App riêng + thẻ trả trước",exp:"Sao 12 tháng (Green)",bday:"1 đồ uống free",
+ mech:"Sao theo chi tiêu + <b>thẻ trả trước (stored value)</b> + app Mobile Order + hạng Green/Gold/Reserve + gamification (Double Star Days) + AI 'Deep Brew' cá nhân hoá. <b>VN:</b> 1 sao/40.000đ (thẻ), Green (BOGO sau 5 sao, free upsize tuần), Gold (100 sao).",
+ pros:["<b>Thẻ trả trước = khoá chân + vốn 0 lãi:</b> giữ ~1,8 tỷ USD số dư chưa dùng; đổi tiền → sao chỉ tiêu được ở Starbucks.","<b>App là hệ sinh thái:</b> 57–59% doanh số Mỹ qua thành viên; thành viên chi gấp ~3×, ghé 5,6× nhiều hơn.","<b>Cá nhân hoá AI</b> tăng đổi thưởng 15–20%; thử thách 'vừa sức' luôn hấp dẫn.","<b>Gamification dàn giờ</b> (Double Star, Star Dash) kéo khách vào giờ/ngày ế."],
+ cons:["<b>Cần quy mô + vốn công nghệ khổng lồ</b> — float/breakage/AI vô nghĩa với quán nhỏ.","<b>Đổi cơ chế điểm nhiều lần gây phản ứng</b> (2016 chuyển sang chi-tiêu, 2023 nâng ngưỡng đổi = mất giá điểm).","Phức tạp; giá trị điểm thực ~2–6% dễ gây hụt hẫng nếu không có hệ sinh thái.","NFT/Odyssey (Web3) đã phải <b>đóng cửa</b> — gamification quá đà phản tác dụng."],
+ brand:"Học <b>tâm lý</b> (tiến-độ-tặng-sẵn, quà sinh nhật, giờ x2 điểm), bỏ toàn bộ máy móc fintech/AI/thẻ-trả-trước quy mô lớn."},
+
+{g:"big",name:"Highlands Coffee",scale:"~850 cửa hàng VN (dẫn đầu) · EBITDA ~1.050 tỷ · ~12–13 tỷ/ngày",reward:"gift",rlabel:"Tem → phin free + DRIPS",chan:"App riêng + Zalo Mini App",exp:"Tem 1–2 tháng; DRIPS 12 tháng",bday:"Đồ uống/bánh theo hạng",
+ mech:"<b>DRIPS</b> (10.000đ = 1 điểm) + <b>thẻ tem điện tử</b>: mỗi bill ≥50k = 1 tem, <b>9 tem → 1 phin miễn phí</b> (tem hết hạn nhanh) + Thứ 7 nhân đôi điểm + hạng + flash 'ngày đôi'. Chạy song song app &amp; Zalo Mini App.",
+ pros:["<b>Thẻ tem ngắn hạn = áp lực quay lại:</b> phải gom 9 tem trước khi hết hạn → tăng tần suất; quà = phin (giá vốn thấp).","<b>Điểm 'gọn'</b> (10k=1) → chi phí thường ngày cực nhỏ; đòn bẩy nằm ở quà + nudge.","<b>Loại đơn Grab/Shopee khỏi tích điểm</b> → kéo khách về kênh riêng, giữ data + margin.","<b>Bill tối thiểu 50k/tem</b> nâng giá trị hoá đơn &amp; chống lạm dụng."],
+ cons:["Hiệu quả phần lớn nhờ <b>mật độ 850 cửa hàng + thói quen</b>, không phải nhờ cơ chế điểm.","<b>Đổi tier liên tục</b> (Member/Silver → Vàng/Bạch Kim/Black) gây rối cho khách.","Điểm giá trị thấp (~0,5–1%) kém hấp dẫn nếu đứng riêng lẻ."],
+ brand:"<b>COPY trực tiếp:</b> thẻ tem điện tử ngắn hạn '10 ly → 1 ly ô long', bill tối thiểu, chạy trên Zalo, loại đơn sàn khỏi tích điểm."},
+
+{g:"big",name:"Phúc Long",scale:"~190 cửa hàng · thuộc Masan",reward:"both",rlabel:"100 điểm=1 ly M free + giảm 10–15% hạng cao",chan:"Web/app + Zalo Rewards (2025)",exp:"Điểm đổi quà 12 tháng",bday:"Bánh free (cần ≥100 điểm)",
+ mech:"<b>Hệ 2 pool điểm:</b> điểm tích luỹ (xét hạng) + điểm đổi quà (100 điểm = 1 ly size M miễn phí). Hạng VIP (giảm 10%)/Diamond (giảm 15%). <b>11/2025 ra 'Phúc Long Rewards' trên Zalo</b> + welcome 'Trà Ngon 0đ'.",
+ pros:["<b>Cân bằng chuẩn:</b> quà (chính, cho mọi khách) + giảm giá (chỉ cho hạng cao) — không phá giá đại trà.","<b>Welcome gift 0đ</b> khi thành viên mới → kéo đăng ký hiệu quả.","<b>Chuyển sang Zalo</b> — rẻ, bắt data, đúng xu hướng."],
+ cons:["<b>Hai loại điểm</b> dễ gây rối cho khách.","Giảm giá hạng cao vẫn ăn margin.","Cần menu/quy mô đủ lớn để hệ hạng có ý nghĩa."],
+ brand:"Mô hình <b>'quà là chính, giảm giá chỉ cho VIP'</b> rất hợp X Cafe; áp dụng <b>welcome gift</b> khi follow Zalo."},
+
+{g:"mid",name:"The Coffee House",scale:"Đỉnh ~150 → còn ~78 · bán mình 270 tỷ (−75%)",reward:"both",rlabel:"BEAN → quà + mạng đối tác",chan:"App tự xây (25 kỹ sư)",exp:"—",bday:"—",warn:true,
+ mech:"App tự xây + <b>BEAN</b> (10.000đ = 6 BEAN) + 5 hạng (Đồng→Kim Cương, nhân tối đa 1,5×) + đổi quà tại 'Rewards Store' &amp; mạng đối tác rộng (Gogi, Kichi, Tiki, Circle-K…) + cá nhân hoá theo data.",
+ pros:["<b>Dữ liệu khách 360°</b> (tần suất, thời gian ngồi, sở thích) — trên lý thuyết mạnh.","Không phụ thuộc Grab/Shopee (giữ data + margin).","Branding 'BEAN' dễ thương; mạng đổi quà đối tác phong phú."],
+ cons:["<b>Tốn kém khổng lồ mà KHÔNG cứu được business</b> — lỗ 5 năm, đóng 30–40+ cửa hàng, mất 75% giá trị.","<b>App không phải 'hào' bền</b> khi ai cũng số hoá.","<b>Đầu tư data trong khi trải nghiệm/sản phẩm đi xuống</b> (ly thuỷ tinh→nhựa).","Hệ 5 hạng + đối tác quá phức tạp để vận hành ổn định; 4 lần đổi CEO."],
+ brand:"<b>BÀI HỌC CẢNH BÁO:</b> đừng xây app riêng/đầu tư tech nặng; loyalty không thay được sản phẩm + trải nghiệm + vị trí."},
+
+{g:"mid",name:"Katinat",scale:"~95 cửa hàng · vượt TCH về độ phủ sóng MXH (2023)",reward:"gift",rlabel:"KAT → voucher/quà",chan:'App "Kưng" + MoMo',exp:"Điểm KAT không hết hạn",bday:"Mã ưu đãi ±7 ngày",
+ mech:"Điểm <b>KAT</b> (10.000đ = 1, không hết hạn) + app 'Kưng' + hạng theo chi tiêu (5M→50M) + cộng đồng 'Katies' + MoMo welcome. <b>Retention chính nhờ LY SƯU TẦM + viral MXH</b>, không phải nhờ điểm.",
+ pros:["<b>Bản sắc cộng đồng</b> ('Katies') + <b>ly limited-edition</b> tạo thói quen 'săn' → viral tự nhiên.","Điểm không hết hạn → thân thiện.","Marketing sản phẩm (ly đổi màu, cầu vồng) rẻ hơn khuyến mãi tiền mặt."],
+ cons:["<b>Dựa vào bắt trend → rủi ro cao:</b> scandal 11/2024 (viết tên theo drama) → làn sóng tẩy chay.","Ly đẹp tốn chi phí sản xuất; retention <b>mong manh</b> khi hết 'hot'.","Đơn qua sàn/fanpage không tích điểm (giống các chuỗi khác)."],
+ brand:"Bản sắc/cộng đồng đáng học, nhưng <b>bắt trend giật gân nguy hiểm</b> — X Cafe làm nội dung an toàn (câu chuyện ô long, cư dân Khu Đô Thị X)."},
+
+{g:"mid",name:"Phê La",scale:"Chuỗi ô long Đà Lạt · hình mẫu sát X Cafe nhất",reward:"both",rlabel:"Nốt nhạc → voucher + giảm 5–10% hạng cao",chan:"App riêng",exp:"Điểm không hết hạn",bday:"Bánh free tháng sinh nhật",star:true,
+ mech:"Điểm <b>'Nốt nhạc'</b> (20.000đ = 1; 1 điểm = 1.000đ voucher) + hạng nhạc lý Fa/Sol/La (giảm 5–10%). <b>Lõi thật sự = ĐỊNH VỊ NGÁCH + KỂ CHUYỆN + CỘNG ĐỒNG</b>, điểm chỉ là lớp phụ.",
+ pros:["<b>Định vị ngách sắc bén:</b> 'Chúng tôi bán Ô long đặc sản Đà Lạt' — sở hữu một ngách thay vì đua giá.","<b>Kể chuyện nguồn gốc trà + nông dân</b> → tạo brand love, không chỉ giao dịch.","<b>Bản sắc âm nhạc</b> (điểm/hạng đặt tên nhạc) + không gian trải nghiệm giữ khách bằng cảm xúc.","Đặt tên món sáng tạo + topping theo mùa tạo mới lạ liên tục."],
+ cons:["Điểm/tier khá phụ — không phải điểm mạnh; khách đến vì thương hiệu.","Cần đầu tư <b>nội dung + không gian</b> (công sức, không phải tiền lớn).","Giảm giá hạng cao vẫn ăn margin."],
+ brand:"<b>★ HÌNH MẪU SỐ 1:</b> X Cafe cũng bán ô long — hãy <b>sở hữu chữ 'ô long'</b>: câu chuyện nguồn gốc + cộng đồng + bản sắc riêng. Đây là đòn giữ khách mạnh nhất, gần như miễn phí."},
+
+{g:"mid",name:"Gong Cha",scale:"Chuỗi trà sữa quốc tế",reward:"gift",rlabel:"Boba → merch/quà limited",chan:"App riêng + MoMo BOGO",exp:"Boba reset mỗi 1/1",bday:"Ly M free (cần ≥100 lá trà)",
+ mech:"<b>Hệ 2 điểm:</b> 'Lá trà' (10.000đ=1, xét hạng) + 'Boba' (đổi quà, nhân hệ số theo hạng E/Red/Gold 1×–1,5×). Đổi Boba = <b>merch/quà limited</b> (không phải giảm giá). Reset điểm Boba mỗi 1/1.",
+ pros:["<b>Quà = merch/limited</b> tạo khác biệt &amp; sưu tầm, hấp dẫn hơn giảm giá.","<b>Reset điểm hằng năm</b> ép 'dùng-hoặc-mất' → kéo quay lại.","Hệ số nhân theo hạng thưởng đúng khách trung thành."],
+ cons:["<b>2 loại điểm phức tạp</b>, khó nhớ.","Reset điểm có thể gây khó chịu nếu không truyền thông khéo.","Cần app + vận hành merch."],
+ brand:"Ý tưởng <b>quà 'độc quyền/limited'</b> (ly ô long phiên bản đặc biệt) hấp dẫn hơn giảm giá; <b>hết hạn điểm</b> giúp kiểm soát nợ điểm."},
+
+{g:"mid",name:"TocoToco",scale:"Chuỗi trà sữa phổ thông",reward:"disc",rlabel:"Điểm = tiền (giảm tối đa 50% bill)",chan:"App + web",exp:"12 tháng",bday:"Voucher theo hạng (15 ngày)",
+ mech:"<b>Điểm quy ra tiền</b> (1 điểm = 1đ), tiêu tối đa 50% bill; hạng Silver/Gold/Platinum (giảm 1%/3%/5% + đứng hạng giảm thêm 5–10%). Có thêm 'đồ uống độc quyền' đổi bằng điểm.",
+ pros:["<b>Đơn giản dễ hiểu</b> (điểm = tiền).","'Đồ uống độc quyền' là điểm sáng nhỏ (yếu tố quà)."],
+ cons:["<b>BẢN CHẤT LÀ GIẢM GIÁ</b> — ăn thẳng margin, tập khách săn giá, <b>phá cảm nhận giá trị</b>.","Điểm-thành-tiền khó tạo cảm xúc 'được tặng'.","Không xây được bản sắc."],
+ brand:"<b>MÔ HÌNH NÊN TRÁNH</b> cho định vị cao — nếu thưởng thì <b>tặng đồ</b>, đừng quy điểm ra tiền giảm giá."},
+
+{g:"other",name:"Cộng Cà Phê",scale:"Chuỗi retro nổi tiếng · bỏ app riêng 7/2024",reward:"gift",rlabel:"Sao → voucher/đồ uống",chan:"Zalo OA (đã bỏ app riêng)",exp:"—",bday:"1 đồ uống free (đăng ký ≥10 ngày)",
+ mech:"Điểm 'sao' (10.000đ = 1) + <b>5 hạng đặt tên tình cảm</b>: Người Sắp Quen → Người Quen → Người Thân → Người Nhà → Người Thương. Đổi quà = voucher/đồ uống. <b>Bỏ app riêng, chuyển hẳn sang Zalo OA (7/2024).</b>",
+ pros:["<b>Đặt tên hạng theo cảm xúc</b> ('Người Quen→Người Thương') — tạo bản sắc &amp; gắn kết gần như miễn phí.","Quà = đồ uống (tặng đồ, không giảm giá).","<b>Quyết định bỏ app → Zalo</b> = tiết kiệm, đúng hướng cho quy mô vừa.","Quà sinh nhật có <b>chặn lạm dụng</b> (đăng ký ≥10 ngày trước)."],
+ cons:["Ít nhược — chủ yếu là bài học tích cực.","Cần OA được chăm sóc nội dung đều."],
+ brand:"<b>COPY:</b> đặt tên điểm/hạng theo cảm xúc hoặc chủ đề ô long; chọn <b>Zalo thay app</b>; chặn lạm dụng sinh nhật theo cách của Cộng."},
+
+{g:"other",name:"Trung Nguyên E-Coffee",scale:"Chuỗi nhượng quyền · ~110+ Legend",reward:"disc",rlabel:"Điểm → ưu đãi/giảm giá",chan:"Thẻ/app chuẩn hoá franchise",exp:"Tự hạ hạng nếu 12 tháng không đủ",bday:"—",
+ mech:"Thẻ khách hàng thân thiết chuẩn hoá toàn franchise; hạng Gold (tổng bill ≥1tr)/Platinum (≥3tr hoặc 300 điểm); <b>tự động hạ hạng + SMS nhắc</b> nếu 12 tháng không đủ tích luỹ.",
+ pros:["<b>Chương trình chuẩn hoá tập trung</b> — mỗi franchise không phải tự xây.","<b>Cảnh báo hạ hạng (loss aversion)</b> kéo khách quay lại để giữ hạng."],
+ cons:["Thiên <b>giảm giá/perks</b>, ít yếu tố 'tặng đồ'.","<b>Kém bản sắc cảm xúc.</b>","Phù hợp mô hình franchise hơn quán lẻ."],
+ brand:"Học đòn <b>'loss aversion'</b> (sắp mất hạng → SMS/Zalo nhắc) — nhưng quán lẻ giữ đơn giản, đừng làm hệ hạng nặng."},
+
+{g:"other",name:"Tiger Sugar",scale:"Chuỗi trà sữa đường đen",reward:"disc",rlabel:"BOGO/giảm giá qua sàn",chan:"App + Grab/Shopee/MoMo/VinID",exp:"—",bday:"BOGO dịp lễ",
+ mech:"Thẻ thành viên qua app + điểm, nhưng <b>loyalty chủ yếu là BOGO/giảm giá qua sàn</b> (Grab, ShopeeFood, MoMo, VinID). Ít chương trình giữ chân riêng.",
+ pros:["<b>Tận dụng sàn</b> để tiếp cận khách nhanh; BOGO dịp lễ hút khách.","Không tốn xây hệ loyalty riêng."],
+ cons:["<b>'Thuê' loyalty từ sàn</b> → mất data khách + trả hoa hồng cao.","Retention riêng <b>yếu</b>; phụ thuộc giảm giá &amp; sàn.","Không sở hữu quan hệ khách."],
+ brand:"Dùng sàn (Grab/Shopee) <b>chỉ để hút khách MỚI</b>; giữ loyalty ở <b>kênh riêng (Zalo)</b> để sở hữu data + margin."},
+
+{g:"other",name:"Mixue",scale:"Franchise siêu rẻ · phủ dày đặc",reward:"price",rlabel:"Không loyalty chuẩn — giá siêu rẻ",chan:"Cửa hàng + sàn",exp:"—",bday:"—",
+ mech:"Gần như <b>KHÔNG có chương trình loyalty chuẩn hoá</b>. Giữ khách bằng <b>giá siêu rẻ (10–30k) + mật độ franchise dày + BOGO/khuyến mãi</b> liên tục.",
+ pros:["<b>Giá rẻ + phủ dày = không cần loyalty</b>; cực đơn giản.","Chi phí vận hành loyalty = 0."],
+ cons:["<b>Không có quan hệ khách/data</b>.","Biên lợi nhuận mỏng, phụ thuộc sản lượng.","<b>Không áp dụng được cho định vị cao/chất lượng.</b>"],
+ brand:"<b>Mô hình đối lập hoàn toàn — KHÔNG copy.</b> X Cafe cạnh tranh bằng <b>chất lượng + quan hệ + bản sắc ô long</b>, không bằng giá."},
+];
+
+const $=s=>document.querySelector(s);
+const rewardBadge={gift:["gift","Tặng đồ"],disc:["disc","Giảm giá"],both:["both","Tặng + Giảm (VIP)"],price:["price","Giá rẻ"]};
+function render(){
+ $('#patterns').innerHTML=P.map((p,i)=>`<div class="pat"><h4>${i+1}. ${p[0]}</h4><p>${p[1]}</p></div>`).join('');
+ // spectrum
+ const sb=$('#specbar');sb.innerHTML=SPEC.map(([n,x],i)=>{const up=i%2===0;return `<div class="specdot" style="left:${x}%" title="${n}"></div><div class="speclab" style="left:${x}%;${up?'top:-22px':'top:16px'}">${n}</div>`;}).join('');
+ // table
+ const rows=B.map(b=>`<tr><td>${b.name}${b.star?' ★':''}</td><td>${b.g==='big'?'Lớn':b.g==='mid'?'Vừa':'Khác'}</td><td>${b.rlabel}</td><td>${rewardBadge[b.reward][1]}</td><td>${b.chan}</td><td>${b.bday}</td></tr>`).join('');
+ $('#cmp').innerHTML=`<thead><tr><th>Thương hiệu</th><th>Nhóm</th><th>Cơ chế thưởng</th><th>Kiểu</th><th>Kênh</th><th>Sinh nhật</th></tr></thead><tbody>${rows}</tbody>`;
+ // cards
+ const card=b=>{const rb=rewardBadge[b.reward];
+  return `<div class="card${b.star?' star':''}${b.warn?' warn':''}">
+   <div class="chead"><h3>${b.name}${b.star?' <span style="color:var(--gold)">★ hình mẫu</span>':''}</h3><span class="scale">${b.scale}</span></div>
+   <div class="badges"><span class="b ${rb[0]}">${rb[1]}</span><span class="b">${b.chan}</span><span class="b">Hết hạn: ${b.exp}</span><span class="b">SN: ${b.bday}</span></div>
+   <div class="mech">${b.mech}</div>
+   <div class="pc"><div class="pros"><h5>✔ Ưu điểm</h5><ul>${b.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="cons"><h5>✘ Nhược điểm</h5><ul>${b.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <div class="brand"><b>→ Bài học X Cafe:</b> ${b.brand}</div></div>`;};
+ $('#big').innerHTML=B.filter(b=>b.g==='big').map(card).join('');
+ $('#mid').innerHTML=B.filter(b=>b.g==='mid').map(card).join('');
+ $('#other').innerHTML=B.filter(b=>b.g==='other').map(card).join('');
+ $('#foot').innerHTML='Nguồn: tổng hợp đa nguồn — trang chính thức các brand, báo chí VN (CafeF, CafeBiz, VietnamBiz, ZNews, Tuổi Trẻ), Starbucks IR/SEC, nghiên cứu học thuật (Nunes &amp; Drèze 2006; Kivetz và cộng sự 2006; Cialdini; Bain). Một số chi tiết cơ chế/ngưỡng hạng lấy từ trang affiliate — mang tính tham khảo, có thể đã thay đổi. Lập riêng cho quán X Cafe (ô long · Khu Đô Thị X).';
+}
+$('#themeBtn').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',c==='dark'?'light':'dark');});
+render();
+</script>
+
+</body>
+</html>

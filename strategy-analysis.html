@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân tích chiến lược — X Cafe</title>
+</head>
+<body>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<style>
+:root{
+  --bg:#f0ece2; --panel:#faf8f2; --panel-2:#f5f2ea; --ink:#211f1b; --muted:#6c6559; --faint:#9a9184;
+  --line:#e4ddce; --line-strong:#d6cdba; --brand:#12674f; --accent:#bd6f26;
+  --s1:#0E7A5B; --s2:#C8792E; --s3:#2C68A8; --up:#12674f; --down:#b0463a;
+  --shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+    --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+    --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+  --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+  --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 90px;}
+
+/* ---- shared top nav ---- */
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;gap:2px;align-items:center;flex-wrap:nowrap;
+  overflow-x:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 14px;}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);
+  text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+
+/* ---- masthead ---- */
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:26px 0 4px;}
+.mast .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+  background:radial-gradient(120% 120% at 30% 20%,var(--accent),var(--brand));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;box-shadow:var(--shadow);}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;}
+.mast h1{margin:2px 0 0;font-size:31px;font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.2;}
+.mast .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:62ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.rule{height:1px;background:var(--line);margin:22px 0 26px;}
+
+/* ---- table of contents ---- */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 34px;}
+.toc h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
+.toc ol{margin:0;padding-left:18px;columns:2;column-gap:28px;font-size:13.6px;}
+.toc li{margin:0 0 6px;break-inside:avoid;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;}
+.toc a:hover{border-bottom-color:var(--brand);color:var(--brand);}
+@media(max-width:700px){.toc ol{columns:1}}
+
+/* ---- section headers ---- */
+.part{margin:52px 0 6px;padding-top:8px;border-top:2px solid var(--brand);}
+.part .n{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-weight:800;}
+.part h2{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.015em;text-wrap:balance;}
+.part p.lede{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:70ch;}
+h3{font-size:17.5px;margin:32px 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;}
+h4{font-size:14.5px;margin:22px 0 8px;font-weight:700;color:var(--brand);}
+p{margin:0 0 13px;max-width:74ch;}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:74ch;}
+li{margin:0 0 7px;}
+strong{font-weight:700;}
+em{color:var(--muted);}
+
+/* ---- theory callout ---- */
+.theory{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0 22px;}
+.theory .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s3);font-weight:800;}
+.theory h4{margin:5px 0 8px;color:var(--ink);font-size:15px;}
+.theory p:last-child{margin-bottom:0;}
+.theory .src{font-size:12px;color:var(--faint);margin-top:9px;font-style:italic;}
+
+/* ---- data callout ---- */
+.data{background:color-mix(in srgb,var(--s1) 8%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--s1);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.data .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s1);font-weight:800;}
+.data p:last-child{margin-bottom:0;}
+
+/* ---- warning ---- */
+.warn{background:color-mix(in srgb,var(--down) 7%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--down);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.warn .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--down);font-weight:800;}
+.warn p:last-child{margin-bottom:0;}
+
+/* ---- formula ---- */
+.formula{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;line-height:1.75;overflow-x:auto;}
+.formula b{color:var(--brand);}
+.formula .cmt{color:var(--faint);}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);}
+table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px;}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--panel-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.good{color:var(--up);font-weight:700;}
+.bad{color:var(--down);font-weight:700;}
+
+/* ---- stage cards ---- */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:22px 0;box-shadow:var(--shadow);border-top:3px solid var(--s1);}
+.stage.s2{border-top-color:var(--s2);} .stage.s3{border-top-color:var(--s3);}
+.stage.s4{border-top-color:var(--accent);} .stage.s5{border-top-color:var(--brand);}
+.stage .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.stage .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--s1);color:#fff;padding:4px 10px;border-radius:999px;flex:0 0 auto;}
+.stage.s2 .badge{background:var(--s2)} .stage.s3 .badge{background:var(--s3)}
+.stage.s4 .badge{background:var(--accent)} .stage.s5 .badge{background:var(--brand)}
+.stage h3{margin:0;font-size:19px;}
+.stage .when{font-size:12.5px;color:var(--faint);font-weight:600;}
+.stage .goal{font-size:14.5px;color:var(--muted);margin:6px 0 16px;}
+
+/* ---- gate ---- */
+.gate{background:var(--panel-2);border:1px dashed var(--line-strong);border-radius:10px;padding:14px 17px;margin:16px 0;}
+.gate .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800;}
+.gate ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;}
+
+/* ---- checklist ---- */
+.check{list-style:none;padding-left:0;}
+.check li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14px;}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;
+  border:1.5px solid var(--line-strong);border-radius:4px;background:var(--bg);}
+
+/* ---- KPI grid ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 24px;}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700;}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.02em;}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:2px;}
+
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:12px;line-height:1.75;}
+.foot a{color:var(--muted);}
+</style>
+
+<div class="wrap">
+  <div class="mast">
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div class="logo serif">X</div>
+      <div>
+        <div class="eyebrow">Phân tích chiến lược · Khung chuẩn MBA</div>
+        <h1 class="serif">Vị thế cạnh tranh của X Cafe</h1>
+        <p class="sub">Phân tích ngành và nội lực bằng năm khung chuẩn — PESTEL, Porter, Chuỗi giá trị,
+          VRIO và TOWS — mỗi kết luận đều neo vào số liệu thật từ <strong>69.695 hoá đơn</strong>.</p>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+  <div class="rule"></div>
+
+  <div class="toc"><h2>Nội dung</h2><ol>
+    <li><a href="#pestel">I — PESTEL: môi trường vĩ mô</a></li>
+    <li><a href="#porter">II — Năm áp lực cạnh tranh (Porter)</a></li>
+    <li><a href="#chuoi">III — Chuỗi giá trị</a></li>
+    <li><a href="#vrio">IV — VRIO: đâu là lợi thế bền vững</a></li>
+    <li><a href="#tows">V — Ma trận TOWS: từ phân tích ra hành động</a></li>
+    <li><a href="#dinhvi">VI — Định vị &amp; chiến lược chung</a></li>
+    <li><a href="#ketluan">VII — Kết luận &amp; ba việc ưu tiên</a></li>
+  </ol></div>
+
+  <section id="pestel">
+    <div class="part"><div class="n">Phần I</div><h2>PESTEL — môi trường vĩ mô</h2>
+      <p class="lede">Những yếu tố quán không kiểm soát được nhưng buộc phải tính đến.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Yếu tố</th><th>Diễn biến</th><th>Tác động tới X Cafe</th><th class="num">Mức</th></tr></thead>
+      <tbody>
+        <tr><td><strong>P</strong> Chính trị – pháp lý</td><td>Siết quy định an toàn thực phẩm, hoá đơn điện tử, thuế hộ kinh doanh</td><td>Tăng chi phí tuân thủ; lợi thế cho bên đã có hệ thống dữ liệu chuẩn</td><td class="num">Trung bình</td></tr>
+        <tr><td><strong>E</strong> Kinh tế</td><td>Sức mua thắt lại; giá trị hoá đơn của quán đã giảm 8,5% trong 2 năm</td><td>Khách nhạy giá hơn, mua ít món hơn — đúng như dữ liệu đang thể hiện</td><td class="num bad">Cao</td></tr>
+        <tr><td><strong>S</strong> Xã hội</td><td>Trà &amp; cà phê là thói quen hằng ngày; xu hướng ít đường, nguyên liệu tự nhiên</td><td>Thuận lợi cho định vị “ô long thật”; cơ hội dòng ít đường</td><td class="num good">Thuận lợi</td></tr>
+        <tr><td><strong>T</strong> Công nghệ</td><td>Đặt hàng qua ứng dụng, thanh toán số phổ cập</td><td>71,7% khách đã thanh toán số — hạ tầng sẵn cho tích điểm &amp; đặt trước</td><td class="num good">Cơ hội lớn</td></tr>
+        <tr><td><strong>E</strong> Môi trường</td><td>Áp lực giảm nhựa dùng một lần</td><td>Chi phí bao bì tăng nếu chuyển vật liệu; ảnh hưởng trực tiếp khi mở mang về</td><td class="num">Trung bình</td></tr>
+        <tr><td><strong>L</strong> Luật pháp</td><td>Quy định nhãn hiệu, nhượng quyền, hợp đồng thuê</td><td>Cần bảo hộ nhãn hiệu <strong>trước</strong> khi mở điểm thứ hai</td><td class="num">Trung bình</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="porter">
+    <div class="part"><div class="n">Phần II</div><h2>Năm áp lực cạnh tranh</h2>
+      <p class="lede">Khung Porter trả lời: ngành này có dễ kiếm lời không, và lời đó bị ai lấy mất.</p></div>
+
+    <div class="theory"><div class="tag">Nền lý thuyết</div>
+      <h4>Michael Porter — Five Forces (1979)</h4>
+      <p>Lợi nhuận dài hạn của một doanh nghiệp không chỉ do nó giỏi, mà do <strong>cấu trúc ngành</strong>.
+        Năm áp lực quyết định phần lợi nhuận còn lại cho người trong ngành.</p>
+      <p class="src">Michael E. Porter, “How Competitive Forces Shape Strategy”, <em>HBR</em> (1979).</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Áp lực</th><th class="num">Mức</th><th>Bằng chứng</th><th>Ứng phó</th></tr></thead>
+      <tbody>
+        <tr><td>Đối thủ hiện hữu</td><td class="num bad">Rất cao</td><td>Trà sữa là ngành đông đúc, rào cản gia nhập thấp; doanh thu quán đã giảm 5 tháng liên tiếp</td><td>Khác biệt bằng chuyên môn ô long, không đua giá</td></tr>
+        <tr><td>Đối thủ mới gia nhập</td><td class="num bad">Cao</td><td>Vốn mở quán thấp, công thức dễ sao chép</td><td>Xây tài sản thương hiệu &amp; tệp khách thân thiết — thứ không sao chép được</td></tr>
+        <tr><td>Quyền lực người mua</td><td class="num bad">Cao</td><td>Chi phí đổi quán bằng 0; 44,7% hoá đơn chỉ 1 món cho thấy gắn kết yếu</td><td>Chương trình tích điểm để tạo chi phí chuyển đổi</td></tr>
+        <tr><td>Quyền lực nhà cung cấp</td><td class="num">Thấp–TB</td><td>Giá vốn ổn định 33,5% suốt 26 tháng → nguồn cung dồi dào, không bị ép giá</td><td>Ở quy mô cụm, đàm phán lại để hạ xuống &lt; 32%</td></tr>
+        <tr><td>Sản phẩm thay thế</td><td class="num bad">Cao</td><td>Cà phê, nước ép, đồ uống đóng chai, tự pha ở nhà</td><td>Gắn với bối cảnh cụ thể (sáng 8–10h) thay vì cạnh tranh chung chung</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="warn"><div class="tag">Kết luận từ Porter</div>
+      <p>Bốn trong năm áp lực ở mức cao. Đây là <strong>ngành khó kiếm lợi nhuận bền vững nếu
+        cạnh tranh bằng giá và sản phẩm</strong>. Điều đáng chú ý: quán vẫn đạt biên gộp 65,4% —
+        cao hơn mức thường thấy. Nghĩa là lợi thế hiện tại đến từ <em>vị trí và tệp khách cư dân
+        ổn định</em>, chứ không đến từ cấu trúc ngành. <strong>Lợi thế đó gắn với mặt bằng,
+        nên không tự động đi theo khi mở quán mới.</strong></p>
+    </div>
+  </section>
+
+  <section id="chuoi">
+    <div class="part"><div class="n">Phần III</div><h2>Chuỗi giá trị</h2>
+      <p class="lede">Giá trị được tạo ra và mất đi ở khâu nào.</p></div>
+    <div class="tw"><table>
+      <thead><tr><th>Khâu</th><th>Hiện trạng</th><th class="num">Đánh giá</th><th>Việc cần làm</th></tr></thead>
+      <tbody>
+        <tr><td>Mua hàng &amp; nguyên liệu</td><td>Giá vốn 33,5%, ổn định ±0,5% suốt 26 tháng</td><td class="num good">Mạnh</td><td>Đàm phán theo sản lượng khi có cụm quán</td></tr>
+        <tr><td>Pha chế &amp; vận hành</td><td>Chưa có SOP định lượng chuẩn hoá</td><td class="num bad">Yếu</td><td>Viết SOP 20 món chính</td></tr>
+        <tr><td>Phục vụ tại quán</td><td>99,8% doanh thu; giờ cao điểm 8–10h và 13–15h</td><td class="num good">Mạnh</td><td>Tối ưu quay vòng chỗ ngồi giờ cao điểm</td></tr>
+        <tr><td>Kênh phân phối</td><td>Mang về chỉ 0,2%</td><td class="num bad">Rất yếu</td><td>Mở mang về &amp; đặt trước — đòn bẩy lớn nhất</td></tr>
+        <tr><td>Marketing &amp; thương hiệu</td><td>Không có dữ liệu khách; đà Tết không giữ được</td><td class="num bad">Rất yếu</td><td>Thu thập định danh khách, chương trình quay lại</td></tr>
+        <tr><td>Hạ tầng &amp; dữ liệu</td><td>Có pipeline tự động, dashboard cập nhật hàng ngày</td><td class="num good">Rất mạnh</td><td>Dùng thực sự trong nhịp họp điều hành</td></tr>
+        <tr><td>Quản trị nhân sự</td><td>Một tài khoản dùng chung, chưa có đào tạo chuẩn</td><td class="num bad">Yếu</td><td>Xem Sổ tay quản trị, Lớp 1–2</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="vrio">
+    <div class="part"><div class="n">Phần IV</div><h2>VRIO — đâu là lợi thế bền vững</h2>
+      <p class="lede">Một nguồn lực chỉ tạo lợi thế lâu dài nếu đủ bốn tiêu chí:
+        có <strong>G</strong>iá trị, <strong>H</strong>iếm, <strong>K</strong>hó bắt chước,
+        và <strong>T</strong>ổ chức khai thác được.</p></div>
+
+    <div class="theory"><div class="tag">Nền lý thuyết</div>
+      <h4>Jay Barney — Quan điểm dựa trên nguồn lực</h4>
+      <p>Lợi thế cạnh tranh bền vững đến từ nguồn lực bên trong khó sao chép, không phải từ
+        vị thế thị trường nhất thời.</p>
+      <p class="src">Jay B. Barney, “Firm Resources and Sustained Competitive Advantage” (1991).</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Nguồn lực</th><th class="num">Giá trị</th><th class="num">Hiếm</th><th class="num">Khó chép</th><th class="num">Tổ chức</th><th>Kết luận</th></tr></thead>
+      <tbody>
+        <tr><td>Vị trí trong khu dân cư</td><td class="num good">Có</td><td class="num good">Có</td><td class="num good">Có</td><td class="num good">Có</td><td class="good">Lợi thế bền vững — nhưng gắn với mặt bằng, không nhân bản được</td></tr>
+        <tr><td>Biên gộp 65,4%</td><td class="num good">Có</td><td class="num">Một phần</td><td class="num bad">Không</td><td class="num good">Có</td><td>Lợi thế tạm thời — đối thủ đạt được nếu quản tốt</td></tr>
+        <tr><td>Công thức ô long</td><td class="num good">Có</td><td class="num">Một phần</td><td class="num bad">Không</td><td class="num bad">Chưa (thiếu SOP)</td><td class="bad">Chưa thành lợi thế — dễ sao chép, chưa chuẩn hoá</td></tr>
+        <tr><td>Hạ tầng dữ liệu tự động</td><td class="num good">Có</td><td class="num good">Có</td><td class="num">Một phần</td><td class="num bad">Chưa dùng hết</td><td>Lợi thế <strong>chưa được khai thác</strong> — tiềm năng lớn nhất</td></tr>
+        <tr><td>Tệp khách thân thiết</td><td class="num good">Có</td><td class="num good">Có</td><td class="num good">Có</td><td class="num bad">Không có dữ liệu</td><td class="bad">Đang bị bỏ phí hoàn toàn</td></tr>
+        <tr><td>Thương hiệu</td><td class="num">Một phần</td><td class="num bad">Không</td><td class="num bad">Không</td><td class="num bad">Chưa đầu tư</td><td class="bad">Chưa phải lợi thế</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="data"><div class="tag">Phát hiện quan trọng nhất của VRIO</div>
+      <p>Hai nguồn lực có tiềm năng bền vững nhất — <strong>tệp khách thân thiết</strong> và
+        <strong>hạ tầng dữ liệu</strong> — đều đạt tiêu chí Giá trị, Hiếm và Khó bắt chước,
+        nhưng <strong>trượt ở tiêu chí Tổ chức</strong>: quán chưa khai thác chúng.
+        Đây là tin tốt, vì tiêu chí Tổ chức là tiêu chí duy nhất doanh nghiệp tự sửa được ngay,
+        không cần đầu tư lớn.</p>
+    </div>
+  </section>
+
+  <section id="tows">
+    <div class="part"><div class="n">Phần V</div><h2>Ma trận TOWS</h2>
+      <p class="lede">SWOT chỉ liệt kê. TOWS ghép chúng lại thành chiến lược cụ thể.</p></div>
+
+    <div class="tw"><table>
+      <thead><tr><th></th><th>Cơ hội (O)<br><em>Thanh toán số 71,7% · Mang về còn trống · Đồ ăn 0,4%</em></th><th>Thách thức (T)<br><em>Cạnh tranh cao · Sức mua giảm · Dễ bị sao chép</em></th></tr></thead>
+      <tbody>
+        <tr>
+          <th>Điểm mạnh (S)<br><em>Biên gộp 65,4% · Vị trí tốt · Có hạ tầng dữ liệu</em></th>
+          <td><strong>SO — Tấn công</strong><br>Dùng hạ tầng thanh toán số sẵn có để triển khai tích điểm; mở mang về tận dụng biên gộp cao; bán kèm đồ ăn để nâng giỏ hàng</td>
+          <td><strong>ST — Phòng thủ bằng khác biệt</strong><br>Dùng biên gộp cao để đầu tư chất lượng &amp; thương hiệu ô long thay vì giảm giá đối đầu</td>
+        </tr>
+        <tr>
+          <th>Điểm yếu (W)<br><em>Không dữ liệu khách · Mang về 0,2% · Chưa có SOP</em></th>
+          <td><strong>WO — Vá lỗ hổng để bắt cơ hội</strong><br>Thu thập định danh khách ngay để khai thác được tệp khách; viết SOP để mở rộng an toàn</td>
+          <td><strong>WT — Rủi ro sống còn</strong><br>Không có dữ liệu khách + cạnh tranh cao = mất khách mà không biết vì sao. <strong>Đây là ô nguy hiểm nhất, phải xử lý trước.</strong></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="dinhvi">
+    <div class="part"><div class="n">Phần VI</div><h2>Định vị &amp; chiến lược chung</h2></div>
+    <div class="theory"><div class="tag">Nền lý thuyết</div>
+      <h4>Ba chiến lược chung của Porter</h4>
+      <p>Doanh nghiệp phải chọn một: <strong>dẫn đầu chi phí</strong>, <strong>khác biệt hoá</strong>,
+        hoặc <strong>tập trung</strong> vào một phân khúc hẹp. Cố làm cả ba dẫn tới
+        “mắc kẹt ở giữa” — không rẻ nhất, cũng không đặc biệt nhất.</p>
+      <p class="src">Michael E. Porter, <em>Competitive Strategy</em> (1980).</p>
+    </div>
+    <p><strong>Lựa chọn phù hợp cho X Cafe: Tập trung theo hướng khác biệt hoá.</strong>
+      Cụ thể là <em>chuyên gia ô long phục vụ cư dân trong bán kính đi bộ/xe máy 10 phút</em>.
+      Ba bằng chứng từ dữ liệu ủng hộ lựa chọn này:</p>
+    <ul>
+      <li><strong>68% doanh thu đã đến từ hai dòng ô long</strong> — bản sắc đã hình thành tự nhiên,
+        chỉ cần thừa nhận và đầu tư vào nó.</li>
+      <li><strong>Doanh thu các ngày trong tuần rất phẳng</strong> — tệp khách là cư dân,
+        không phải khách vãng lai, nên bán kính phục vụ hẹp và ổn định.</li>
+      <li><strong>Biên gộp 65,4%</strong> cho thấy khách chấp nhận mức giá hiện tại —
+        không có lý do gì để chuyển sang cạnh tranh bằng giá rẻ.</li>
+    </ul>
+    <div class="warn"><div class="tag">Điều KHÔNG nên làm</div>
+      <p>Không mở rộng menu tràn lan để “phục vụ mọi nhu cầu”. Dữ liệu đã cho thấy hậu quả:
+        hàng chục món chỉ bán được 1–6 phần trong hơn hai năm, trong khi 16,8% doanh thu
+        còn chưa phân loại nổi. Mở rộng danh mục làm loãng bản sắc và tăng chi phí vận hành
+        mà không tăng doanh thu.</p>
+    </div>
+  </section>
+
+  <section id="ketluan">
+    <div class="part"><div class="n">Phần VII</div><h2>Kết luận &amp; ba việc ưu tiên</h2></div>
+    <p>Tổng hợp cả năm khung phân tích, ba việc sau có tỷ lệ tác động trên chi phí cao nhất:</p>
+    <div class="tw"><table>
+      <thead><tr><th class="num">#</th><th>Việc</th><th>Vì sao (khung nào chỉ ra)</th><th class="num">Tác động ước tính</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>Thu thập định danh khách hàng</strong></td><td>VRIO: nguồn lực bền vững nhất đang bị bỏ phí · TOWS: ô WT nguy hiểm nhất</td><td class="num">Mở khoá toàn bộ marketing giữ chân</td></tr>
+        <tr><td class="num">2</td><td><strong>Mở kênh mang về &amp; đặt trước</strong></td><td>Chuỗi giá trị: khâu yếu nhất · Porter: giảm phụ thuộc trần chỗ ngồi</td><td class="num good">+15% doanh thu tiềm năng</td></tr>
+        <tr><td class="num">3</td><td><strong>Nâng giỏ hàng bằng combo &amp; đồ ăn</strong></td><td>Đồ ăn mới 0,4%; 44,7% hoá đơn 1 món</td><td class="num good">+~486 tr/năm</td></tr>
+      </tbody>
+    </table></div>
+    <div class="data"><div class="tag">Điều quan trọng nhất</div>
+      <p>Cả ba việc đều <strong>thực hiện được trên mặt bằng hiện tại</strong>, không cần vốn lớn,
+        không cần mở quán mới. Theo phân tích Porter, lợi thế hiện nay gắn với vị trí — nên
+        việc khai thác tối đa vị trí đó trước khi nhân bản là lựa chọn có rủi ro thấp nhất
+        và lợi suất cao nhất.</p>
+    </div>
+    <div class="foot">
+      Phân tích dựa trên dữ liệu POS thật: <strong>69.695 hoá đơn</strong>, <strong>760 ngày bán</strong>,
+      26 tháng P&amp;L. Khung lý thuyết: Porter (1979, 1980), Barney (1991), PESTEL, Chuỗi giá trị (Porter, 1985), TOWS (Weihrich, 1982).
+      Xem thêm <a href="chain-roadmap.html">Sổ tay chuỗi</a>, <a href="marketing-handbook.html">Sổ tay marketing</a>,
+      <a href="management-handbook.html">Sổ tay quản trị</a>, <a href="finance-model.html">Mô hình tài chính</a>.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'); if(!b) return;
+  var K='brand-theme';
+  try{var s=localStorage.getItem(K); if(s) document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(K,next);}catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

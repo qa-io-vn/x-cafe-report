@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay quản trị — X Cafe</title>
+</head>
+<body>
+<style>
+:root{
+  --bg:#f0ece2; --panel:#faf8f2; --panel-2:#f5f2ea; --ink:#211f1b; --muted:#6c6559; --faint:#9a9184;
+  --line:#e4ddce; --line-strong:#d6cdba; --brand:#12674f; --accent:#bd6f26;
+  --s1:#0E7A5B; --s2:#C8792E; --s3:#2C68A8; --up:#12674f; --down:#b0463a;
+  --shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+    --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+    --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+  --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+  --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 90px;}
+
+/* ---- shared top nav ---- */
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;gap:2px;align-items:center;flex-wrap:nowrap;
+  overflow-x:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 14px;}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);
+  text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+
+/* ---- masthead ---- */
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:26px 0 4px;}
+.mast .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+  background:radial-gradient(120% 120% at 30% 20%,var(--accent),var(--brand));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;box-shadow:var(--shadow);}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;}
+.mast h1{margin:2px 0 0;font-size:31px;font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.2;}
+.mast .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:62ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.rule{height:1px;background:var(--line);margin:22px 0 26px;}
+
+/* ---- table of contents ---- */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 34px;}
+.toc h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
+.toc ol{margin:0;padding-left:18px;columns:2;column-gap:28px;font-size:13.6px;}
+.toc li{margin:0 0 6px;break-inside:avoid;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;}
+.toc a:hover{border-bottom-color:var(--brand);color:var(--brand);}
+@media(max-width:700px){.toc ol{columns:1}}
+
+/* ---- section headers ---- */
+.part{margin:52px 0 6px;padding-top:8px;border-top:2px solid var(--brand);}
+.part .n{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-weight:800;}
+.part h2{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.015em;text-wrap:balance;}
+.part p.lede{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:70ch;}
+h3{font-size:17.5px;margin:32px 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;}
+h4{font-size:14.5px;margin:22px 0 8px;font-weight:700;color:var(--brand);}
+p{margin:0 0 13px;max-width:74ch;}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:74ch;}
+li{margin:0 0 7px;}
+strong{font-weight:700;}
+em{color:var(--muted);}
+
+/* ---- theory callout ---- */
+.theory{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0 22px;}
+.theory .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s3);font-weight:800;}
+.theory h4{margin:5px 0 8px;color:var(--ink);font-size:15px;}
+.theory p:last-child{margin-bottom:0;}
+.theory .src{font-size:12px;color:var(--faint);margin-top:9px;font-style:italic;}
+
+/* ---- data callout ---- */
+.data{background:color-mix(in srgb,var(--s1) 8%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--s1);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.data .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s1);font-weight:800;}
+.data p:last-child{margin-bottom:0;}
+
+/* ---- warning ---- */
+.warn{background:color-mix(in srgb,var(--down) 7%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--down);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.warn .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--down);font-weight:800;}
+.warn p:last-child{margin-bottom:0;}
+
+/* ---- formula ---- */
+.formula{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;line-height:1.75;overflow-x:auto;}
+.formula b{color:var(--brand);}
+.formula .cmt{color:var(--faint);}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);}
+table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px;}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--panel-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.good{color:var(--up);font-weight:700;}
+.bad{color:var(--down);font-weight:700;}
+
+/* ---- stage cards ---- */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:22px 0;box-shadow:var(--shadow);border-top:3px solid var(--s1);}
+.stage.s2{border-top-color:var(--s2);} .stage.s3{border-top-color:var(--s3);}
+.stage.s4{border-top-color:var(--accent);} .stage.s5{border-top-color:var(--brand);}
+.stage .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.stage .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--s1);color:#fff;padding:4px 10px;border-radius:999px;flex:0 0 auto;}
+.stage.s2 .badge{background:var(--s2)} .stage.s3 .badge{background:var(--s3)}
+.stage.s4 .badge{background:var(--accent)} .stage.s5 .badge{background:var(--brand)}
+.stage h3{margin:0;font-size:19px;}
+.stage .when{font-size:12.5px;color:var(--faint);font-weight:600;}
+.stage .goal{font-size:14.5px;color:var(--muted);margin:6px 0 16px;}
+
+/* ---- gate ---- */
+.gate{background:var(--panel-2);border:1px dashed var(--line-strong);border-radius:10px;padding:14px 17px;margin:16px 0;}
+.gate .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800;}
+.gate ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;}
+
+/* ---- checklist ---- */
+.check{list-style:none;padding-left:0;}
+.check li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14px;}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;
+  border:1.5px solid var(--line-strong);border-radius:4px;background:var(--bg);}
+
+/* ---- KPI grid ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 24px;}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700;}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.02em;}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:2px;}
+
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:12px;line-height:1.75;}
+.foot a{color:var(--muted);}
+</style>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+  <div class="mast">
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div class="logo serif">X</div>
+      <div>
+        <div class="eyebrow">Sổ tay quản trị</div>
+        <h1 class="serif">Kế hoạch quản trị toàn diện</h1>
+        <p class="sub">Năm lớp quản trị, từ kiểm soát nội bộ tối thiểu đến điều hành nhiều điểm bán.
+          Mỗi lớp có nền lý thuyết, việc phải làm, biểu mẫu bắt buộc và cổng ra bằng số.
+          Chẩn đoán dựa trên <strong>70.480 hoá đơn, 2.087 ca làm việc và 1.221 phiếu thu chi</strong> thật.</p>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="toc">
+    <h2>Nội dung</h2>
+    <ol>
+      <li><a href="#canhbao">Năm lỗ hổng phải sửa ngay</a></li>
+      <li><a href="#chandoan">Phần I — Chẩn đoán quản trị</a></li>
+      <li><a href="#lythuyet">Phần II — Bảy nền lý thuyết</a></li>
+      <li><a href="#lotrinh">Phần III — Năm lớp quản trị</a></li>
+      <li><a href="#l1">Lớp 1 — Kiểm soát nội bộ tối thiểu</a></li>
+      <li><a href="#l2">Lớp 2 — Chuẩn hoá vận hành</a></li>
+      <li><a href="#l3">Lớp 3 — Hệ chỉ số &amp; nhịp điều hành</a></li>
+      <li><a href="#l4">Lớp 4 — Tổ chức &amp; phân quyền</a></li>
+      <li><a href="#l5">Lớp 5 — Quản trị nhiều điểm bán</a></li>
+      <li><a href="#tailieu">Phần IV — Bộ tài liệu bắt buộc</a></li>
+      <li><a href="#nhip">Phần V — Lịch điều hành &amp; RACI</a></li>
+      <li><a href="#chiso">Phần VI — Bộ chỉ số quản trị</a></li>
+      <li><a href="#phuluc">Phụ lục — Thuật ngữ &amp; nguồn</a></li>
+    </ol>
+  </div>
+
+  <!-- ===== CẢNH BÁO ===== -->
+  <section id="canhbao">
+    <div class="part"><div class="n">Mở đầu</div><h2>Năm lỗ hổng phải sửa ngay</h2>
+      <p class="lede">Đây không phải suy đoán. Cả năm phát hiện dưới đây đều đọc trực tiếp từ
+        nhật ký hệ thống POS, và cả năm đều thuộc loại phải xử lý trước khi bàn tới mở rộng.</p>
+    </div>
+
+    <div class="warn"><div class="tag">Lỗ hổng 1 — Một tài khoản dùng chung cho tất cả</div>
+      <p>Toàn bộ <strong>70.480 hoá đơn</strong> — 100%, không sót một hoá đơn nào — đều ghi nhận
+        dưới đúng <strong>một tài khoản thu ngân duy nhất</strong>. Nhật ký ca cũng vậy:
+        <strong>2.086/2.087 ca do cùng một tài khoản mở và đóng</strong> (ca còn lại đang mở, chưa đóng).</p>
+      <p><strong>Hệ quả:</strong> không thể quy trách nhiệm cho bất kỳ ai về bất kỳ giao dịch nào.
+        Khi có hụt quỹ, huỷ đơn bất thường hay sai giá, không có cách nào biết ai đã làm.
+        Đây là vi phạm nguyên tắc cơ bản nhất của kiểm soát nội bộ.</p>
+    </div>
+
+    <div class="warn"><div class="tag">Lỗ hổng 2 — chênh lệch quỹ gần như không bao giờ được ghi nhận</div>
+      <p>Trong <strong>2.087 ca</strong>, chỉ có <strong>2 ca</strong> từng ghi nhận chênh lệch quỹ —
+        tức <strong>0,10%</strong>. Và cả hai lần, chênh lệch đều đúng <strong>1 ₫</strong>
+        (18/09/2024 và 30/08/2026), tức chỉ là sai số làm tròn.</p>
+      <p>Nói cách khác: <strong>chưa từng có một lần kiểm quỹ nào ghi nhận thừa hay thiếu tiền thật.</strong></p>
+      <p>Với một quán xử lý hơn 1,75 tỷ tiền mặt qua hơn 21.000 giao dịch, việc <em>chưa từng</em>
+        lệch dù chỉ 1.000 ₫ là điều gần như không thể xảy ra trong thực tế. Khả năng cao nhất là
+        <strong>bước kiểm đếm quỹ cuối ca không được thực hiện thật</strong>, hoặc số liệu được
+        điền cho khớp. Một chốt kiểm soát tồn tại trên giấy nhưng không chạy còn nguy hiểm hơn
+        là không có, vì nó tạo cảm giác an toàn giả.</p>
+    </div>
+
+    <div class="warn"><div class="tag">Lỗ hổng 3 — 1.221 phiếu thu chi không có người chịu trách nhiệm</div>
+      <p>Toàn bộ <strong>1.221 phiếu thu/chi tiền mặt</strong> đều để trống trường nhân viên thực hiện.
+        Không có chữ ký số, không có người đứng tên.</p>
+    </div>
+
+    <div class="warn"><div class="tag">Lỗ hổng 4 — 90% tiền mặt chi ra vào nhóm “khác”</div>
+      <p>Trong 1.188 phiếu chi: <strong>711 phiếu “Chi phí khác” (47,9 triệu ₫)</strong> và
+        <strong>346 phiếu “Chi tiền khác — không đưa vào chi phí” (22,2 triệu ₫)</strong>.
+        Cộng lại là <strong>1.057/1.188 phiếu, tức 89,0%</strong>, nằm trong hai nhóm không nói lên
+        điều gì cả.</p>
+      <p>Không thể quản trị chi phí khi 90% dòng chi không có nội dung. Đây cũng là kênh
+        thất thoát dễ nhất.</p>
+    </div>
+
+    <div class="warn"><div class="tag">Lỗ hổng 5 — 16,8% doanh thu chưa được phân loại món</div>
+      <p><strong>1.038.345.000 ₫</strong> doanh thu nằm trong nhóm “Chưa phân loại”.
+        Mọi phân tích cơ cấu sản phẩm, tính giá vốn theo nhóm và quyết định menu đều đang sai lệch
+        khoảng một phần sáu.</p>
+    </div>
+
+    <div class="data"><div class="tag">Lưu ý về dữ liệu ca</div>
+      <p>Điểm cuối nhật ký ca của hệ thống POS trả về số bản ghi <strong>không ổn định giữa các lần
+        lấy</strong> (đã ghi nhận các lần trả về 10, 60, 190, 360, 1.700 bản ghi). Quy trình thu thập
+        nay đã được sửa để <strong>gộp dồn thay vì ghi đè</strong>, nên số ca tích luỹ dần và không
+        còn bị mất; con số 2.087 ở trên là tổng đã gộp. Bằng chứng về hoá đơn lấy từ bản xuất
+        giao dịch đầy đủ nên hoàn toàn chắc chắn.</p>
+    </div>
+
+    <div class="data"><div class="tag">Tin tốt</div>
+      <p>Cả năm lỗ hổng đều <strong>sửa được trong 90 ngày</strong>, gần như không tốn tiền —
+        chỉ tốn kỷ luật. Hệ thống POS đã có sẵn mọi tính năng cần thiết; vấn đề nằm ở chỗ
+        chúng chưa được bật và chưa được yêu cầu thực hiện.</p>
+    </div>
+  </section>
+
+  <!-- ===== PHẦN I ===== -->
+  <section id="chandoan">
+    <div class="part"><div class="n">Phần I</div><h2>Chẩn đoán quản trị</h2>
+      <p class="lede">Bức tranh đầy đủ hơn về hiện trạng tổ chức và kiểm soát.</p>
+    </div>
+
+    <h3>Tài khoản và phân quyền</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Vai trò</th><th class="num">Số tài khoản</th><th>Vấn đề</th></tr></thead>
+      <tbody>
+        <tr><td>Chủ / Quản lý chuỗi</td><td class="num">3</td><td>Quá nhiều tài khoản có quyền cao nhất</td></tr>
+        <tr><td>Thu ngân</td><td class="num">1</td><td><strong>Dùng chung cho mọi nhân viên</strong> — gốc của lỗ hổng 1</td></tr>
+        <tr><td>Nhân viên order</td><td class="num">1</td><td>Gần như không được sử dụng</td></tr>
+      </tbody>
+    </table></div>
+    <p>Chỉ có <strong>5 tài khoản</strong> cho toàn bộ hoạt động, trong đó <strong>3 tài khoản
+      mang quyền quản trị cao nhất</strong>. Nguyên tắc đặc quyền tối thiểu đang bị vi phạm ở cả
+      hai đầu: quá nhiều quyền ở trên, quá ít định danh ở dưới.</p>
+
+    <h3>Rủi ro tiền mặt</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Tiền mặt luỹ kế</div><div class="v">1,77 tỷ</div><div class="d">28,2% doanh thu</div></div>
+      <div class="kpi"><div class="k">Giao dịch tiền mặt</div><div class="v">21.491</div><div class="d">không định danh người thu</div></div>
+      <div class="kpi"><div class="k">Ca có chênh lệch</div><div class="v bad">2 / 2.087</div><div class="d">và cả hai chỉ lệch 1 ₫</div></div>
+      <div class="kpi"><div class="k">Phiếu chi “khác”</div><div class="v bad">89,0%</div><div class="d">1.057 / 1.188 phiếu</div></div>
+    </div>
+
+    <div class="data"><div class="tag">Định lượng rủi ro</div>
+      <p>Giả sử tỷ lệ thất thoát tiền mặt ở mức thận trọng <strong>1%</strong> của doanh thu tiền mặt —
+        mức thường được nhắc tới trong ngành bán lẻ khi không có kiểm soát định danh — thì con số
+        tương ứng là <strong>~17,7 triệu ₫</strong> trong 26 tháng, tức khoảng 680.000 ₫/tháng.
+        Ở mức 3%, con số là <strong>~53,1 triệu ₫</strong>.</p>
+      <p>Đây là ước lượng minh hoạ để cân nhắc mức đầu tư cho kiểm soát, <em>không phải</em> cáo buộc
+        rằng thất thoát đã xảy ra. Điểm cần nhớ: hiện tại <strong>không có cách nào để biết</strong>,
+        và chính việc không thể biết mới là vấn đề.</p>
+    </div>
+
+    <h3>Điều đang làm tốt</h3>
+    <ul>
+      <li><strong>Giá vốn cực kỳ ổn định</strong> — 33,5–34,6% suốt nhiều tháng. Đây là dấu hiệu
+        định lượng pha chế đã khá chuẩn, dù chưa có SOP viết ra.</li>
+      <li><strong>71,7% giao dịch không dùng tiền mặt</strong> — phần lớn doanh thu đã có dấu vết
+        điện tử, giảm đáng kể bề mặt rủi ro.</li>
+      <li><strong>Gần như mọi ca đều được đóng đúng quy trình</strong> — thói quen đóng ca đã có,
+        chỉ thiếu phần kiểm đếm thật.</li>
+      <li><strong>Dữ liệu được xuất và lưu trữ tự động hàng ngày</strong> — nền tảng cho mọi
+        báo cáo quản trị về sau.</li>
+    </ul>
+  </section>
+
+  <!-- ===== PHẦN II — LÝ THUYẾT ===== -->
+  <section id="lythuyet">
+    <div class="part"><div class="n">Phần II</div><h2>Bảy nền lý thuyết</h2></div>
+
+    <div class="theory"><div class="tag">Lý thuyết 1</div>
+      <h4>Khung kiểm soát nội bộ COSO — “một hệ thống kiểm soát gồm những gì?”</h4>
+      <p>COSO chia kiểm soát nội bộ thành năm cấu phần: <strong>môi trường kiểm soát</strong>
+        (văn hoá, chuẩn mực từ người đứng đầu), <strong>đánh giá rủi ro</strong>,
+        <strong>hoạt động kiểm soát</strong> (các chốt cụ thể), <strong>thông tin &amp; truyền thông</strong>,
+        và <strong>giám sát</strong>.</p>
+      <p>Chiếu vào X Cafe: cấu phần "hoạt động kiểm soát" có tồn tại trên hệ thống (POS có chức năng
+        đóng ca, ghi chênh lệch, phân quyền) nhưng cấu phần "giám sát" thì không —
+        <strong>không ai kiểm tra xem các chốt đó có thật sự chạy hay không</strong>.
+        Đó chính xác là điều mà việc không ca nào từng ghi nhận chênh lệch quỹ đang phơi bày.</p>
+      <p class="src">Nền tảng: COSO, <em>Internal Control — Integrated Framework</em> (1992, cập nhật 2013).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 2</div>
+      <h4>Phân tách nhiệm vụ (Segregation of Duties)</h4>
+      <p>Nguyên tắc: không một người nào được đồng thời nắm cả ba quyền
+        <strong>cho phép</strong> giao dịch, <strong>thực hiện</strong> giao dịch, và
+        <strong>ghi sổ</strong> giao dịch. Khi một người nắm cả ba, gian lận có thể xảy ra
+        mà không để lại dấu vết đối chiếu.</p>
+      <p>Hiện trạng: một tài khoản duy nhất vừa bán hàng, vừa thu tiền, vừa mở và đóng ca,
+        vừa lập phiếu chi. <strong>Cả ba quyền đang nằm trong một chỗ.</strong></p>
+      <p class="src">Nền tảng: nguyên tắc kiểm toán nội bộ cổ điển; nằm trong hoạt động kiểm soát của COSO.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 3</div>
+      <h4>Tam giác gian lận (Cressey) — “vì sao người tốt vẫn có thể làm sai?”</h4>
+      <p>Gian lận cần đồng thời ba yếu tố: <strong>áp lực</strong> (khó khăn tài chính cá nhân),
+        <strong>cơ hội</strong> (hệ thống cho phép làm mà không bị phát hiện), và
+        <strong>khả năng tự biện minh</strong>.</p>
+      <p>Người quản lý chỉ kiểm soát được <strong>một</strong> trong ba yếu tố đó: <em>cơ hội</em>.
+        Đây là lý do việc siết kiểm soát không phải là nghi ngờ nhân viên — mà là bảo vệ họ khỏi
+        bị đặt vào tình huống mà lỗi hệ thống biến thành lỗi cá nhân.</p>
+      <p class="src">Nền tảng: Donald R. Cressey, <em>Other People's Money</em> (1953).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 4</div>
+      <h4>Vòng PDCA (Deming) — “cải tiến theo nhịp nào?”</h4>
+      <p><strong>Lập kế hoạch → Thực hiện → Kiểm tra → Điều chỉnh</strong>, lặp lại liên tục.
+        Điểm mấu chốt mà hầu hết quán nhỏ bỏ qua là bước <em>Kiểm tra</em>: làm rồi nhưng
+        không bao giờ quay lại đo xem có hiệu quả không.</p>
+      <p>Trong sổ tay này, bước Kiểm tra được thể chế hoá bằng <strong>lịch điều hành ở Phần V</strong> —
+        họp có nhịp cố định, xem đúng bộ chỉ số, ra quyết định điều chỉnh.</p>
+      <p class="src">Nền tảng: W. Edwards Deming; gốc từ chu trình Shewhart.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 5</div>
+      <h4>Thẻ điểm cân bằng (Kaplan &amp; Norton) — “đo gì ngoài doanh thu?”</h4>
+      <p>Bốn khía cạnh phải cân bằng: <strong>tài chính</strong>, <strong>khách hàng</strong>,
+        <strong>quy trình nội bộ</strong>, <strong>học hỏi &amp; phát triển</strong>.
+        Chỉ nhìn tài chính là nhìn vào gương chiếu hậu — nó cho biết chuyện đã xảy ra,
+        không cho biết chuyện sắp xảy ra.</p>
+      <p>Với X Cafe: doanh thu giảm 5 tháng liên tiếp là chỉ số tài chính, nhưng nguyên nhân
+        nằm ở khía cạnh khách hàng (không giữ chân) và quy trình (không đo được).
+        Nếu chỉ theo dõi doanh thu thì đến khi thấy vấn đề đã muộn nhiều tháng.</p>
+      <p class="src">Nền tảng: Robert Kaplan &amp; David Norton, <em>The Balanced Scorecard</em> (1996).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 6</div>
+      <h4>Ma trận RACI — “ai chịu trách nhiệm việc này?”</h4>
+      <p>Mỗi việc phải chỉ rõ bốn vai: <strong>R</strong> người làm, <strong>A</strong> người
+        chịu trách nhiệm cuối cùng (chỉ được một người duy nhất), <strong>C</strong> người được hỏi ý kiến,
+        <strong>I</strong> người được thông báo.</p>
+      <p>Quy tắc quan trọng nhất: <strong>mỗi việc chỉ có đúng một chữ A</strong>. Khi hai người
+        cùng chịu trách nhiệm thì thực tế là không ai chịu trách nhiệm.</p>
+      <p class="src">Nền tảng: thực hành quản trị dự án tiêu chuẩn.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 7</div>
+      <h4>Công việc chuẩn (Standard Work) — “SOP để làm gì?”</h4>
+      <p>Theo hệ thống sản xuất Toyota, công việc chuẩn là <strong>nền tảng của cải tiến</strong>,
+        không phải là sự cứng nhắc: nếu không có chuẩn thì không thể biết một thay đổi là
+        tốt hơn hay tệ hơn.</p>
+      <p>Với chuỗi F&amp;B, SOP còn có vai trò thứ hai quan trọng hơn: nó là
+        <strong>tài sản chuyển giao được</strong>. Giá trị của một chuỗi nằm ở bộ SOP,
+        không nằm ở các quán.</p>
+      <p class="src">Nền tảng: Taiichi Ohno, hệ thống sản xuất Toyota; Liker, <em>The Toyota Way</em>.</p>
+    </div>
+  </section>
+
+  <!-- ===== PHẦN III — 5 LỚP ===== -->
+  <section id="lotrinh">
+    <div class="part"><div class="n">Phần III</div><h2>Năm lớp quản trị</h2>
+      <p class="lede">Xây theo lớp, không nhảy cóc. Mỗi lớp là nền của lớp trên.</p>
+    </div>
+
+    <div class="stage" id="l1">
+      <div class="hd"><span class="badge">Lớp 1</span><h3>Kiểm soát nội bộ tối thiểu</h3><span class="when">0–3 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> đóng cả năm lỗ hổng đã nêu. Đây là lớp bắt buộc,
+        không có ngoại lệ, và gần như không tốn tiền.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Tạo tài khoản POS riêng cho từng nhân viên.</strong> Việc quan trọng nhất
+          trong toàn bộ sổ tay. Không có bước này, mọi kiểm soát khác đều vô nghĩa.</li>
+        <li><strong>Thu hồi quyền quản trị thừa</strong> — giữ tối đa 2 tài khoản quyền cao nhất.</li>
+        <li><strong>Bắt buộc kiểm đếm quỹ thật khi đóng ca</strong>, ghi số thực đếm trước khi
+          hệ thống hiện số kỳ vọng. Chênh lệch phải được ghi nhận, kể cả khi bằng 0.</li>
+        <li><strong>Đặt ngưỡng cảnh báo chênh lệch</strong> — vượt 50.000 ₫/ca thì quản lý phải
+          xem xét và ký duyệt.</li>
+        <li><strong>Mọi phiếu chi phải có người đứng tên và nội dung cụ thể.</strong>
+          Xoá bỏ hoàn toàn nhóm “Chi phí khác” như một lựa chọn mặc định.</li>
+        <li><strong>Lập danh mục nhóm chi phí rõ ràng</strong> (10–15 nhóm), bắt buộc chọn.</li>
+        <li><strong>Phân loại lại toàn bộ món đang “chưa phân loại”</strong> (16,8% doanh thu).</li>
+        <li><strong>Quy định hạn mức chi tiền mặt</strong> — trên mức đó phải chuyển khoản
+          và có phê duyệt trước.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra — phải đạt đủ cả 6</div>
+        <ul>
+          <li><strong>100%</strong> hoá đơn gắn với một nhân viên định danh</li>
+          <li><strong>100%</strong> ca có số kiểm đếm thật, chênh lệch được ghi nhận trung thực</li>
+          <li><strong>100%</strong> phiếu chi có người đứng tên và nhóm chi phí cụ thể</li>
+          <li>Nhóm “khác” chiếm <strong>&lt; 10%</strong> số phiếu chi (hiện 89,0%)</li>
+          <li><strong>0%</strong> doanh thu chưa phân loại (hiện 16,8%)</li>
+          <li>Tối đa <strong>2</strong> tài khoản có quyền quản trị</li>
+        </ul>
+      </div>
+
+      <div class="warn"><div class="tag">Cách nói với nhân viên</div>
+        <p>Đừng trình bày đây là biện pháp chống trộm — sẽ tạo phản ứng phòng vệ và làm hỏng
+          môi trường kiểm soát theo COSO. Hãy trình bày đúng bản chất: <strong>tài khoản riêng
+          để ghi nhận đóng góp của từng người</strong>, làm cơ sở tính thưởng theo doanh số ca,
+          và để không ai bị nghi oan khi có sai sót.</p>
+      </div>
+    </div>
+
+    <div class="stage s2" id="l2">
+      <div class="hd"><span class="badge">Lớp 2</span><h3>Chuẩn hoá vận hành</h3><span class="when">3–9 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> biến kinh nghiệm trong đầu người chủ thành
+        tài liệu mà người mới đọc là làm được.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>SOP pha chế cho toàn bộ món bán chạy</strong> — định lượng tới gram và ml,
+          kèm ảnh thành phẩm chuẩn. Ưu tiên 20 món tạo phần lớn doanh thu.</li>
+        <li><strong>SOP mở quán và đóng quán</strong> — danh sách kiểm tra theo thứ tự, có ký xác nhận.</li>
+        <li><strong>SOP vệ sinh và an toàn thực phẩm</strong>, kèm lịch và người phụ trách.</li>
+        <li><strong>SOP xử lý sự cố</strong>: khách phàn nàn, sai đơn, hết nguyên liệu, mất điện.</li>
+        <li><strong>Định mức nguyên liệu và quy trình kiểm kho</strong> — tối thiểu hàng tuần.</li>
+        <li><strong>Chương trình đào tạo nhân viên mới</strong> theo lộ trình 7 ngày, có bài kiểm tra.</li>
+        <li><strong>Bảng phân ca chuẩn</strong> dựa trên đường cong giờ cao điểm thực tế
+          (cao nhất 9h, sau đó 13–14h và khung tối).</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>SOP phủ ≥ <strong>90%</strong> doanh thu theo món</li>
+          <li>Nhân viên mới đạt chuẩn trong <strong>≤ 7 ngày</strong></li>
+          <li>Kiểm kho hàng tuần, hao hụt <strong>&lt; 3%</strong></li>
+          <li>Chủ vắng mặt <strong>2 tuần</strong> mà vận hành không gián đoạn</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage s3" id="l3">
+      <div class="hd"><span class="badge">Lớp 3</span><h3>Hệ chỉ số &amp; nhịp điều hành</h3><span class="when">6–12 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> chuyển từ quản lý theo cảm nhận sang
+        quản lý theo số, với nhịp cố định.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Chốt bộ chỉ số theo bốn khía cạnh thẻ điểm cân bằng</strong> (xem Phần VI).</li>
+        <li><strong>Thiết lập nhịp họp cố định</strong> — ngày, tuần, tháng, quý (xem Phần V).</li>
+        <li><strong>Quản trị theo ngoại lệ</strong>: đặt ngưỡng cho từng chỉ số, chỉ họp về
+          những gì vượt ngưỡng, không đọc lại toàn bộ báo cáo.</li>
+        <li><strong>Báo cáo tự động hàng ngày</strong> gửi cho quản lý — đã có sẵn từ hệ thống
+          xuất dữ liệu hiện tại.</li>
+        <li><strong>Áp dụng PDCA cho mỗi vấn đề phát hiện</strong>: ghi lại giả thuyết, hành động,
+          kết quả đo được.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Nhịp họp chạy đủ <strong>3 tháng liên tiếp</strong> không bỏ buổi</li>
+          <li>Mọi chỉ số có <strong>ngưỡng</strong> và <strong>người chịu trách nhiệm</strong></li>
+          <li>Có hồ sơ PDCA cho ít nhất <strong>5 vấn đề</strong> đã xử lý xong</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage s4" id="l4">
+      <div class="hd"><span class="badge">Lớp 4</span><h3>Tổ chức &amp; phân quyền</h3><span class="when">12–24 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> xây bộ máy để chủ thoát khỏi vận hành hàng ngày.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Sơ đồ tổ chức và mô tả công việc</strong> cho từng vị trí.</li>
+        <li><strong>Ma trận RACI</strong> cho mọi quy trình quan trọng — mỗi việc đúng một chữ A.</li>
+        <li><strong>Quy chế phân quyền phê duyệt</strong> theo hạn mức tiền.</li>
+        <li><strong>Cơ chế lương thưởng gắn với chỉ số</strong> — chỉ khả thi sau khi Lớp 1
+          hoàn tất, vì cần định danh từng người.</li>
+        <li><strong>Lộ trình thăng tiến</strong> từ nhân viên lên ca trưởng lên quản lý quán.</li>
+        <li><strong>Đánh giá định kỳ</strong> theo tiêu chí rõ ràng.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Quản lý quán vận hành độc lập, chủ chỉ xem báo cáo</li>
+          <li>Tỷ lệ nghỉ việc <strong>&lt; 30%/năm</strong></li>
+          <li>Có ít nhất <strong>1 người</strong> được đào tạo sẵn cho vị trí quản lý quán mới</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage s5" id="l5">
+      <div class="hd"><span class="badge">Lớp 5</span><h3>Quản trị nhiều điểm bán</h3><span class="when">24 tháng +</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> quản trị hệ thống, không quản trị từng quán.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Báo cáo hợp nhất</strong> và so sánh chéo giữa các điểm bán.</li>
+        <li><strong>Kiểm tra nội bộ định kỳ</strong> — đội độc lập, chấm điểm theo bảng chuẩn.</li>
+        <li><strong>Quản lý vùng</strong> cho mỗi 4–5 quán.</li>
+        <li><strong>Mua hàng và kho tập trung.</strong></li>
+        <li><strong>Hệ thống quản trị tổng thể</strong> thay cho các công cụ rời rạc.</li>
+        <li><strong>Quản trị rủi ro</strong>: bảo hiểm, pháp lý, an toàn thực phẩm, kế hoạch ứng phó.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Chênh lệch điểm kiểm tra giữa các quán <strong>≤ 10%</strong></li>
+          <li>Báo cáo hợp nhất trong <strong>≤ 5 ngày</strong> sau khi kết thúc tháng</li>
+          <li>Quán mới đạt chuẩn vận hành trong <strong>≤ 30 ngày</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHẦN IV — TÀI LIỆU ===== -->
+  <section id="tailieu">
+    <div class="part"><div class="n">Phần IV</div><h2>Bộ tài liệu bắt buộc</h2>
+      <p class="lede">Danh sách tối thiểu. Thiếu tài liệu nào thì lớp quản trị tương ứng chưa hoàn thành.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Tài liệu</th><th>Thuộc lớp</th><th>Tần suất cập nhật</th><th>Người chịu trách nhiệm</th></tr></thead>
+      <tbody>
+        <tr><td>Danh sách tài khoản &amp; phân quyền</td><td>1</td><td>Mỗi khi thay đổi nhân sự</td><td>Chủ</td></tr>
+        <tr><td>Biên bản kiểm quỹ cuối ca</td><td>1</td><td>Mỗi ca</td><td>Ca trưởng</td></tr>
+        <tr><td>Danh mục nhóm chi phí</td><td>1</td><td>Hàng năm</td><td>Chủ</td></tr>
+        <tr><td>Quy chế hạn mức chi &amp; phê duyệt</td><td>1</td><td>Hàng năm</td><td>Chủ</td></tr>
+        <tr><td>SOP pha chế từng món</td><td>2</td><td>Khi đổi công thức</td><td>Quản lý quán</td></tr>
+        <tr><td>Danh sách kiểm tra mở/đóng quán</td><td>2</td><td>Mỗi ngày</td><td>Ca trưởng</td></tr>
+        <tr><td>SOP vệ sinh &amp; an toàn thực phẩm</td><td>2</td><td>Hàng quý</td><td>Quản lý quán</td></tr>
+        <tr><td>Định mức nguyên liệu &amp; sổ kiểm kho</td><td>2</td><td>Hàng tuần</td><td>Quản lý quán</td></tr>
+        <tr><td>Giáo trình đào tạo nhân viên mới</td><td>2</td><td>Hàng năm</td><td>Quản lý quán</td></tr>
+        <tr><td>Bảng chỉ số &amp; ngưỡng cảnh báo</td><td>3</td><td>Hàng quý</td><td>Chủ</td></tr>
+        <tr><td>Biên bản họp theo nhịp</td><td>3</td><td>Theo lịch họp</td><td>Quản lý quán</td></tr>
+        <tr><td>Sơ đồ tổ chức &amp; mô tả công việc</td><td>4</td><td>Hàng năm</td><td>Chủ</td></tr>
+        <tr><td>Ma trận RACI</td><td>4</td><td>Hàng năm</td><td>Chủ</td></tr>
+        <tr><td>Quy chế lương thưởng</td><td>4</td><td>Hàng năm</td><td>Chủ</td></tr>
+        <tr><td>Bảng chấm điểm kiểm tra quán</td><td>5</td><td>Hàng tháng</td><td>Quản lý vùng</td></tr>
+        <tr><td>Báo cáo hợp nhất</td><td>5</td><td>Hàng tháng</td><td>Kế toán</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===== PHẦN V — NHỊP ===== -->
+  <section id="nhip">
+    <div class="part"><div class="n">Phần V</div><h2>Lịch điều hành &amp; RACI</h2>
+      <p class="lede">Nhịp cố định là cách duy nhất để bước “Kiểm tra” của PDCA thật sự xảy ra.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Nhịp</th><th>Thời lượng</th><th>Xem gì</th><th>Ai chủ trì</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hàng ngày</strong></td><td>10 phút, đầu ca</td><td>Doanh thu hôm qua, chênh lệch quỹ, sự cố, hàng sắp hết</td><td>Ca trưởng</td></tr>
+        <tr><td><strong>Hàng tuần</strong></td><td>45 phút</td><td>Doanh thu tuần, giá trị hoá đơn, số món/hoá đơn, hao hụt kho, phản hồi khách</td><td>Quản lý quán</td></tr>
+        <tr><td><strong>Hàng tháng</strong></td><td>2 giờ</td><td>Toàn bộ P&amp;L, thẻ điểm cân bằng, tiến độ cổng ra của lớp hiện tại</td><td>Chủ</td></tr>
+        <tr><td><strong>Hàng quý</strong></td><td>Nửa ngày</td><td>Rà soát menu, đánh giá nhân sự, xét cổng ra, điều chỉnh kế hoạch năm</td><td>Chủ</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Ma trận RACI mẫu</h3>
+    <p><strong>R</strong> = người làm · <strong>A</strong> = người chịu trách nhiệm cuối cùng
+      (chỉ một) · <strong>C</strong> = được hỏi ý kiến · <strong>I</strong> = được thông báo</p>
+
+    <div class="tw"><table>
+      <thead><tr><th>Công việc</th><th>Nhân viên</th><th>Ca trưởng</th><th>Quản lý quán</th><th>Chủ</th></tr></thead>
+      <tbody>
+        <tr><td>Pha chế theo SOP</td><td><strong>R</strong></td><td>A</td><td>C</td><td>I</td></tr>
+        <tr><td>Kiểm quỹ cuối ca</td><td>R</td><td><strong>A</strong></td><td>C</td><td>I</td></tr>
+        <tr><td>Lập phiếu chi</td><td>—</td><td>R</td><td><strong>A</strong></td><td>I</td></tr>
+        <tr><td>Phê duyệt chi vượt hạn mức</td><td>—</td><td>—</td><td>R</td><td><strong>A</strong></td></tr>
+        <tr><td>Kiểm kho tuần</td><td>R</td><td>R</td><td><strong>A</strong></td><td>I</td></tr>
+        <tr><td>Đặt hàng nhà cung cấp</td><td>—</td><td>—</td><td><strong>R/A</strong></td><td>C</td></tr>
+        <tr><td>Tuyển &amp; đào tạo nhân viên</td><td>—</td><td>C</td><td><strong>R/A</strong></td><td>I</td></tr>
+        <tr><td>Đổi giá bán / menu</td><td>—</td><td>—</td><td>C</td><td><strong>R/A</strong></td></tr>
+        <tr><td>Xử lý khiếu nại khách</td><td>R</td><td><strong>A</strong></td><td>C</td><td>I</td></tr>
+        <tr><td>Báo cáo tháng</td><td>—</td><td>—</td><td>R</td><td><strong>A</strong></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===== PHẦN VI — CHỈ SỐ ===== -->
+  <section id="chiso">
+    <div class="part"><div class="n">Phần VI</div><h2>Bộ chỉ số quản trị</h2>
+      <p class="lede">Chia theo bốn khía cạnh thẻ điểm cân bằng, để không chỉ nhìn vào tiền.</p>
+    </div>
+
+    <h4>Tài chính</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Ngưỡng</th><th>Nhịp</th></tr></thead>
+      <tbody>
+        <tr><td>Biên gộp</td><td class="num good">65,4%</td><td class="num">≥ 62%</td><td>Tháng</td></tr>
+        <tr><td>Biên ròng</td><td class="num good">27,4%</td><td class="num">≥ 20%</td><td>Tháng</td></tr>
+        <tr><td>Giá vốn %</td><td class="num">34,6%</td><td class="num">≤ 32%</td><td>Tháng</td></tr>
+        <tr><td>Chi phí “khác” / tổng phiếu chi</td><td class="num bad">89,0%</td><td class="num">&lt; 10%</td><td>Tháng</td></tr>
+        <tr><td>Chênh lệch quỹ / ca</td><td class="num bad">không ghi nhận</td><td class="num">&lt; 50.000 ₫</td><td>Ngày</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Khách hàng</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Ngưỡng</th><th>Nhịp</th></tr></thead>
+      <tbody>
+        <tr><td>Giá trị hoá đơn</td><td class="num bad">83.795 ₫</td><td class="num">≥ 90.000 ₫</td><td>Tuần</td></tr>
+        <tr><td>Số món / hoá đơn</td><td class="num bad">2,13</td><td class="num">≥ 2,4</td><td>Tuần</td></tr>
+        <tr><td>Tỷ lệ quay lại 30 ngày</td><td class="num bad">không đo được</td><td class="num">≥ 35%</td><td>Tháng</td></tr>
+        <tr><td>Khiếu nại / 1.000 hoá đơn</td><td class="num">không ghi nhận</td><td class="num">&lt; 2</td><td>Tuần</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Quy trình nội bộ</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Ngưỡng</th><th>Nhịp</th></tr></thead>
+      <tbody>
+        <tr><td>% hoá đơn có nhân viên định danh</td><td class="num bad">0%</td><td class="num">100%</td><td>Ngày</td></tr>
+        <tr><td>% ca có kiểm quỹ thật</td><td class="num bad">~0,1%</td><td class="num">100%</td><td>Ngày</td></tr>
+        <tr><td>% phiếu chi có người đứng tên</td><td class="num bad">0%</td><td class="num">100%</td><td>Tuần</td></tr>
+        <tr><td>Doanh thu chưa phân loại</td><td class="num bad">16,8%</td><td class="num">0%</td><td>Tháng</td></tr>
+        <tr><td>Hao hụt nguyên liệu</td><td class="num">chưa đo</td><td class="num">&lt; 3%</td><td>Tuần</td></tr>
+        <tr><td>Độ phủ SOP theo doanh thu</td><td class="num bad">0%</td><td class="num">≥ 90%</td><td>Quý</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Học hỏi &amp; phát triển</h4>
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Ngưỡng</th><th>Nhịp</th></tr></thead>
+      <tbody>
+        <tr><td>Thời gian đào tạo nhân viên mới đạt chuẩn</td><td class="num">chưa chuẩn hoá</td><td class="num">≤ 7 ngày</td><td>Quý</td></tr>
+        <tr><td>Tỷ lệ nghỉ việc năm</td><td class="num">chưa theo dõi</td><td class="num">&lt; 30%</td><td>Quý</td></tr>
+        <tr><td>Số người sẵn sàng lên quản lý</td><td class="num">0</td><td class="num">≥ 1</td><td>Quý</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ===== PHỤ LỤC ===== -->
+  <section id="phuluc">
+    <div class="part"><div class="n">Phụ lục</div><h2>Thuật ngữ &amp; nguồn</h2></div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Thuật ngữ</th><th>Giải thích ngắn</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kiểm soát nội bộ</strong></td><td>Tập hợp các chốt kiểm tra giúp bảo vệ tài sản và đảm bảo số liệu trung thực.</td></tr>
+        <tr><td><strong>Phân tách nhiệm vụ</strong></td><td>Không để một người vừa duyệt, vừa làm, vừa ghi sổ cùng một giao dịch.</td></tr>
+        <tr><td><strong>Đặc quyền tối thiểu</strong></td><td>Mỗi người chỉ được cấp đúng quyền cần cho công việc của mình.</td></tr>
+        <tr><td><strong>Quản trị theo ngoại lệ</strong></td><td>Chỉ can thiệp vào những chỉ số vượt ngưỡng, thay vì xem xét mọi thứ.</td></tr>
+        <tr><td><strong>PDCA</strong></td><td>Vòng cải tiến: Lập kế hoạch – Thực hiện – Kiểm tra – Điều chỉnh.</td></tr>
+        <tr><td><strong>RACI</strong></td><td>Cách chỉ rõ ai làm, ai chịu trách nhiệm, ai được hỏi, ai được báo.</td></tr>
+        <tr><td><strong>SOP</strong></td><td>Quy trình thao tác chuẩn — tài liệu để người mới làm ra kết quả giống người cũ.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Nguồn lý thuyết</h4>
+    <ul>
+      <li>COSO — <em>Internal Control — Integrated Framework</em> (1992, cập nhật 2013).</li>
+      <li>Donald R. Cressey — <em>Other People's Money</em> (1953): tam giác gian lận.</li>
+      <li>W. Edwards Deming — vòng PDCA, gốc từ chu trình Shewhart.</li>
+      <li>Robert Kaplan &amp; David Norton — <em>The Balanced Scorecard</em> (1996).</li>
+      <li>Taiichi Ohno — hệ thống sản xuất Toyota; Jeffrey Liker, <em>The Toyota Way</em> (2004).</li>
+      <li>Larry E. Greiner — “Evolution and Revolution as Organizations Grow”, <em>HBR</em> (1972).</li>
+      <li>Nguyên tắc phân tách nhiệm vụ và đặc quyền tối thiểu trong kiểm toán nội bộ.</li>
+    </ul>
+
+    <div class="foot">
+      Sổ tay lập từ dữ liệu vận hành thật: <strong>70.480 hoá đơn</strong>,
+      <strong>2.087 ca làm việc</strong>, <strong>1.221 phiếu thu chi</strong>,
+      <strong>5 tài khoản người dùng</strong> — cập nhật tự động hàng ngày.
+      Xem thêm <a href="chain-roadmap.html">Sổ tay từ quán trà đến chuỗi</a> và
+      <a href="marketing-handbook.html">Chiến lược marketing 5 năm</a>.
+      Các ước lượng rủi ro thất thoát là minh hoạ để cân nhắc mức đầu tư cho kiểm soát,
+      không phải kết luận rằng thất thoát đã xảy ra.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'); if(!b) return;
+  var K='brand-theme';
+  try{var s=localStorage.getItem(K); if(s) document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(K,next);}catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

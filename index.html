@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X Cafe — Bộ hồ sơ quản trị</title>
+</head>
+<body>
+<style>
+:root{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;--shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);}}
+:root[data-theme="light"]{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;}
+:root[data-theme="dark"]{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 22px 80px;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:8px;}
+.brandrow{display:flex;align-items:center;gap:14px;}
+.logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;background:radial-gradient(120% 120% at 30% 20%,var(--accent),var(--brand));display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;box-shadow:var(--shadow);}
+.hero h1{margin:0;font-size:29px;font-weight:700;letter-spacing:-.015em;}
+.hero .sub{margin:2px 0 0;color:var(--muted);font-size:14px;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700;margin-bottom:8px;}
+.rule{height:1px;background:var(--line);margin:20px 0 26px;}
+.snap{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;}
+.snap span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.3px;color:var(--muted);}
+.snap b{color:var(--brand);}
+h2{font-size:14.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--brand);margin:30px 0 12px;font-weight:700;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px 21px;box-shadow:var(--shadow);border-top:3px solid var(--s1);transition:transform .12s,border-color .12s;position:relative;}
+.card:hover{transform:translateY(-2px);border-color:var(--line-strong);}
+.card .top{display:flex;align-items:center;gap:11px;}
+.card .ic{font-size:26px;line-height:1;flex:0 0 auto;}
+.card h3{margin:0;font-size:16.5px;font-weight:700;}
+.card p{margin:9px 0 0;font-size:13px;color:var(--muted);}
+.card .go{position:absolute;top:19px;right:19px;color:var(--faint);font-size:14px;}
+.foot{margin-top:40px;color:var(--faint);font-size:11.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px;}
+.foot code{background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:11px;}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="brandrow">
+      <div class="logo serif">X</div>
+      <div>
+        <div class="tag">Trung tâm báo cáo</div>
+        <h1 class="serif">X Cafe — Bộ hồ sơ quản trị</h1>
+        <p class="sub">X Cafe · Khu Đô Thị X, Tỉnh X</p>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+  <div class="rule"></div>
+
+  <div class="snap">
+    <span>Doanh thu 2 năm <b>6,88 tỷ</b></span><span>Biên gộp <b>66%</b></span><span>Lãi ròng <b>~28,5%</b></span>
+    <span>TB/HĐ <b>88k</b></span><span>77.822 <b>hoá đơn</b></span><span>836 <b>ngày bán</b></span>
+  </div>
+
+  <h2>Phân tích &amp; Tài chính</h2>
+  <div class="grid">
+    <a class="card" href="dashboard.html"><span class="go">↗</span><div class="top"><span class="ic">🍵</span><h3>Dashboard phân tích</h3></div><p>Doanh thu, lợi nhuận, top món, giờ cao điểm, xu hướng — trực tiếp từ 66.370 hoá đơn POS, tự làm mới hàng ngày.</p></a>
+    <a class="card" href="financial-report.html"><span class="go">↗</span><div class="top"><span class="ic">📊</span><h3>Báo cáo tài chính</h3></div><p>Báo cáo Kết quả Kinh doanh chuẩn kế toán theo năm/quý, đối chiếu khớp tuyệt đối với hệ thống POS.</p></a>
+  </div>
+
+  <h2>Chiến lược &amp; Kế hoạch</h2>
+  <div class="grid">
+    <a class="card" href="strategy.html"><span class="go">↗</span><div class="top"><span class="ic">🎯</span><h3>Chiến lược kinh doanh</h3></div><p>Menu engineering, đòn bẩy tăng trưởng, cơ cấu chi phí, rủi ro — phân tích trực tiếp từ dữ liệu bán hàng.</p></a>
+    <a class="card" href="plan.html"><span class="go">↗</span><div class="top"><span class="ic">🚀</span><h3>Kế hoạch 12 tháng</h3></div><p>Mục tiêu, cầu tăng trưởng, 7 sáng kiến trọng tâm, lộ trình theo quý, ngân sách &amp; hiệu quả đầu tư.</p></a>
+    <a class="card" href="bao-cao-phuong-an.html"><span class="go">↗</span><div class="top"><span class="ic">🧭</span><h3>3 phương án phát triển</h3></div><p>Ba hướng đi để chọn — Kể chuyện · Cộng đồng · Viral local — kèm so sánh, khuyến nghị kết hợp &amp; bộ combo.</p></a>
+    <a class="card" href="scale-playbook.html"><span class="go">↗</span><div class="top"><span class="ic">🏗️</span><h3>Lộ trình mở rộng chuỗi</h3></div><p>8 mảng quản trị × 5 giai đoạn — từ 1 quán đến thương hiệu chuỗi lớn, học từ Highlands, Mixue, Phúc Long…</p></a>
+    <a class="card" href="chain-roadmap.html"><span class="go">↗</span><div class="top"><span class="ic">📖</span><h3>Sổ tay: Từ quán trà đến chuỗi</h3></div><p>Lộ trình 5 giai đoạn có nền lý thuyết, cổng kiểm tra bằng số, checklist và công thức tính — chẩn đoán từ 69.695 hoá đơn thật.</p></a>
+    <a class="card" href="marketing-handbook.html"><span class="go">↗</span><div class="top"><span class="ic">📣</span><h3>Sổ tay marketing 5 năm</h3></div><p>Chiến lược marketing theo năm — CAC/LTV, RFM, giữ chân khách, ngân sách và lịch mùa vụ dựa trên dữ liệu thật.</p></a>
+    <a class="card" href="management-handbook.html"><span class="go">↗</span><div class="top"><span class="ic">🗂️</span><h3>Sổ tay quản trị</h3></div><p>Kiểm soát nội bộ, SOP, hệ chỉ số và phân quyền — chẩn đoán từ 1.700 ca làm việc và 1.207 phiếu chi.</p></a>
+    <a class="card" href="strategy-analysis.html"><span class="go">↗</span><div class="top"><span class="ic">🔍</span><h3>Phân tích chiến lược</h3></div><p>PESTEL, 5 áp lực Porter, chuỗi giá trị, VRIO và TOWS — vị thế cạnh tranh và ba việc ưu tiên.</p></a>
+    <a class="card" href="finance-model.html"><span class="go">↗</span><div class="top"><span class="ic">💰</span><h3>Mô hình tài chính</h3></div><p>Dự báo 5 năm, thẩm định quán 2 bằng NPV/IRR, phân tích độ nhạy và định giá doanh nghiệp.</p></a>
+  </div>
+
+  <h2>Marketing &amp; Thương hiệu</h2>
+  <div class="grid">
+    <a class="card" href="marketing-review.html"><span class="go">↗</span><div class="top"><span class="ic">📈</span><h3>Chiến lược marketing</h3></div><p>Ưu/nhược chiến lược marketing của 14 thương hiệu (lớn, vừa, indie) + đúc kết 10 trụ cột hành động cho X Cafe.</p></a>
+    <a class="card" href="brands-review.html"><span class="go">↗</span><div class="top"><span class="ic">☕</span><h3>Chiến lược loyalty</h3></div><p>Ưu/nhược chương trình khách hàng thân thiết của các thương hiệu — cơ sở cho quyết định loyalty của X Cafe.</p></a>
+  </div>
+
+  <h2>Triển khai &amp; Vận hành</h2>
+  <div class="grid">
+    <a class="card" href="zalo-order.html"><span class="go">↗</span><div class="top"><span class="ic">📱</span><h3>Đặt hàng online qua Zalo</h3></div><p>Luồng đặt hàng, 5 trạng thái đơn, hệ thống voucher + điểm danh hàng ngày, 5 kế hoạch marketing dùng đúng menu.</p></a>
+  </div>
+
+  <div class="foot">
+    Bộ hồ sơ này được xây dựng từ dữ liệu POS thực tế của quán (crawl qua <code>pos-data/run.sh</code>) kết hợp nghiên cứu đa nguồn về các thương hiệu F&amp;B Việt Nam &amp; quốc tế. Dashboard tự cập nhật hàng ngày; các báo cáo chiến lược/tài chính cần chạy lại script tương ứng (<code>financials.py</code>, <code>analyze.py</code>, <code>plan.py</code>) để làm mới sau khi có dữ liệu mới.
+  </div>
+</div>
+<script>
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',c==='dark'?'light':'dark');
+});
+</script>
+
+</body>
+</html>

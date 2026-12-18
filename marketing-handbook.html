@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay marketing 5 năm — X Cafe</title>
+</head>
+<body>
+<style>
+:root{
+  --bg:#f0ece2; --panel:#faf8f2; --panel-2:#f5f2ea; --ink:#211f1b; --muted:#6c6559; --faint:#9a9184;
+  --line:#e4ddce; --line-strong:#d6cdba; --brand:#12674f; --accent:#bd6f26;
+  --s1:#0E7A5B; --s2:#C8792E; --s3:#2C68A8; --up:#12674f; --down:#b0463a;
+  --shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+    --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+    --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17150f; --panel:#201d16; --panel-2:#262218; --ink:#efe9dc; --muted:#a79d8a; --faint:#786f5e;
+  --line:#322e26; --line-strong:#403a2f; --brand:#5cbfa4; --accent:#e0a05a;
+  --s1:#2FA080; --s2:#C0862F; --s3:#5B93CF; --up:#5cbfa4; --down:#d97a6a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 90px;}
+
+/* ---- shared top nav ---- */
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;gap:2px;align-items:center;flex-wrap:nowrap;
+  overflow-x:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:8px 14px;}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);
+  text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+
+/* ---- masthead ---- */
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin:26px 0 4px;}
+.mast .logo{width:52px;height:52px;border-radius:14px;flex:0 0 auto;
+  background:radial-gradient(120% 120% at 30% 20%,var(--accent),var(--brand));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:26px;box-shadow:var(--shadow);}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;}
+.mast h1{margin:2px 0 0;font-size:31px;font-weight:700;letter-spacing:-.02em;text-wrap:balance;line-height:1.2;}
+.mast .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:62ch;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+.rule{height:1px;background:var(--line);margin:22px 0 26px;}
+
+/* ---- table of contents ---- */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 34px;}
+.toc h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);}
+.toc ol{margin:0;padding-left:18px;columns:2;column-gap:28px;font-size:13.6px;}
+.toc li{margin:0 0 6px;break-inside:avoid;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;}
+.toc a:hover{border-bottom-color:var(--brand);color:var(--brand);}
+@media(max-width:700px){.toc ol{columns:1}}
+
+/* ---- section headers ---- */
+.part{margin:52px 0 6px;padding-top:8px;border-top:2px solid var(--brand);}
+.part .n{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-weight:800;}
+.part h2{margin:4px 0 0;font-size:24px;font-weight:700;letter-spacing:-.015em;text-wrap:balance;}
+.part p.lede{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:70ch;}
+h3{font-size:17.5px;margin:32px 0 10px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;}
+h4{font-size:14.5px;margin:22px 0 8px;font-weight:700;color:var(--brand);}
+p{margin:0 0 13px;max-width:74ch;}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:74ch;}
+li{margin:0 0 7px;}
+strong{font-weight:700;}
+em{color:var(--muted);}
+
+/* ---- theory callout ---- */
+.theory{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--s3);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0 22px;}
+.theory .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s3);font-weight:800;}
+.theory h4{margin:5px 0 8px;color:var(--ink);font-size:15px;}
+.theory p:last-child{margin-bottom:0;}
+.theory .src{font-size:12px;color:var(--faint);margin-top:9px;font-style:italic;}
+
+/* ---- data callout ---- */
+.data{background:color-mix(in srgb,var(--s1) 8%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--s1);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.data .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--s1);font-weight:800;}
+.data p:last-child{margin-bottom:0;}
+
+/* ---- warning ---- */
+.warn{background:color-mix(in srgb,var(--down) 7%,var(--panel));border:1px solid var(--line);
+  border-left:3px solid var(--down);border-radius:0 var(--radius) var(--radius) 0;padding:16px 19px;margin:20px 0;}
+.warn .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--down);font-weight:800;}
+.warn p:last-child{margin-bottom:0;}
+
+/* ---- formula ---- */
+.formula{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:13px 16px;margin:14px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:13px;line-height:1.75;overflow-x:auto;}
+.formula b{color:var(--brand);}
+.formula .cmt{color:var(--faint);}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);}
+table{border-collapse:collapse;width:100%;font-size:13.4px;min-width:520px;}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+th{background:var(--panel-2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.good{color:var(--up);font-weight:700;}
+.bad{color:var(--down);font-weight:700;}
+
+/* ---- stage cards ---- */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;margin:22px 0;box-shadow:var(--shadow);border-top:3px solid var(--s1);}
+.stage.s2{border-top-color:var(--s2);} .stage.s3{border-top-color:var(--s3);}
+.stage.s4{border-top-color:var(--accent);} .stage.s5{border-top-color:var(--brand);}
+.stage .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+.stage .badge{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--s1);color:#fff;padding:4px 10px;border-radius:999px;flex:0 0 auto;}
+.stage.s2 .badge{background:var(--s2)} .stage.s3 .badge{background:var(--s3)}
+.stage.s4 .badge{background:var(--accent)} .stage.s5 .badge{background:var(--brand)}
+.stage h3{margin:0;font-size:19px;}
+.stage .when{font-size:12.5px;color:var(--faint);font-weight:600;}
+.stage .goal{font-size:14.5px;color:var(--muted);margin:6px 0 16px;}
+
+/* ---- gate ---- */
+.gate{background:var(--panel-2);border:1px dashed var(--line-strong);border-radius:10px;padding:14px 17px;margin:16px 0;}
+.gate .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:800;}
+.gate ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;}
+
+/* ---- checklist ---- */
+.check{list-style:none;padding-left:0;}
+.check li{position:relative;padding-left:26px;margin-bottom:9px;font-size:14px;}
+.check li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;
+  border:1.5px solid var(--line-strong);border-radius:4px;background:var(--bg);}
+
+/* ---- KPI grid ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 24px;}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700;}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.02em;}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:2px;}
+
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:12px;line-height:1.75;}
+.foot a{color:var(--muted);}
+</style>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+
+  <div class="mast">
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div class="logo serif">X</div>
+      <div>
+        <div class="eyebrow">Sổ tay chiến lược</div>
+        <h1 class="serif">Chiến lược marketing 5 năm</h1>
+        <p class="sub">Từ một quán không có dữ liệu khách hàng đến một thương hiệu đo được từng đồng
+          marketing. Năm giai đoạn, mỗi giai đoạn có nền lý thuyết, ngân sách, kênh, chỉ số và cổng ra.
+          Chẩn đoán dựa trên <strong>70.480 hoá đơn thật</strong> trong 765 ngày bán.</p>
+      </div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="toc">
+    <h2>Nội dung</h2>
+    <ol>
+      <li><a href="#batdau">Điểm bắt đầu: sự thật khó nghe</a></li>
+      <li><a href="#chandoan">Phần I — Chẩn đoán marketing</a></li>
+      <li><a href="#lythuyet">Phần II — Tám nền lý thuyết</a></li>
+      <li><a href="#lotrinh">Phần III — Lộ trình 5 năm</a></li>
+      <li><a href="#n1">Năm 1 — Dựng nền dữ liệu</a></li>
+      <li><a href="#n2">Năm 2 — Tần suất &amp; giá trị</a></li>
+      <li><a href="#n3">Năm 3 — Nhân bản địa bàn</a></li>
+      <li><a href="#n4">Năm 4 — Thương hiệu vùng</a></li>
+      <li><a href="#n5">Năm 5 — Hệ thống thương hiệu chuỗi</a></li>
+      <li><a href="#ngansach">Phần IV — Ngân sách &amp; công thức</a></li>
+      <li><a href="#lich">Phần V — Lịch marketing năm</a></li>
+      <li><a href="#chiso">Phần VI — Bộ chỉ số</a></li>
+      <li><a href="#phuluc">Phụ lục — Thuật ngữ &amp; nguồn</a></li>
+    </ol>
+  </div>
+
+  <!-- ===== ĐIỂM BẮT ĐẦU ===== -->
+  <section id="batdau">
+    <div class="part"><div class="n">Mở đầu</div><h2>Điểm bắt đầu: sự thật khó nghe</h2>
+      <p class="lede">Trước khi bàn tới kênh, nội dung hay ngân sách, cần nhìn thẳng vào một sự thật
+        mà dữ liệu POS chỉ ra rất rõ.</p>
+    </div>
+
+    <div class="warn">
+      <div class="tag">Phát hiện gốc rễ</div>
+      <p><strong>Quán không có bất kỳ dữ liệu khách hàng nào.</strong> Hệ thống POS <em>có sẵn</em>
+        các trường <code>customer_name</code>, <code>customer_phone</code>, <code>peo_count</code> —
+        nhưng kiểm tra toàn bộ hoá đơn cho thấy <strong>100% các trường này đều trống</strong>.</p>
+      <p>Hệ quả trực tiếp: không biết có bao nhiêu khách, ai quay lại, bao lâu quay lại một lần,
+        khách mới chiếm bao nhiêu phần trăm. Nghĩa là <strong>không thể tính được tỷ lệ giữ chân,
+        tần suất mua, CAC hay LTV</strong> — bốn con số nền tảng của mọi quyết định marketing.</p>
+      <p>Mọi thứ trong sổ tay này đều bắt đầu từ việc sửa đúng một lỗ hổng đó. Không có nó,
+        mọi chiến dịch đều là chi tiền mà không biết kết quả.</p>
+    </div>
+
+    <p>Sự thật thứ hai: <strong>trong toàn bộ sổ chi tiền 26 tháng không có một dòng nào cho marketing.</strong>
+      Chi phí lớn nhất là lương và mặt bằng; không tồn tại khoản mục quảng cáo, khuyến mãi hay
+      truyền thông. Quán đang chạy hoàn toàn bằng khách vãng lai và truyền miệng tự nhiên.</p>
+
+    <p>Điều đó vừa là tin xấu vừa là tin tốt. Xấu vì doanh thu đang giảm và không có công cụ nào
+      để can thiệp. Tốt vì <strong>toàn bộ 6,2 tỷ doanh thu đạt được với chi phí marketing bằng 0</strong> —
+      nền tảng sản phẩm và vị trí rõ ràng là có thật, chưa hề được khuếch đại.</p>
+  </section>
+
+  <!-- ===== PHẦN I — CHẨN ĐOÁN ===== -->
+  <section id="chandoan">
+    <div class="part"><div class="n">Phần I</div><h2>Chẩn đoán marketing</h2>
+      <p class="lede">Sáu phát hiện từ dữ liệu, mỗi cái dẫn tới một hành động cụ thể trong lộ trình.</p>
+    </div>
+
+    <h3>1. Đà tăng trưởng đã mất giữa năm 2026</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Tháng</th><th class="num">2025</th><th class="num">2026</th><th class="num">Tăng trưởng</th></tr></thead>
+      <tbody>
+        <tr><td>Tháng 1</td><td class="num">221.952.000</td><td class="num">235.225.500</td><td class="num good">+6,0%</td></tr>
+        <tr><td>Tháng 2</td><td class="num">214.890.000</td><td class="num">369.965.000</td><td class="num good">+72,2%</td></tr>
+        <tr><td>Tháng 3</td><td class="num">230.364.000</td><td class="num">301.869.000</td><td class="num good">+31,0%</td></tr>
+        <tr><td>Tháng 4</td><td class="num">230.355.000</td><td class="num">263.699.000</td><td class="num good">+14,5%</td></tr>
+        <tr><td>Tháng 5</td><td class="num">257.275.000</td><td class="num">256.295.000</td><td class="num bad">−0,4%</td></tr>
+        <tr><td>Tháng 6</td><td class="num">241.055.000</td><td class="num">247.600.000</td><td class="num">+2,7%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Đây là biểu đồ quan trọng nhất của cả sổ tay. Đầu năm 2026 quán tăng trưởng rất mạnh
+      (+72% tháng 2, +31% tháng 3), rồi <strong>tắt dần về 0 chỉ trong bốn tháng</strong>.
+      Một cú tăng như vậy rồi tắt hẳn thường có nghĩa: đã có một yếu tố kéo khách mới đến
+      (mùa Tết, một trào lưu, một món mới) nhưng <strong>không có cơ chế nào giữ họ ở lại.</strong></p>
+
+    <div class="data"><div class="tag">Ý nghĩa hành động</div>
+      <p>Vấn đề của quán <strong>không phải là thu hút khách mới</strong> — tháng 2/2026 chứng minh
+        quán hoàn toàn có thể kéo thêm 72% doanh thu. Vấn đề là <strong>giữ chân</strong>.
+        Vì vậy toàn bộ ngân sách Năm 1 phải đổ vào giữ chân, không phải quảng cáo tìm khách mới.</p>
+    </div>
+
+    <h3>2. Giá trị mỗi hoá đơn giảm liên tục suốt hai năm</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Thời điểm</th><th class="num">Số hoá đơn</th><th class="num">Giá trị TB/hoá đơn</th></tr></thead>
+      <tbody>
+        <tr><td>08/2024</td><td class="num">2.675</td><td class="num">91.613 ₫</td></tr>
+        <tr><td>05/2026</td><td class="num">3.032</td><td class="num">84.530 ₫</td></tr>
+        <tr><td>06/2026</td><td class="num">2.847</td><td class="num">86.969 ₫</td></tr>
+        <tr><td>07/2026</td><td class="num">2.847</td><td class="num">85.446 ₫</td></tr>
+        <tr><td>08/2026</td><td class="num">2.609</td><td class="num bad">83.795 ₫</td></tr>
+      </tbody>
+    </table></div>
+    <p>Giảm <strong>8,5%</strong> trong hai năm, trong khi giá nguyên liệu chắc chắn không giảm.
+      Nghĩa là biên lợi nhuận thực tế bị bào mòn âm thầm. Khi cả số hoá đơn <em>và</em> giá trị hoá đơn
+      cùng giảm, doanh thu giảm theo cấp số nhân.</p>
+
+    <h3>3. Đồ ăn gần như không tồn tại</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Nhóm hàng</th><th class="num">Số lượng</th><th class="num">Doanh thu</th><th class="num">Tỷ trọng</th></tr></thead>
+      <tbody>
+        <tr><td>Đồ uống</td><td class="num">123.196</td><td class="num">4.820.655.000</td><td class="num">77,8%</td></tr>
+        <tr><td>Chưa phân loại</td><td class="num">23.517</td><td class="num">1.038.345.000</td><td class="num bad">16,8%</td></tr>
+        <tr><td>Đồ ăn</td><td class="num">1.912</td><td class="num">24.670.000</td><td class="num bad">0,4%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Đồ ăn chiếm <strong>0,4% doanh thu</strong>. Với một quán mà khách ngồi lại (99,8% tại chỗ)
+      và có khung giờ trưa lẫn tối mạnh, đây là khoảng trống rất lớn. Bán thêm đồ ăn là cách
+      tăng giá trị hoá đơn <em>không cần thêm khách</em>.</p>
+    <p>Đồng thời, <strong>16,8% doanh thu nằm trong nhóm "Chưa phân loại"</strong> — đây là lỗi
+      dữ liệu danh mục, khiến mọi phân tích cơ cấu sản phẩm đều sai lệch một phần sáu. Phải sửa
+      trước khi ra bất kỳ quyết định menu nào.</p>
+
+    <h3>4. Hai dòng sản phẩm gánh 68% doanh thu</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Nhóm món</th><th class="num">Số lượng</th><th class="num">Doanh thu</th><th class="num">Tỷ trọng</th></tr></thead>
+      <tbody>
+        <tr><td>Ô long sữa</td><td class="num">55.019</td><td class="num">2.293.580.000</td><td class="num">37,0%</td></tr>
+        <tr><td>Ô long trái cây tươi</td><td class="num">42.676</td><td class="num">1.920.190.000</td><td class="num">31,0%</td></tr>
+        <tr><td>Cà phê</td><td class="num">16.709</td><td class="num">599.255.000</td><td class="num">9,7%</td></tr>
+        <tr><td>Matcha</td><td class="num">8.284</td><td class="num">394.880.000</td><td class="num">6,4%</td></tr>
+        <tr><td>Đồ ăn vặt</td><td class="num">13.806</td><td class="num">215.130.000</td><td class="num">3,5%</td></tr>
+        <tr><td>Bánh ngọt</td><td class="num">4.333</td><td class="num">141.270.000</td><td class="num">2,3%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Đây là <strong>một điểm mạnh, không phải điểm yếu</strong>. Thương hiệu có một danh tính
+      sản phẩm rõ ràng: ô long. Marketing phải khuếch đại đúng danh tính đó thay vì pha loãng
+      bằng việc chạy theo mọi trào lưu đồ uống.</p>
+
+    <h3>5. Khách đến đều mọi ngày, tập trung giờ sáng và tối</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Khung giờ</th><th class="num">Hoá đơn</th><th class="num">Doanh thu</th></tr></thead>
+      <tbody>
+        <tr><td>9h — giờ cao điểm nhất</td><td class="num">6.309</td><td class="num">476.282.000</td></tr>
+        <tr><td>10h</td><td class="num">4.735</td><td class="num">374.714.500</td></tr>
+        <tr><td>13h</td><td class="num">4.666</td><td class="num">456.601.500</td></tr>
+        <tr><td>14h</td><td class="num">4.615</td><td class="num">419.184.500</td></tr>
+        <tr><td>8h</td><td class="num">4.549</td><td class="num">289.695.000</td></tr>
+      </tbody>
+    </table></div>
+    <p>Doanh thu theo ngày trong tuần gần như phẳng (chênh vài phần trăm). Kết hợp lại:
+      tệp khách là <strong>cư dân sống quanh quán, uống theo thói quen hàng ngày</strong>,
+      không phải khách vãng lai cuối tuần. Đây là tệp lý tưởng cho chương trình khách thân thiết —
+      và cũng là lý do vì sao việc không thu thập dữ liệu khách hàng lại đắt đến vậy.</p>
+
+    <h3>6. Thanh toán đã số hoá 71,7% — hạ tầng sẵn có</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Hình thức</th><th class="num">Số giao dịch</th><th class="num">Doanh thu</th><th class="num">Tỷ trọng</th></tr></thead>
+      <tbody>
+        <tr><td>Chuyển khoản</td><td class="num">48.013</td><td class="num">4.415.622.500</td><td class="num good">70,3%</td></tr>
+        <tr><td>Tiền mặt</td><td class="num">21.491</td><td class="num">1.770.480.000</td><td class="num">28,2%</td></tr>
+        <tr><td>Ví MoMo</td><td class="num">440</td><td class="num">35.445.000</td><td class="num">0,6%</td></tr>
+      </tbody>
+    </table></div>
+    <p>71,1% khách đã quen chuyển khoản. Nghĩa là <strong>khách hoàn toàn sẵn sàng dùng điện thoại
+      tại quầy</strong> — rào cản kỹ thuật cho việc quét mã tích điểm gần như bằng không.
+      Đây là tài sản quan trọng nhất để triển khai Năm 1.</p>
+  </section>
+
+  <!-- ===== PHẦN II — LÝ THUYẾT ===== -->
+  <section id="lythuyet">
+    <div class="part"><div class="n">Phần II</div><h2>Tám nền lý thuyết</h2>
+      <p class="lede">Mỗi mô hình dưới đây trả lời đúng một câu hỏi bạn sẽ phải quyết định trong 5 năm tới.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 1</div>
+      <h4>Kinh tế khách hàng: CAC và LTV — “được phép chi bao nhiêu để có một khách?”</h4>
+      <p>Mọi quyết định marketing quy về một bất đẳng thức: giá trị vòng đời của khách (LTV) phải
+        lớn hơn hẳn chi phí để có được khách đó (CAC). Chuẩn ngành thường dùng là
+        <strong>LTV ÷ CAC ≥ 3</strong>, và thời gian hoàn vốn CAC ≤ 12 tháng.</p>
+      <p>Với X Cafe: mỗi lần khách ghé mang lại lợi nhuận gộp ≈ 89.064 × 65,4% ≈ <strong>58.248 ₫</strong>.
+        Chỉ cần một khách quay lại thêm <strong>2 lần/tháng trong 12 tháng</strong>, LTV đã đạt
+        ~1,4 triệu ₫. Khi đó ngân sách hợp lý để có một khách trung thành là tới ~465.000 ₫ —
+        rất rộng rãi so với chi phí thực tế của một chương trình tích điểm.</p>
+      <p class="src">Nền tảng: Gupta &amp; Lehmann, <em>Managing Customers as Investments</em>;
+        khung CAC/LTV phổ biến trong quản trị marketing hiện đại.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 2</div>
+      <h4>Kinh tế giữ chân (Reichheld) — “vì sao giữ khách rẻ hơn tìm khách?”</h4>
+      <p>Reichheld &amp; Sasser chỉ ra: tăng tỷ lệ giữ chân thêm <strong>5%</strong> có thể làm
+        lợi nhuận tăng <strong>25–95%</strong>, vì khách cũ mua thường xuyên hơn, mua nhiều hơn mỗi lần,
+        và không tốn chi phí thu hút.</p>
+      <p>Áp vào dữ liệu: cú tăng 72% tháng 2/2026 rồi tắt trong bốn tháng chính là hình ảnh kinh điển
+        của <strong>một cái xô thủng</strong> — đổ khách mới vào miệng xô trong khi đáy vẫn hở.
+        Vá đáy xô luôn rẻ hơn đổ thêm nước.</p>
+      <p class="src">Nền tảng: Frederick Reichheld &amp; W. Earl Sasser, “Zero Defections”,
+        <em>Harvard Business Review</em> (1990).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 3</div>
+      <h4>Ehrenberg-Bass: Hiện diện tinh thần &amp; hiện diện vật lý (Byron Sharp)</h4>
+      <p>Sharp lập luận rằng thương hiệu lớn lên chủ yếu nhờ <strong>tiếp cận rộng</strong>
+        (reach) chứ không phải nhờ lòng trung thành sâu, và nhờ hai loại hiện diện:
+        <em>hiện diện tinh thần</em> (khách nghĩ tới bạn khi nảy sinh nhu cầu) và
+        <em>hiện diện vật lý</em> (khách mua được dễ dàng khi muốn).</p>
+      <p>Với X Cafe, <strong>hiện diện vật lý đang là điểm nghẽn nghiêm trọng</strong>:
+        kênh mang về chỉ 0,2%. Khách muốn mua nhưng không tiện ngồi lại thì gần như không có
+        cách nào mua. Mở kênh mang về và đặt trước chính là mở rộng hiện diện vật lý —
+        và theo Sharp, đây là đòn bẩy tăng trưởng mạnh hơn mọi nỗ lực làm khách "yêu thương hiệu".</p>
+      <p class="src">Nền tảng: Byron Sharp, <em>How Brands Grow</em> (2010), Viện Ehrenberg-Bass.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 4</div>
+      <h4>Điểm chạm nhu cầu (Category Entry Points)</h4>
+      <p>Romaniuk mở rộng lý thuyết trên: khách không nhớ thương hiệu một cách trừu tượng,
+        họ nhớ theo <strong>tình huống</strong> — "trời nóng cần gì đó mát", "buổi chiều buồn ngủ",
+        "gặp bạn ngồi lâu", "mua về cho cả nhà".</p>
+      <p>Dữ liệu giờ bán của quán cho thấy ít nhất bốn tình huống rõ rệt: sáng 8–10h (đi làm/đi học),
+        trưa 13–14h, chiều, và tối 17–20h. <strong>Mỗi khung giờ nên có một thông điệp và một combo riêng</strong>,
+        thay vì một thông điệp chung cho cả ngày.</p>
+      <p class="src">Nền tảng: Jenni Romaniuk, <em>Building Distinctive Brand Assets</em> (2018).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 5</div>
+      <h4>Phễu AARRR — “đo ở đâu thì biết chỗ nào hỏng?”</h4>
+      <p>Năm bước: <strong>Tiếp cận → Kích hoạt → Giữ chân → Doanh thu → Giới thiệu</strong>
+        (Acquisition, Activation, Retention, Revenue, Referral). Nguyên tắc: sửa từ dưới lên,
+        vì đổ khách vào một phễu thủng là lãng phí.</p>
+      <p>Hiện trạng X Cafe: bước Tiếp cận đang hoạt động tốt (chứng minh bằng tháng 2/2026),
+        nhưng <strong>ba bước dưới hoàn toàn không đo được</strong> vì không có dữ liệu khách hàng.
+        Đó là lý do Năm 1 chỉ có một việc: dựng khả năng đo.</p>
+      <p class="src">Nền tảng: Dave McClure, “Startup Metrics for Pirates” (2007).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 6</div>
+      <h4>Phân khúc RFM — “nên nhắn tin cho ai?”</h4>
+      <p>Chấm điểm mỗi khách theo ba trục: <strong>Gần đây</strong> (lần cuối mua),
+        <strong>Tần suất</strong> (số lần mua), <strong>Giá trị</strong> (tổng chi tiêu).
+        Từ đó chia thành các nhóm hành động: khách VIP, khách đang nguội, khách đã mất,
+        khách mới cần nuôi.</p>
+      <p>Đây là công cụ vận hành hàng ngày của Năm 2, và <strong>chỉ khả thi sau khi Năm 1
+        hoàn tất việc thu thập danh tính khách</strong>.</p>
+      <p class="src">Nền tảng: Hughes, <em>Strategic Database Marketing</em>; gốc từ phân tích
+        khách hàng ngành bán lẻ thư tín.</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 7</div>
+      <h4>Quy tắc đỉnh–kết (Kahneman) — “khách nhớ gì về quán?”</h4>
+      <p>Con người không nhớ trải nghiệm theo trung bình, mà nhớ theo <strong>khoảnh khắc đỉnh điểm</strong>
+        và <strong>khoảnh khắc cuối cùng</strong>. Với một quán trà, điểm cuối thường là lúc thanh toán
+        và lúc bước ra cửa — hai khoảnh khắc rẻ nhất để đầu tư nhưng hay bị bỏ quên nhất.</p>
+      <p class="src">Nền tảng: Daniel Kahneman &amp; cộng sự, nghiên cứu về peak–end rule (1993).</p>
+    </div>
+
+    <div class="theory"><div class="tag">Lý thuyết 8</div>
+      <h4>Khuếch tán cái mới (Rogers) — “ra món mới thế nào cho đúng?”</h4>
+      <p>Một sản phẩm mới lan theo năm nhóm: người tiên phong, người sớm, đa số sớm, đa số muộn,
+        người bảo thủ. Tốc độ lan phụ thuộc năm yếu tố: lợi thế tương đối, tính tương thích,
+        độ phức tạp, khả năng dùng thử, khả năng quan sát được.</p>
+      <p>Hệ quả thực tế: món mới phải <strong>dễ thử</strong> (size nhỏ, giá thấp) và
+        <strong>dễ nhìn thấy</strong> (ly đẹp, khách cầm ra đường người khác thấy được).</p>
+      <p class="src">Nền tảng: Everett Rogers, <em>Diffusion of Innovations</em> (1962).</p>
+    </div>
+  </section>
+
+  <!-- ===== PHẦN III — LỘ TRÌNH ===== -->
+  <section id="lotrinh">
+    <div class="part"><div class="n">Phần III</div><h2>Lộ trình marketing 5 năm</h2>
+      <p class="lede">Ngân sách đề xuất theo tỷ lệ doanh thu, tăng dần khi khả năng đo lường tăng.
+        Không tăng ngân sách trước khi đo được.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Năm</th><th>Trọng tâm</th><th class="num">Ngân sách</th><th>Chỉ số quyết định</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>Dựng nền dữ liệu &amp; vá xô thủng</td><td class="num">2–3% DT</td><td>% hoá đơn có danh tính khách</td></tr>
+        <tr><td><strong>2</strong></td><td>Tăng tần suất &amp; giá trị hoá đơn</td><td class="num">3–4% DT</td><td>Tần suất mua/tháng, giá trị hoá đơn</td></tr>
+        <tr><td><strong>3</strong></td><td>Nhân bản sang địa bàn mới</td><td class="num">4–5% DT</td><td>CAC quán mới, tốc độ đạt hoà vốn</td></tr>
+        <tr><td><strong>4</strong></td><td>Thương hiệu cấp vùng</td><td class="num">4–5% DT</td><td>Mức độ nhận biết có trợ giúp</td></tr>
+        <tr><td><strong>5</strong></td><td>Hệ thống thương hiệu chuỗi</td><td class="num">3–4% DT</td><td>Đồng nhất thương hiệu giữa các điểm</td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- NĂM 1 -->
+    <div class="stage" id="n1">
+      <div class="hd"><span class="badge">Năm 1</span><h3>Dựng nền dữ liệu &amp; vá xô thủng</h3><span class="when">0–12 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> chuyển từ "không biết gì về khách" sang "biết ai quay lại
+        và bao lâu một lần" — đồng thời đảo chiều đà doanh thu giảm.</p>
+
+      <div class="data"><div class="tag">Vì sao là việc này trước</div>
+        <p>71,1% khách đã quen chuyển khoản tại quầy, nên việc quét thêm một mã để tích điểm
+          gần như không thêm ma sát. Đây là cơ hội hiếm: hạ tầng hành vi đã sẵn, chỉ thiếu cơ chế.</p>
+      </div>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Bật thu thập danh tính khách trên POS.</strong> Tối thiểu số điện thoại.
+          Mục tiêu cuối năm: <strong>≥ 60% hoá đơn gắn được với một khách</strong>.</li>
+        <li><strong>Chương trình tích điểm đơn giản</strong> — càng đơn giản càng chạy được:
+          mua 10 ly tặng 1, quét mã tại quầy. Không cần app riêng.</li>
+        <li><strong>Mở kênh mang về / đặt trước</strong> (hiện 0,2%). Đây là mở rộng hiện diện
+          vật lý theo Sharp, và là cách duy nhất vượt trần chỗ ngồi.</li>
+        <li><strong>Sửa 16,8% doanh thu "chưa phân loại"</strong> — gán đúng nhóm cho mọi món.
+          Không sửa thì mọi phân tích sau đều lệch.</li>
+        <li><strong>Thiết kế combo theo bốn khung giờ</strong> (sáng đi làm, trưa, chiều, tối) —
+          áp dụng lý thuyết điểm chạm nhu cầu.</li>
+        <li><strong>Đưa đồ ăn vào menu một cách nghiêm túc</strong> (hiện 0,4%). Bắt đầu với
+          3–5 món ăn kèm hợp với trà, dễ bảo quản.</li>
+        <li><strong>Chuẩn hoá khoảnh khắc cuối</strong>: câu cảm ơn, cách đưa ly, một lời mời quay lại —
+          áp dụng quy tắc đỉnh–kết.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra — phải đạt đủ</div>
+        <ul>
+          <li>≥ <strong>60%</strong> hoá đơn gắn với danh tính khách</li>
+          <li>Đo được <strong>tỷ lệ khách quay lại trong 30 ngày</strong> (dù con số ban đầu thấp)</li>
+          <li>Kênh mang về ≥ <strong>15%</strong> doanh thu</li>
+          <li>Giá trị hoá đơn phục hồi về ≥ <strong>90.000 ₫</strong></li>
+          <li>Doanh thu tăng <strong>3 tháng liên tiếp</strong></li>
+        </ul>
+      </div>
+
+      <div class="warn"><div class="tag">Bẫy</div>
+        <p>Đừng làm app riêng ở năm 1. Chi phí lớn, tỷ lệ cài đặt thấp, và không giải quyết
+          vấn đề gốc. Một mã QR dán ở quầy cộng với số điện thoại nhập vào POS đã đủ để có
+          toàn bộ dữ liệu cần thiết.</p>
+      </div>
+    </div>
+
+    <!-- NĂM 2 -->
+    <div class="stage s2" id="n2">
+      <div class="hd"><span class="badge">Năm 2</span><h3>Tăng tần suất &amp; giá trị hoá đơn</h3><span class="when">12–24 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> khai thác tệp khách đã có. Đây là năm rẻ nhất
+        và lãi nhất trong cả lộ trình, vì không phải trả tiền để tìm khách mới.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Phân khúc RFM toàn bộ tệp khách</strong>, chia tối thiểu 4 nhóm:
+          VIP, đều đặn, đang nguội, đã mất.</li>
+        <li><strong>Kịch bản chăm sóc riêng cho từng nhóm</strong> — nhóm "đang nguội"
+          (không quay lại 30–60 ngày) là nhóm có tỷ suất hoàn vốn cao nhất.</li>
+        <li><strong>Nâng số món/hoá đơn từ 2,13 lên 2,5</strong> bằng combo mặc định và
+          gợi ý bán kèm chuẩn hoá. Riêng việc này ≈ <strong>+504 triệu doanh thu/năm</strong>.</li>
+        <li><strong>Đẩy đồ ăn lên ≥ 8% doanh thu</strong> — đòn bẩy giá trị hoá đơn lớn nhất còn lại.</li>
+        <li><strong>Chương trình giới thiệu bạn</strong> (referral) — bước cuối của phễu AARRR,
+          chỉ nên làm khi giữ chân đã tốt.</li>
+        <li><strong>Ra món mới theo mùa, 2–3 lần/năm</strong>, thiết kế theo Rogers: dễ thử, dễ nhìn thấy.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Tần suất mua trung bình ≥ <strong>2 lần/tháng</strong> với nhóm khách đã định danh</li>
+          <li>Tỷ lệ quay lại 30 ngày ≥ <strong>35%</strong></li>
+          <li>Số món/hoá đơn ≥ <strong>2,5</strong></li>
+          <li>Đồ ăn ≥ <strong>8%</strong> doanh thu</li>
+          <li>LTV ÷ CAC ≥ <strong>3</strong> và đo được</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NĂM 3 -->
+    <div class="stage s3" id="n3">
+      <div class="hd"><span class="badge">Năm 3</span><h3>Nhân bản sang địa bàn mới</h3><span class="when">24–36 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> chuyển bộ máy marketing từ "một quán" sang
+        "mở quán mới có công thức".</p>
+
+      <div class="data"><div class="tag">Ràng buộc từ dữ liệu</div>
+        <p>Doanh thu theo ngày trong tuần rất phẳng → tệp khách là cư dân sống quanh quán.
+          Vì vậy marketing quán mới phải là <strong>marketing bán kính hẹp</strong>
+          (local area marketing) quanh khu dân cư, không phải quảng cáo diện rộng toàn thành phố.</p>
+      </div>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Viết cẩm nang khai trương chuẩn</strong>: mốc thời gian 90 ngày trước–sau,
+          ngân sách, kênh, vật phẩm.</li>
+        <li><strong>Marketing bán kính 1 km</strong>: hợp tác chung cư, trường học, văn phòng gần đó.</li>
+        <li><strong>Chuyển tệp khách cũ sang quán mới</strong> nếu địa bàn gần — chi phí bằng 0.</li>
+        <li><strong>Đo CAC riêng cho từng quán</strong>, so sánh chéo để tìm mặt bằng tốt.</li>
+        <li><strong>Xây bộ nhận diện thương hiệu nhất quán</strong> — tài sản thương hiệu
+          đặc trưng (màu, ly, logo, giọng nói) theo Romaniuk.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Quán mới đạt hoà vốn ≤ <strong>6 tháng</strong></li>
+          <li>CAC quán mới ≤ <strong>1/3 LTV</strong></li>
+          <li>Quán cũ <strong>không suy giảm</strong> khi mở quán mới</li>
+          <li>Cẩm nang khai trương đã dùng được cho ít nhất 2 quán</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NĂM 4 -->
+    <div class="stage s4" id="n4">
+      <div class="hd"><span class="badge">Năm 4</span><h3>Thương hiệu cấp vùng</h3><span class="when">36–48 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> chuyển từ "quán quen của khu" sang
+        "thương hiệu được biết trong vùng" — tăng hiện diện tinh thần.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Đầu tư vào tài sản thương hiệu đặc trưng</strong>: một màu, một kiểu ly,
+          một câu nói mà khách nhận ra ngay cả khi không thấy logo.</li>
+        <li><strong>Xây câu chuyện thương hiệu quanh ô long</strong> — đây là danh tính đã được
+          dữ liệu xác nhận (68% doanh thu từ hai dòng ô long).</li>
+        <li><strong>Hợp tác nội dung địa phương</strong>, người ảnh hưởng quy mô nhỏ tại vùng.</li>
+        <li><strong>Đo nhận biết thương hiệu</strong> bằng khảo sát định kỳ — không đoán.</li>
+        <li><strong>Chuẩn hoá trải nghiệm giữa các quán</strong>: khách phải thấy giống nhau.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Nhận biết có trợ giúp trong vùng ≥ <strong>40%</strong></li>
+          <li>Chênh lệch điểm trải nghiệm giữa các quán ≤ <strong>10%</strong></li>
+          <li>Tỷ lệ khách đến từ giới thiệu ≥ <strong>15%</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NĂM 5 -->
+    <div class="stage s5" id="n5">
+      <div class="hd"><span class="badge">Năm 5</span><h3>Hệ thống thương hiệu chuỗi</h3><span class="when">48–60 tháng</span></div>
+      <p class="goal"><strong>Mục tiêu:</strong> biến marketing thành một hệ thống chuyển giao được,
+        để người khác vận hành vẫn ra đúng thương hiệu.</p>
+
+      <h4>Việc phải làm</h4>
+      <ul class="check">
+        <li><strong>Cẩm nang thương hiệu hoàn chỉnh</strong>: quy chuẩn hình ảnh, giọng nói,
+          những gì được và không được làm.</li>
+        <li><strong>Quỹ marketing chung</strong> — mỗi điểm đóng góp theo % doanh thu.</li>
+        <li><strong>Hệ thống khách hàng thân thiết toàn chuỗi</strong>, tích điểm dùng chung mọi điểm bán.</li>
+        <li><strong>Bộ tài liệu marketing cho bên nhận nhượng quyền</strong>, kèm đào tạo.</li>
+        <li><strong>Kiểm tra tuân thủ thương hiệu định kỳ</strong> tại từng điểm.</li>
+      </ul>
+
+      <div class="gate"><div class="tag">Cổng ra</div>
+        <ul>
+          <li>Mọi điểm bán tuân thủ cẩm nang thương hiệu ≥ <strong>90%</strong></li>
+          <li>Quỹ marketing chung vận hành ổn định, có báo cáo hiệu quả</li>
+          <li>Thẻ thành viên dùng được ở <strong>tất cả</strong> điểm bán</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHẦN IV — NGÂN SÁCH ===== -->
+  <section id="ngansach">
+    <div class="part"><div class="n">Phần IV</div><h2>Ngân sách &amp; công thức</h2>
+      <p class="lede">Mọi công thức đã thay sẵn số thật của quán.</p>
+    </div>
+
+    <h4>1. Lợi nhuận gộp mỗi lượt khách</h4>
+    <div class="formula">Lợi nhuận gộp/lượt = Giá trị hoá đơn × Biên gộp
+                    = 89.064 × 65,4% = <b>58.248 ₫</b>
+<span class="cmt">Đây là số tiền thật quán được giữ lại mỗi lần khách ghé</span></div>
+
+    <h4>2. Giá trị vòng đời khách (LTV)</h4>
+    <div class="formula">LTV = Lợi nhuận gộp/lượt × Tần suất/tháng × Số tháng gắn bó
+    = 58.248 × 2 × 12 = <b>1.397.952 ₫</b>
+<span class="cmt">Tần suất và số tháng hiện CHƯA đo được — đây là con số minh hoạ.
+Sau khi Năm 1 hoàn tất, thay bằng số thật</span></div>
+
+    <h4>3. Trần chi phí thu hút khách (CAC)</h4>
+    <div class="formula">CAC tối đa = LTV ÷ 3 = 1.397.952 ÷ 3 = <b>465.984 ₫/khách</b>
+<span class="cmt">Ngưỡng an toàn phổ biến LTV:CAC ≥ 3</span></div>
+
+    <h4>4. Ngân sách marketing năm 1</h4>
+    <div class="formula">Doanh thu năm ≈ 232.500.000 × 12 = 2.790.000.000 ₫
+Ngân sách 2–3%              = <b>56 – 84 triệu ₫/năm</b>
+                            ≈ 4,7 – 7,0 triệu ₫/tháng
+<span class="cmt">Hiện tại quán chi 0 ₫ cho marketing</span></div>
+
+    <h4>5. Hiệu quả đầu tư marketing (ROMI)</h4>
+    <div class="formula">ROMI = (Lợi nhuận gộp tăng thêm − Chi phí marketing) ÷ Chi phí marketing
+<span class="cmt">Ngưỡng chấp nhận: ROMI > 0 trong 6 tháng. Dưới 0 kéo dài → dừng kênh đó</span></div>
+
+    <h4>6. Điểm hoà vốn của một chiến dịch</h4>
+    <div class="formula">Số lượt khách cần thêm = Chi phí chiến dịch ÷ 58.248
+<span class="cmt">VD: chiến dịch 10 triệu ₫ cần thêm 172 lượt khách để hoà vốn</span></div>
+
+    <h4>7. Tác động của việc nâng giá trị hoá đơn</h4>
+    <div class="formula">Hiện tại: 2,14 món/hđ → 89.064 ₫
+Mục tiêu:  2,50 món/hđ → ~104.047 ₫  (<b>+16,8%</b>)
+Quy đổi trên ~33.600 hoá đơn/năm → <b>+~504 triệu doanh thu/năm</b>
+<span class="cmt">Không cần thêm một khách nào</span></div>
+  </section>
+
+  <!-- ===== PHẦN V — LỊCH ===== -->
+  <section id="lich">
+    <div class="part"><div class="n">Phần V</div><h2>Lịch marketing năm</h2>
+      <p class="lede">Xây theo đúng mùa vụ mà dữ liệu hai năm đã chỉ ra, không theo cảm tính.</p>
+    </div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Giai đoạn</th><th>Đặc điểm từ dữ liệu</th><th>Trọng tâm marketing</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tháng 1–2</strong></td><td>Cao điểm nhất năm — tháng 2/2026 đạt 369,9 tr, +72% so với 2025</td><td>Dồn ngân sách lớn nhất. Đây là lúc thu nạp khách mới hiệu quả nhất — và phải gắn danh tính ngay để giữ được họ</td></tr>
+        <tr><td><strong>Tháng 3–4</strong></td><td>Vẫn tăng tốt (+31%, +14,5%)</td><td>Nuôi tệp khách vừa thu nạp dịp Tết. Kích hoạt lần mua thứ 2 và thứ 3</td></tr>
+        <tr><td><strong>Tháng 5–6</strong></td><td><strong>Điểm gãy</strong> — tăng trưởng về 0 (−0,4%, +2,7%)</td><td>Ưu tiên cao nhất cho giữ chân: chiến dịch đánh thức khách nguội, ra món hè</td></tr>
+        <tr><td><strong>Tháng 7–8</strong></td><td>Doanh thu thấp dần (243 tr → 219 tr)</td><td>Combo mùa hè, đẩy kênh mang về, tăng giá trị hoá đơn</td></tr>
+        <tr><td><strong>Tháng 9–12</strong></td><td>Ổn định, chuẩn bị mùa cao điểm</td><td>Ra món mùa thu–đông, chuẩn bị chiến dịch Tết, chốt dữ liệu năm</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="data"><div class="tag">Nguyên tắc phân bổ</div>
+      <p>Dồn <strong>~40% ngân sách năm vào tháng 1–3</strong> để thu nạp khi nhu cầu tự nhiên cao nhất,
+        và <strong>~30% vào tháng 5–7</strong> để chống đúng điểm gãy đã được dữ liệu xác nhận.
+        Phần còn lại rải đều.</p>
+    </div>
+  </section>
+
+  <!-- ===== PHẦN VI — CHỈ SỐ ===== -->
+  <section id="chiso">
+    <div class="part"><div class="n">Phần VI</div><h2>Bộ chỉ số marketing</h2></div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Chỉ số</th><th class="num">Hiện tại</th><th class="num">Mục tiêu năm 1</th><th class="num">Mục tiêu năm 5</th><th>Vì sao quan trọng</th></tr></thead>
+      <tbody>
+        <tr><td>% hoá đơn có danh tính khách</td><td class="num bad">0%</td><td class="num">≥ 60%</td><td class="num">≥ 85%</td><td>Điều kiện cần cho mọi việc khác</td></tr>
+        <tr><td>Tỷ lệ quay lại 30 ngày</td><td class="num">không đo được</td><td class="num">đo được</td><td class="num">≥ 45%</td><td>Sức khoẻ thật của thương hiệu</td></tr>
+        <tr><td>Tần suất mua / tháng</td><td class="num">không đo được</td><td class="num">≥ 1,5</td><td class="num">≥ 2,5</td><td>Động lực tăng trưởng rẻ nhất</td></tr>
+        <tr><td>Giá trị hoá đơn</td><td class="num bad">83.795 ₫</td><td class="num">≥ 90.000 ₫</td><td class="num">≥ 110.000 ₫</td><td>Đang giảm 8,5% trong 2 năm</td></tr>
+        <tr><td>Số món / hoá đơn</td><td class="num bad">2,14</td><td class="num">≥ 2,3</td><td class="num">≥ 2,7</td><td>Đòn bẩy không cần thêm khách</td></tr>
+        <tr><td>Tỷ trọng mang về</td><td class="num bad">0,2%</td><td class="num">≥ 15%</td><td class="num">≥ 30%</td><td>Hiện diện vật lý (Sharp)</td></tr>
+        <tr><td>Tỷ trọng đồ ăn</td><td class="num bad">0,4%</td><td class="num">≥ 5%</td><td class="num">≥ 12%</td><td>Khoảng trống lớn nhất trong menu</td></tr>
+        <tr><td>Doanh thu chưa phân loại</td><td class="num bad">16,8%</td><td class="num">0%</td><td class="num">0%</td><td>Làm sai lệch mọi phân tích</td></tr>
+        <tr><td>Chi phí marketing / DT</td><td class="num bad">0%</td><td class="num">2–3%</td><td class="num">3–4%</td><td>Không chi thì không tăng trưởng</td></tr>
+        <tr><td>LTV ÷ CAC</td><td class="num">không đo được</td><td class="num">đo được</td><td class="num">≥ 3</td><td>Quyết định mở rộng có lãi hay không</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="data"><div class="tag">Nhịp theo dõi</div>
+      <p><strong>Tuần:</strong> % hoá đơn có danh tính, giá trị hoá đơn, số món/hoá đơn.
+        <strong>Tháng:</strong> tỷ lệ quay lại, tần suất, tỷ trọng mang về và đồ ăn, chi phí marketing.
+        <strong>Quý:</strong> LTV/CAC, ROMI từng kênh, rà soát cổng ra của năm.</p>
+    </div>
+  </section>
+
+  <!-- ===== PHỤ LỤC ===== -->
+  <section id="phuluc">
+    <div class="part"><div class="n">Phụ lục</div><h2>Thuật ngữ &amp; nguồn</h2></div>
+
+    <div class="tw"><table>
+      <thead><tr><th>Thuật ngữ</th><th>Giải thích ngắn</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CAC</strong></td><td>Chi phí trung bình để có được một khách hàng mới.</td></tr>
+        <tr><td><strong>LTV</strong></td><td>Tổng lợi nhuận gộp một khách mang lại trong suốt thời gian gắn bó.</td></tr>
+        <tr><td><strong>ROMI</strong></td><td>Tỷ suất hoàn vốn của chi phí marketing.</td></tr>
+        <tr><td><strong>RFM</strong></td><td>Phân khúc khách theo Gần đây – Tần suất – Giá trị.</td></tr>
+        <tr><td><strong>AARRR</strong></td><td>Phễu 5 bước: Tiếp cận – Kích hoạt – Giữ chân – Doanh thu – Giới thiệu.</td></tr>
+        <tr><td><strong>Hiện diện tinh thần</strong></td><td>Khả năng khách nghĩ tới thương hiệu khi nảy sinh nhu cầu.</td></tr>
+        <tr><td><strong>Hiện diện vật lý</strong></td><td>Mức độ dễ mua được sản phẩm khi khách muốn.</td></tr>
+        <tr><td><strong>Điểm chạm nhu cầu</strong></td><td>Tình huống cụ thể khiến khách nghĩ tới việc mua.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Nguồn lý thuyết</h4>
+    <ul>
+      <li>Byron Sharp — <em>How Brands Grow</em> (2010), Viện Ehrenberg-Bass.</li>
+      <li>Jenni Romaniuk — <em>Building Distinctive Brand Assets</em> (2018).</li>
+      <li>Frederick Reichheld &amp; W. Earl Sasser — “Zero Defections”, <em>HBR</em> (1990).</li>
+      <li>Dave McClure — “Startup Metrics for Pirates” (2007): phễu AARRR.</li>
+      <li>Everett Rogers — <em>Diffusion of Innovations</em> (1962).</li>
+      <li>Daniel Kahneman và cộng sự — nghiên cứu quy tắc đỉnh–kết (1993).</li>
+      <li>Sunil Gupta &amp; Donald Lehmann — <em>Managing Customers as Investments</em> (2005).</li>
+      <li>Arthur Hughes — <em>Strategic Database Marketing</em>: phân khúc RFM.</li>
+    </ul>
+
+    <div class="foot">
+      Sổ tay lập từ dữ liệu POS thật: <strong>70.480 hoá đơn</strong>, <strong>150.541 sản phẩm</strong>,
+      <strong>765 ngày bán</strong>, cập nhật tự động hàng ngày. Các con số hiện trạng thay đổi theo
+      mỗi lần làm mới — đọc lại <a href="dashboard.html">Dashboard</a> trước khi ra quyết định lớn.
+      Xem thêm <a href="chain-roadmap.html">Sổ tay từ quán trà đến chuỗi</a> và
+      <a href="management-handbook.html">Sổ tay quản trị</a>.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('themeBtn'); if(!b) return;
+  var K='brand-theme';
+  try{var s=localStorage.getItem(K); if(s) document.documentElement.setAttribute('data-theme',s);}catch(e){}
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem(K,next);}catch(e){}
+  });
+})();
+</script>
+
+</body>
+</html>

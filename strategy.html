@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiến lược kinh doanh — X Cafe</title>
+</head>
+<body>
+<style>
+:root{
+  --bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;
+  --line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;
+  --up:#12674f;--down:#b0463a;--shadow:0 1px 2px rgba(40,34,20,.05),0 6px 20px -12px rgba(40,34,20,.22);
+}
+@media(prefers-color-scheme:dark){:root{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -14px rgba(0,0,0,.7);}}
+:root[data-theme="light"]{--bg:#f0ece2;--panel:#faf8f2;--panel-2:#f5f2ea;--ink:#211f1b;--muted:#6c6559;--faint:#9a9184;--line:#e4ddce;--line-strong:#d6cdba;--brand:#12674f;--accent:#bd6f26;--s1:#0E7A5B;--s2:#C8792E;--s3:#2C68A8;--up:#12674f;--down:#b0463a;}
+:root[data-theme="dark"]{--bg:#17150f;--panel:#201d16;--panel-2:#262218;--ink:#efe9dc;--muted:#a79d8a;--faint:#786f5e;--line:#322e26;--line-strong:#403a2f;--brand:#5cbfa4;--accent:#e0a05a;--s1:#2FA080;--s2:#C0862F;--s3:#5B93CF;--up:#5cbfa4;--down:#d97a6a;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;line-height:1.62;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:920px;margin:0 auto;padding:26px 22px 80px;}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;}
+.head{border-bottom:2px solid var(--brand);padding-bottom:16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.head h1{margin:0;font-size:27px;font-weight:700;letter-spacing:-.015em;line-height:1.15;}
+.head .m{color:var(--muted);font-size:13.5px;margin-top:5px;}
+.tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+.tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:38px;height:34px;border-radius:10px;font-size:16px;flex:0 0 auto;}
+h2{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:36px 0 6px;color:var(--brand);}
+h2 .n{color:var(--faint);font-weight:700;margin-right:8px;}
+h3{font-size:15px;font-weight:700;margin:20px 0 6px;}
+p{margin:8px 0;}
+.lead{font-size:15.5px;color:var(--ink);}
+.muted{color:var(--muted);}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:14px 0;}
+.callouts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;}
+.co{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow);}
+.co .v{font-size:23px;font-weight:700;letter-spacing:-.02em;}
+.co .l{font-size:12px;color:var(--muted);margin-top:2px;}
+.co.g{border-left:3px solid var(--up)}.co.w{border-left:3px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em}
+.p-star{color:#fff;background:var(--s1)}.p-plow{color:#fff;background:var(--s2)}.p-puz{color:#fff;background:var(--s3)}.p-dog{color:#fff;background:var(--down)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+td.r,th.r{text-align:right;white-space:nowrap}
+svg{display:block;width:100%;height:auto;overflow:visible}text{fill:var(--muted)}
+.gridln{stroke:var(--line);stroke-dasharray:2 4}
+.bench{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:130px 1fr 92px;align-items:center;gap:10px;font-size:13px}
+.btrack{position:relative;height:16px;background:var(--panel-2);border-radius:8px;overflow:hidden}
+.bfill{position:absolute;top:0;left:0;height:100%;border-radius:8px}
+.bmark{position:absolute;top:-3px;height:22px;width:2px;background:var(--ink);opacity:.5}
+.action{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+.action .h{background:var(--panel-2);padding:9px 14px;font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+.big{font-size:16px}
+.foot{margin-top:34px;color:var(--faint);font-size:11.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:760px){.callouts{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.brow{grid-template-columns:96px 1fr 78px}}
+</style>
+<style>
+.brand-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:4px;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;overflow-x:auto;white-space:nowrap;box-shadow:var(--shadow);}
+.brand-nav a{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:8px;flex:0 0 auto;font-weight:600;}
+.brand-nav a:hover{background:var(--panel-2);color:var(--ink);}
+.brand-nav a.home{color:var(--brand);font-size:16px;padding:6px 9px;}
+.brand-nav a.active{background:var(--brand);color:#fff;}
+.brand-nav .sep{width:1px;height:18px;background:var(--line);flex:0 0 auto;margin:0 2px;}
+@media(max-width:760px){.brand-nav a:not(.home) span.lbl{display:none}.brand-nav a:not(.home){padding:6px 8px}}
+</style>
+<nav class="brand-nav" id="brandNav">
+  <a class="home" href="index.html" title="Trang chủ">🏠</a>
+  <span class="sep"></span>
+  <a href="dashboard.html" data-page="dashboard.html"><span class="ic">🍵</span><span class="lbl">Dashboard</span></a>
+  <a href="financial-report.html" data-page="financial-report.html"><span class="ic">📊</span><span class="lbl">Tài chính</span></a>
+  <a href="strategy.html" data-page="strategy.html"><span class="ic">🎯</span><span class="lbl">Chiến lược</span></a>
+  <a href="plan.html" data-page="plan.html"><span class="ic">🚀</span><span class="lbl">Kế hoạch</span></a>
+  <a href="brands-review.html" data-page="brands-review.html"><span class="ic">☕</span><span class="lbl">Loyalty</span></a>
+  <a href="marketing-review.html" data-page="marketing-review.html"><span class="ic">📈</span><span class="lbl">Marketing</span></a>
+  <a href="bao-cao-phuong-an.html" data-page="bao-cao-phuong-an.html"><span class="ic">🧭</span><span class="lbl">Phương án</span></a>
+  <a href="scale-playbook.html" data-page="scale-playbook.html"><span class="ic">🏗️</span><span class="lbl">Mở rộng</span></a>
+  <a href="chain-roadmap.html" data-page="chain-roadmap.html"><span class="ic">📖</span><span class="lbl">Sổ tay chuỗi</span></a>
+  <a href="marketing-handbook.html" data-page="marketing-handbook.html"><span class="ic">📣</span><span class="lbl">Sổ tay marketing</span></a>
+  <a href="management-handbook.html" data-page="management-handbook.html"><span class="ic">🗂️</span><span class="lbl">Sổ tay quản trị</span></a>
+  <a href="strategy-analysis.html" data-page="strategy-analysis.html"><span class="ic">🔍</span><span class="lbl">Phân tích chiến lược</span></a>
+  <a href="finance-model.html" data-page="finance-model.html"><span class="ic">💰</span><span class="lbl">Mô hình tài chính</span></a>
+  <a href="zalo-order.html" data-page="zalo-order.html"><span class="ic">📱</span><span class="lbl">Đặt hàng Zalo</span></a>
+</nav>
+<script>(function(){var f=(location.pathname.split('/').pop()||'').toLowerCase()||'dashboard.html';document.querySelectorAll('.brand-nav a[data-page]').forEach(function(a){if(a.getAttribute('data-page')===f)a.classList.add('active');});})();</script>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="tag">Chiến lược &amp; Kế hoạch quản trị · dựa trên dữ liệu</div>
+      <h1 class="serif">Chiến lược phát triển quán X Cafe</h1>
+      <div class="m" id="sub"></div>
+    </div>
+    <button class="tbtn" id="themeBtn" title="Sáng/tối">◐</button>
+  </div>
+
+  <p class="lead" id="lead"></p>
+  <div class="callouts" id="callouts"></div>
+
+  <h2><span class="n">01</span>Sức khỏe tài chính — nền tảng đang rất tốt</h2>
+  <p>Biên lợi nhuận ròng của quán cải thiện liên tục: <b id="m24"></b> (2024) → <b id="m25"></b> (2025) → <b id="m26"></b> (2026), khi chi phí đầu tư ban đầu (khấu hao ~50 tr/tháng) kết thúc và vận hành tối ưu hơn. So với ngành F&amp;B/trà sữa Việt Nam, cơ cấu chi phí của quán rất khỏe:</p>
+  <div class="card">
+    <div class="bench" id="bench"></div>
+    <p class="muted" style="font-size:12px;margin-top:12px">Thanh ngang = mức của quán · vạch dọc = ngưỡng lành mạnh phổ biến của ngành. Biên ròng 26.6% cao gấp ~2 lần mức trung bình ngành (10–15%). Chi phí nhân công 10.9% rất thấp — hiệu quả, nhưng cũng là <b>rủi ro phụ thuộc chủ/ít người</b> khi mở rộng.</p>
+  </div>
+
+  <h2><span class="n">02</span>Chiến lược sản phẩm — "menu engineering"</h2>
+  <p>Phân loại <b id="nitems"></b> mặt hàng theo <b>sản lượng</b> (trục ngang) và <b>biên lợi nhuận</b> (trục dọc). Đây là bản đồ để biết nên <b>đẩy mạnh</b>, <b>giữ</b>, <b>tái định vị</b> hay <b>cắt bỏ</b> món nào.</p>
+  <div class="grid2">
+    <div class="card" style="padding:14px 16px"><div id="c_menu"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:8px;color:var(--muted)">
+        <span><span class="pill p-star">Ngôi sao</span></span><span><span class="pill p-puz">Tiềm năng</span></span>
+        <span><span class="pill p-plow">Chủ lực</span></span><span><span class="pill p-dog">Cắt bỏ</span></span></div>
+    </div>
+    <div class="card" id="menuboxes" style="padding:14px 16px"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:4px">Việc cần làm với từng nhóm</h3>
+    <table>
+      <thead><tr><th>Nhóm</th><th>Ý nghĩa</th><th>Hành động</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-star">Ngôi sao</span></td><td>Bán chạy + lãi cao. Là "gà đẻ trứng vàng".</td><td><b>Bảo vệ &amp; đẩy mạnh:</b> luôn còn hàng, đặt vị trí đầu menu, giữ chất lượng ổn định tuyệt đối, ưu tiên nguyên liệu.</td></tr>
+        <tr><td><span class="pill p-puz">Tiềm năng</span></td><td>Lãi cao nhưng ít người biết/mua.</td><td><b>Quảng bá:</b> món gợi ý của nhân viên, combo, thử miễn phí, ảnh đẹp trên bảng/mạng xã hội để tăng sản lượng.</td></tr>
+        <tr><td><span class="pill p-plow">Chủ lực</span></td><td>Bán chạy nhưng lãi thấp (chủ yếu đồ ăn vặt).</td><td><b>Tăng biên:</b> xem lại giá bán/giá nhập, bán kèm nước, hoặc coi là "mồi" kéo khách.</td></tr>
+        <tr><td><span class="pill p-dog">Cắt bỏ</span></td><td>Ít bán + lãi thấp. Làm rối menu, tồn nguyên liệu.</td><td><b>Loại bỏ hoặc làm mới:</b> <span id="doglist"></span></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:12.5px">📌 <b>Quy tắc 80/20:</b> chỉ <b id="pareto"></b> món tạo ra 80% lợi nhuận. Hãy dồn nguyên liệu, đào tạo và marketing vào nhóm này; đừng để 60+ món phụ làm loãng vận hành.</p>
+  </div>
+
+  <h2><span class="n">03</span>Tăng doanh thu — 3 đòn bẩy sẵn có</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:2px">① Nâng giá trị mỗi hoá đơn (upsell)</h3>
+      <p><b id="oneitem"></b> hoá đơn chỉ mua <b>1 món</b>; trung bình <b id="ipb"></b> món/HĐ, giá trị TB <b id="aov"></b>. Chỉ cần thêm 0.2 món/HĐ (bán kèm topping/bánh) đã tăng doanh thu ~10%.</p>
+      <ul>
+        <li>Combo "nước + topping/bánh" giá hời tại quầy &amp; app.</li>
+        <li>Nhân viên gợi ý topping (tỷ lệ gọi topping mới <b id="topping"></b>).</li>
+        <li>Size lớn +size upgrade; món "tiềm năng" làm gợi ý.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:2px">② Lấp khung giờ &amp; ngày yếu</h3>
+      <div id="c_daypart"></div>
+      <p class="muted" style="font-size:12.5px">Buổi <b>tối</b> mạnh nhất (<span id="dpToi"></span>). Khung <b>trưa/chiều</b> yếu hơn — tạo "happy hour 14–16h", set combo dân văn phòng, ưu đãi giờ thấp điểm để dàn đều doanh thu.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:2px">③ Xây dựng khách hàng trung thành — <span style="color:var(--down)">lỗ hổng lớn nhất</span></h3>
+    <p>Hiện quán <b>không ghi nhận bất kỳ dữ liệu khách hàng nào</b> (0 khách/hoá đơn, chưa bật POS Hub Loyalty). Với ~<b id="dailybills"></b> hoá đơn/ngày, đây là mỏ vàng bị bỏ quên: không biết ai là khách quen, không thể nhắn tin ưu đãi, không đo được tỷ lệ quay lại.</p>
+    <ul>
+      <li><b>Bật chương trình thành viên/tích điểm</b> (Zalo OA hoặc POS Loyalty): tích điểm đổi nước, mốc chi tiêu.</li>
+      <li>Thu số điện thoại/Zalo khi thanh toán (đã 71.5% không tiền mặt — rất thuận lợi để gắn CRM).</li>
+      <li>Mục tiêu: tăng tần suất quay lại của nhóm khách quanh khu đô thị Khu Đô Thị X — nơi khách hầu như cố định.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">04</span>Vận hành &amp; nhân sự</h2>
+  <div class="card">
+    <ul>
+      <li><b>Xếp ca theo giờ cao điểm:</b> đông nhất khung <b id="peakhour"></b> và <b id="busywd"></b>. Dồn nhân sự/ca chính vào tối &amp; cuối tuần; giảm giờ công giờ thấp điểm.</li>
+      <li><b>Chuẩn hoá công thức &amp; định lượng</b> để giữ chất lượng "ngôi sao" ổn định khi đông khách — đây là thứ giữ chân khách khu dân cư.</li>
+      <li><b>Bật quản lý kho (POS Inventory):</b> hiện chưa dùng nên <b>không kiểm soát được hao hụt/thất thoát nguyên liệu</b> — điểm mù lớn. Bật để biết giá vốn thực (nhập–xuất–tồn), tránh thất thoát ăn mòn biên lãi 65%.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">05</span>Kiểm soát chi phí &amp; tài chính</h2>
+  <div class="card">
+    <ul>
+      <li>Cơ cấu chi phí đang rất tốt — <b>giữ kỷ luật</b> khi doanh thu tăng (đừng để nhân công/khấu hao phình theo).</li>
+      <li><b>Khai báo đầy đủ chi phí</b> trên hệ thống (báo cáo lãi lỗ cho thấy nhiều mục chi phí/giá thành chưa khai) để P&amp;L phản ánh đúng lợi nhuận thật.</li>
+      <li><b>Tách bạch tiền quán &amp; tiền cá nhân</b>; dùng báo cáo KQKD (đính kèm) theo tháng/quý làm cơ sở kê khai thuế hộ kinh doanh (thuế theo doanh thu thuần).</li>
+      <li>Quỹ dự phòng &amp; tái đầu tư từ lợi nhuận (đang ~<b id="profyr"></b>/năm) để chuẩn bị cho cửa hàng thứ 2.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">06</span>Rủi ro cần lưu ý</h2>
+  <div class="card"><ul>
+    <li><b>Phụ thuộc 1 cửa hàng, 1 vị trí</b> (Khu Đô Thị X): mọi doanh thu đến từ một điểm — cần chuẩn hoá để nhân bản &amp; giảm rủi ro.</li>
+    <li><b>Phụ thuộc nhóm món ô long</b>: doanh thu tập trung ở vài "ngôi sao" — cần R&amp;D món mới định kỳ để không nhàm.</li>
+    <li><b>Điểm mù kho &amp; khách hàng</b>: chưa có dữ liệu tồn kho và khách hàng → khó phát hiện thất thoát &amp; khó giữ khách.</li>
+    <li><b>Mùa vụ</b>: đỉnh dịp Tết (T2/2026 +72% so cùng kỳ) — cần kế hoạch nguyên liệu/nhân sự cho mùa cao điểm.</li>
+  </ul></div>
+
+  <h2><span class="n">07</span>Kế hoạch hành động 90 ngày</h2>
+  <div id="plan"></div>
+
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const S={"menu":{"qmed":444,"mmed":55,"buckets":{"star":{"n":38,"revenue":5276925000,"profit":3486465250},"plowhorse":{"n":3,"revenue":54705000,"profit":18946500},"puzzle":{"n":29,"revenue":183305000,"profit":127179485},"dog":{"n":12,"revenue":98550000,"profit":32292600}},"items":[{"name":"Ô Long Nhài Sữa","qty":17089,"margin":65.0,"profit":444314000,"revenue":683560000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":"Ô Long Trứng Nướng","qty":9246,"margin":65.0,"profit":270445500,"revenue":416070000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Ô long mãng cầu","qty":7334,"margin":65.0,"profit":238355000,"revenue":366700000,"quad":"star","unit_price":50000,"unit_cost":17500},{"name":"Ô Long Sen Vàng","qty":6054,"margin":65.0,"profit":177079500,"revenue":272430000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Ô long dâu Đà Lạt","qty":6025,"margin":65.0,"profit":176231250,"revenue":271125000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Ô Long Lệ Chi","qty":5669,"margin":65.0,"profit":165818250,"revenue":255105000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Hồng Trà Kem Cheese","qty":5463,"margin":65.0,"profit":142038000,"revenue":218520000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":"Matcha Kem Cheese","qty":3707,"margin":70.0,"profit":129745000,"revenue":185350000,"quad":"star","unit_price":50000,"unit_cost":15000},{"name":"Ô long Chanh Vàng","qty":5336,"margin":65.0,"profit":121394000,"revenue":186760000,"quad":"star","unit_price":35000,"unit_cost":12250},{"name":"Ô Long Nướng Sữa","qty":4123,"margin":65.0,"profit":107198000,"revenue":164920000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":" Matcha Sữa Dừa","qty":3387,"margin":70.0,"profit":106690500,"revenue":152415000,"quad":"star","unit_price":45000,"unit_cost":13500},{"name":"Hướng Dương truyền thống","qty":9938,"margin":70.0,"profit":104399000,"revenue":149120000,"quad":"star","unit_price":15000,"unit_cost":4500},{"name":"O long Sen Bách Diệp","qty":4000,"margin":65.0,"profit":104000000,"revenue":160000000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":"Ô Long Sữa Đặc Biệt","qty":3694,"margin":65.0,"profit":96044000,"revenue":147760000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":"Ca Cao Buôn Mê ","qty":2993,"margin":70.0,"profit":94279500,"revenue":134685000,"quad":"star","unit_price":45000,"unit_cost":13500},{"name":"Ô Long B'lao Sữa","qty":3605,"margin":65.0,"profit":93730000,"revenue":144200000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":"Cà Phê Kem Mặn","qty":3821,"margin":65.0,"profit":86927750,"revenue":133735000,"quad":"star","unit_price":35000,"unit_cost":12250},{"name":"Hồng Trà Nguyên Lá","qty":3337,"margin":65.0,"profit":86762000,"revenue":133480000,"quad":"star","unit_price":40000,"unit_cost":14000},{"name":"Cà Phê Sữa","qty":3837,"margin":65.0,"profit":74821500,"revenue":115110000,"quad":"star","unit_price":30000,"unit_cost":10500},{"name":"Bạc Xỉu","qty":3160,"margin":65.0,"profit":71890000,"revenue":110600000,"quad":"star","unit_price":35000,"unit_cost":12250},{"name":"Ô Long Đào Tuyết","qty":1983,"margin":65.0,"profit":58002750,"revenue":89235000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Nhài Dẻ Cười ","qty":1417,"margin":70.0,"profit":54554500,"revenue":77935000,"quad":"star","unit_price":55000,"unit_cost":16500},{"name":"Ô long Xoài","qty":1858,"margin":70.0,"profit":51994000,"revenue":74290000,"quad":"star","unit_price":40000,"unit_cost":12000},{"name":"Ô long nhiệt đới","qty":1637,"margin":65.0,"profit":47882250,"revenue":73665000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Coldbrew Bưởi Hồng","qty":1520,"margin":70.0,"profit":47880000,"revenue":68400000,"quad":"star","unit_price":45000,"unit_cost":13500},{"name":"Matcha đá xay","qty":1204,"margin":65.0,"profit":43043000,"revenue":66220000,"quad":"star","unit_price":55000,"unit_cost":19250},{"name":"Nhài Dứa Đác","qty":1017,"margin":70.0,"profit":39154500,"revenue":55935000,"quad":"star","unit_price":55000,"unit_cost":16500},{"name":"Mắt Biếc ","qty":870,"margin":70.0,"profit":36540000,"revenue":52200000,"quad":"star","unit_price":60000,"unit_cost":18000},{"name":"Cóc Xí Muội","qty":984,"margin":70.0,"profit":30996000,"revenue":44280000,"quad":"star","unit_price":45000,"unit_cost":13500},{"name":"Hướng Dương Vị Dừa","qty":2958,"margin":67.1,"profit":30220000,"revenue":45010000,"quad":"star","unit_price":15000,"unit_cost":5000},{"name":"Cà Phê Đen","qty":1412,"margin":65.0,"profit":27534000,"revenue":42360000,"quad":"star","unit_price":30000,"unit_cost":10500},{"name":"Mộc Sương","qty":889,"margin":65.0,"profit":26003250,"revenue":40005000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Đông - Sữa chua ","qty":521,"margin":70.0,"profit":23705500,"revenue":33865000,"quad":"star","unit_price":65000,"unit_cost":19500},{"name":"Ô Long Xoài Kem Cheese","qty":648,"margin":70.0,"profit":22680000,"revenue":32400000,"quad":"star","unit_price":50000,"unit_cost":15000},{"name":"Ô Long Cốt Dừa","qty":669,"margin":65.0,"profit":19568250,"revenue":30105000,"quad":"star","unit_price":45000,"unit_cost":15750},{"name":"Matcha Xoài ","qty":593,"margin":69.9,"profit":18619500,"revenue":26625000,"quad":"star","unit_price":45000,"unit_cost":13500},{"name":"Latte Dẻ Cười ","qty":364,"margin":70.0,"profit":15288000,"revenue":21840000,"quad":"puzzle","unit_price":60000,"unit_cost":18000},{"name":"Coldbrew Cam Đào ","qty":441,"margin":70.0,"profit":13891500,"revenue":19845000,"quad":"puzzle","unit_price":45000,"unit_cost":13500},{"name":"Sữa Táo Đỏ ","qty":379,"margin":70.0,"profit":13265000,"revenue":18950000,"quad":"puzzle","unit_price":50000,"unit_cost":15000},{"name":"Xuân - Trà sữa ","qty":304,"margin":70.0,"profit":12768000,"revenue":18240000,"quad":"puzzle","unit_price":60000,"unit_cost":18000},{"name":"Coldbrew Cà Phê ","qty":448,"margin":70.0,"profit":12544000,"revenue":17920000,"quad":"star","unit_price":40000,"unit_cost":12000},{"name":"Ô Long Lúa Mạch","qty":306,"margin":70.0,"profit":11781000,"revenue":16830000,"quad":"puzzle","unit_price":55000,"unit_cost":16500},{"name":"Mận Mơ","qty":368,"margin":70.0,"profit":11592000,"revenue":16560000,"quad":"puzzle","unit_price":45000,"unit_cost":13500},{"name":"Coldbrew Kem Mặn ","qty":364,"margin":70.0,"profit":11466000,"revenue":16380000,"quad":"puzzle","unit_price":45000,"unit_cost":13500},{"name":"Matcha Xoài Kem Cheese","qty":248,"margin":70.0,"profit":9548000,"revenue":13640000,"quad":"puzzle","unit_price":55000,"unit_cost":16500},{"name":"Khô gà lá chanh","qty":876,"margin":33.3,"profit":8760000,"revenue":26280000,"quad":"plowhorse","unit_price":30000,"unit_cost":20000},{"name":"Khô heo cháy tỏi","qty":553,"margin":37.5,"profit":8295000,"revenue":22120000,"quad":"plowhorse","unit_price":40000,"unit_cost":25000},{"name":"Bạc Xỉu Kem Mặn","qty":261,"margin":65.0,"profit":6786000,"revenue":10440000,"quad":"puzzle","unit_price":40000,"unit_cost":14000},{"name":"Bánh quy lưỡi mèo","qty":298,"margin":36.3,"profit":6365000,"revenue":17540000,"quad":"dog","unit_price":65000,"unit_cost":37500},{"name":"Bánh Cookie Dừa","qty":260,"margin":38.8,"profit":4945000,"revenue":12745000,"quad":"dog","unit_price":45000,"unit_cost":30000},{"name":"Bánh quy hạnh nhân","qty":278,"margin":26.1,"profit":4854000,"revenue":18615000,"quad":"dog","unit_price":70000,"unit_cost":49500},{"name":"Bánh Quy Gậy","qty":210,"margin":34.1,"profit":4460000,"revenue":13070000,"quad":"dog","unit_price":65000,"unit_cost":41000},{"name":"SET HOA TRÀ","qty":95,"margin":37.0,"profit":4180000,"revenue":11305000,"quad":"dog","unit_price":119000,"unit_cost":75000},{"name":"Sữa chua bơ","qty":86,"margin":70.0,"profit":3913000,"revenue":5590000,"quad":"puzzle","unit_price":65000,"unit_cost":19500},{"name":"Trân châu trắng","qty":483,"margin":70.0,"profit":3381000,"revenue":4830000,"quad":"star","unit_price":10000,"unit_cost":3000},{"name":"Trà gừng mật ong ","qty":101,"margin":70.0,"profit":3181500,"revenue":4545000,"quad":"puzzle","unit_price":45000,"unit_cost":13500},{"name":"Bánh Quy muối hạnh nhân","qty":148,"margin":30.5,"profit":2920000,"revenue":9580000,"quad":"dog","unit_price":70000,"unit_cost":45000},{"name":"Trân Châu Gạo Rang","qty":382,"margin":70.0,"profit":2674000,"revenue":3820000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Trân châu Ô Long","qty":379,"margin":70.0,"profit":2653000,"revenue":3790000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Bỏng Ngô","qty":123,"margin":57.1,"profit":2460000,"revenue":4305000,"quad":"puzzle","unit_price":35000,"unit_cost":15000},{"name":"Bánh Quy Lá cọ","qty":189,"margin":25.9,"profit":2321100,"revenue":8955000,"quad":"dog","unit_price":50000,"unit_cost":35100},{"name":"Bim Bim ngũ cốc","qty":1261,"margin":30.0,"profit":1891500,"revenue":6305000,"quad":"plowhorse","unit_price":5000,"unit_cost":3500},{"name":"Kem Cheese","qty":195,"margin":70.0,"profit":1365000,"revenue":1950000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Cốm Làng Vòng","qty":66,"margin":25.0,"profit":990000,"revenue":3960000,"quad":"dog","unit_price":60000,"unit_cost":45000},{"name":"Matcha Bơ","qty":23,"margin":70.0,"profit":966000,"revenue":1380000,"quad":"puzzle","unit_price":60000,"unit_cost":18000},{"name":"Bánh chả lá chanh ","qty":33,"margin":45.5,"profit":825000,"revenue":1815000,"quad":"dog","unit_price":55000,"unit_cost":30000},{"name":"COMBO THẤT TỊCH 65K","qty":17,"margin":61.5,"profit":680000,"revenue":1105000,"quad":"puzzle","unit_price":65000,"unit_cost":25000},{"name":"Trà Sữa Bơ","qty":17,"margin":70.0,"profit":654500,"revenue":935000,"quad":"puzzle","unit_price":55000,"unit_cost":16500},{"name":"Kem trứng","qty":77,"margin":70.0,"profit":539000,"revenue":770000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Hướng Dương óc chó","qty":24,"margin":75.0,"profit":360000,"revenue":480000,"quad":"puzzle","unit_price":15000,"unit_cost":5000},{"name":"Nha đam","qty":47,"margin":70.0,"profit":329000,"revenue":470000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Trân Châu Ô Long Sen","qty":45,"margin":70.0,"profit":315000,"revenue":450000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Set Hoa trà","qty":5,"margin":41.7,"profit":250000,"revenue":600000,"quad":"dog","unit_price":120000,"unit_cost":70000},{"name":"Cam quế mật ong ","qty":7,"margin":70.0,"profit":220500,"revenue":315000,"quad":"puzzle","unit_price":45000,"unit_cost":13500},{"name":"Bánh Mỳ Hội An","qty":9,"margin":50.0,"profit":157500,"revenue":315000,"quad":"dog","unit_price":35000,"unit_cost":17500},{"name":"Hạt Nổ Kiều Mạch","qty":22,"margin":70.0,"profit":154000,"revenue":220000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Bơ chị ( Trà sữa bơ )","qty":3,"margin":70.0,"profit":115500,"revenue":165000,"quad":"puzzle","unit_price":55000,"unit_cost":16500},{"name":" Ô Long Cóc Xí Muội","qty":3,"margin":70.0,"profit":94500,"revenue":135000,"quad":"puzzle","unit_price":45000,"unit_cost":13500},{"name":"Hạt sen ","qty":3,"margin":100.0,"profit":44985,"revenue":45000,"quad":"puzzle","unit_price":15000,"unit_cost":5},{"name":"Thạch Dừa","qty":6,"margin":70.0,"profit":42000,"revenue":60000,"quad":"puzzle","unit_price":10000,"unit_cost":3000},{"name":"Ô Long Sơ Ri Vải ","qty":1,"margin":65.0,"profit":32500,"revenue":50000,"quad":"puzzle","unit_price":50000,"unit_cost":17500},{"name":"Bánh Mỳ Pate Chả","qty":2,"margin":50.0,"profit":25000,"revenue":50000,"quad":"dog","unit_price":25000,"unit_cost":12500}],"stars":["Ô Long Nhài Sữa","Ô Long Trứng Nướng","Ô long mãng cầu","Ô Long Sen Vàng","Ô long dâu Đà Lạt","Ô Long Lệ Chi","Hồng Trà Kem Cheese","Matcha Kem Cheese"],"plowhorses":[{"name":"Bim Bim ngũ cốc","margin":30.0,"qty":1261},{"name":"Khô gà lá chanh","margin":33.3,"qty":876},{"name":"Khô heo cháy tỏi","margin":37.5,"qty":553}],"puzzles":["Hạt sen ","Hướng Dương óc chó","Latte Dẻ Cười ","Coldbrew Cam Đào ","Sữa Táo Đỏ ","Xuân - Trà sữa ","Ô Long Lúa Mạch","Mận Mơ"],"dogs":[{"name":"Bánh Mỳ Pate Chả","qty":2,"margin":50.0},{"name":"Set Hoa trà","qty":5,"margin":41.7},{"name":"Bánh Mỳ Hội An","qty":9,"margin":50.0},{"name":"Bánh chả lá chanh ","qty":33,"margin":45.5},{"name":"Cốm Làng Vòng","qty":66,"margin":25.0},{"name":"SET HOA TRÀ","qty":95,"margin":37.0},{"name":"Bánh Quy muối hạnh nhân","qty":148,"margin":30.5},{"name":"Bánh Quy Lá cọ","qty":189,"margin":25.9},{"name":"Bánh Quy Gậy","qty":210,"margin":34.1},{"name":"Bánh Cookie Dừa","qty":260,"margin":38.8},{"name":"Bánh quy hạnh nhân","qty":278,"margin":26.1},{"name":"Bánh quy lưỡi mèo","qty":298,"margin":36.3}]},"pareto":{"top_for_80pct":21,"total_items":82},"growth":{"yoy_26_25":[["01",235225500,221952000,6.0],["02",369965000,214890000,72.2],["03",301869000,230364000,31.0],["04",263699000,230355000,14.5],["05",256295000,257275000,-0.4],["06",247600000,241055000,2.7],["07",182120000,267150000,-31.8]],"avg_growth_26":13.5,"mom6":10.1,"yr_net":{"2024":{"rev":1144053000,"margin":12.9},"2025":{"rev":2916736000,"margin":25.2},"2026":{"rev":1856773500,"margin":37.2}}},"dayparts":[{"name":"Sáng (≤10h)","revenue":1156445500,"pct":19.5,"bills":16011},{"name":"Trưa (11–13h)","revenue":1012150000,"pct":17.1,"bills":10857},{"name":"Chiều (14–16h)","revenue":1024303000,"pct":17.3,"bills":12004},{"name":"Tối (17–20h)","revenue":1848740000,"pct":31.2,"bills":19149},{"name":"Khuya (≥21h)","revenue":875924000,"pct":14.8,"bills":8350}],"peak":{"hour":20,"bills":11101,"busy_wd":"Chủ nhật"},"bench":{"cogs":34.7,"labor":10.9,"rent":10.4,"utilities":4.2,"net":26.6},"kpi":{"aov":89159,"ipb":2.14,"cashless":71.5,"one_item_pct":44.6,"topping_rate":42.5}};
+const $=s=>document.querySelector(s);
+const grp=n=>Math.round(n).toLocaleString('vi-VN');
+function vndC(n){n=+n||0;const a=Math.abs(n);if(a>=1e9)return(n/1e9).toFixed(2).replace(/\.?0+$/,'')+' tỷ';if(a>=1e6)return(n/1e6).toFixed(0)+' tr';if(a>=1e3)return Math.round(n/1e3)+'k';return grp(n);}
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const NS='http://www.w3.org/2000/svg';
+function svg(w,h){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);return s;}
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+function render(){
+  const b=S.bench,k=S.kpi,g=S.growth,m=S.menu;
+  $('#sub').innerHTML='X Cafe · Khu Đô Thị X, Tỉnh X · phân tích từ 66.370 hoá đơn (2024–2026)';
+  $('#lead').innerHTML=`Quán đang ở vị thế tài chính <b>rất khỏe</b>: biên lợi nhuận ròng <b>${b.net}%</b> (cao gấp ~2 lần trung bình ngành F&B), doanh thu 6 tháng gần nhất tăng <b>~${g.mom6}%</b> so với 6 tháng trước. Cơ hội tăng trưởng lớn nhất không nằm ở cắt giảm chi phí (đã rất tinh gọn) mà ở <b>bán thêm cho mỗi khách</b>, <b>giữ chân khách quen</b> và <b>tối ưu danh mục món</b>.`;
+  const co=[
+    ['g',b.net+'%','Biên lãi ròng (xuất sắc)'],
+    ['g','~'+g.mom6+'%','Tăng trưởng 6 tháng gần nhất'],
+    ['w',k.one_item_pct+'%','HĐ chỉ mua 1 món (cơ hội upsell)'],
+    ['w','0','Khách hàng được ghi nhận (CRM)'],
+  ];
+  $('#callouts').innerHTML=co.map(x=>`<div class="co ${x[0]}"><div class="v">${x[1]}</div><div class="l">${x[2]}</div></div>`).join('');
+
+  const yr=g.yr_net;
+  $('#m24').textContent=(yr['2024']?.margin??'')+'%';$('#m25').textContent=(yr['2025']?.margin??'')+'%';$('#m26').textContent=(yr['2026']?.margin??'')+'%';
+
+  // benchmarks
+  const rows=[['Giá vốn (NVL)',b.cogs,35,'≤35%',css('--s2')],['Nhân công',b.labor,25,'≤25%',css('--s1')],
+    ['Thuê mặt bằng',b.rent,15,'≤15%',css('--s3')],['Điện nước/net',b.utilities,8,'≤8%',css('--accent')],
+    ['Lãi ròng',b.net,15,'≥15% là tốt',css('--up')]];
+  $('#bench').innerHTML=rows.map(r=>{const scale=Math.max(r[1],r[2])*1.4;
+    return `<div class="brow"><span>${r[0]}</span><div class="btrack"><div class="bfill" style="width:${Math.min(100,r[1]/scale*100)}%;background:${r[4]}"></div><div class="bmark" style="left:${Math.min(100,r[2]/scale*100)}%"></div></div><span class="r"><b>${r[1]}%</b> <span class="muted">${r[3]}</span></span></div>`;}).join('');
+
+  // menu scatter
+  menuScatter();
+  $('#nitems').textContent=m.items.length;
+  $('#pareto').textContent=S.pareto.top_for_80pct+'/'+S.pareto.total_items;
+  const bx=m.buckets;
+  $('#menuboxes').innerHTML=`
+    <h3 style="margin-top:2px">Phân bổ danh mục</h3>
+    <table><tbody>
+    <tr><td><span class="pill p-star">Ngôi sao</span></td><td class="muted">${bx.star.n} món · bán chạy, lãi cao</td><td class="r"><b>${vndC(bx.star.profit)}</b> lãi</td></tr>
+    <tr><td><span class="pill p-puz">Tiềm năng</span></td><td class="muted">${bx.puzzle.n} món · lãi cao, ít bán</td><td class="r"><b>${vndC(bx.puzzle.profit)}</b></td></tr>
+    <tr><td><span class="pill p-plow">Chủ lực</span></td><td class="muted">${bx.plowhorse.n} món · bán chạy, lãi thấp</td><td class="r"><b>${vndC(bx.plowhorse.profit)}</b></td></tr>
+    <tr><td><span class="pill p-dog">Cắt bỏ</span></td><td class="muted">${bx.dog.n} món · ít bán, lãi thấp</td><td class="r"><b>${vndC(bx.dog.profit)}</b></td></tr>
+    </tbody></table>
+    <p class="muted" style="font-size:12px;margin-top:4px">Ngôi sao (${bx.star.n} món) tạo ${Math.round(bx.star.profit/(bx.star.profit+bx.puzzle.profit+bx.plowhorse.profit+bx.dog.profit)*100)}% lợi nhuận.</p>`;
+  $('#doglist').textContent=m.dogs.slice(0,8).map(d=>d.name.trim()).join(' · ');
+
+  // levers
+  $('#oneitem').textContent=k.one_item_pct+'%';$('#ipb').textContent=k.ipb;$('#aov').textContent=grp(k.aov)+' ₫';
+  $('#topping').textContent=k.topping_rate+'%';$('#dailybills').textContent=Math.round(S.kpi.aov?66370/725:0);
+  daypartChart();
+  const toi=S.dayparts.find(d=>d.name.startsWith('Tối'));$('#dpToi').textContent=toi?toi.pct+'% doanh thu':'';
+  $('#peakhour').textContent=S.peak.hour+':00';$('#busywd').textContent=S.peak.busy_wd;
+  $('#profyr').textContent=vndC(yr['2025']?.rev? (yr['2025'].rev*yr['2025'].margin/100):0)+' ₫';
+
+  // 90-day plan
+  const plan=[
+    ['0–30 ngày · Quick wins',[
+      ['Bật chương trình tích điểm/thành viên (Zalo OA hoặc POS Loyalty) + thu SĐT khi thanh toán','Nền tảng giữ chân khách','Chủ quán'],
+      ['Thiết kế 2–3 combo "nước + topping/bánh" &amp; đào tạo nhân viên gợi ý','+8–12% doanh thu/HĐ','Chủ + thu ngân'],
+      ['Cắt/tạm ẩn '+bx.dog.n+' món nhóm "cắt bỏ"; sắp lại menu ưu tiên ngôi sao','Gọn vận hành, giảm hao hụt','Chủ quán'],
+    ]],
+    ['30–60 ngày · Tối ưu',[
+      ['Bật POS Inventory quản lý nhập–xuất–tồn để chặn thất thoát','Bảo vệ biên lãi 65%','Chủ + kho'],
+      ['"Happy hour 14–16h" &amp; combo văn phòng cho khung trưa/chiều yếu','Dàn đều doanh thu','Quản lý'],
+      ['Đẩy nhóm "tiềm năng" (lãi cao, ít bán) làm món gợi ý/ảnh đẹp','Tăng sản lượng món lãi cao','Marketing'],
+    ]],
+    ['60–90 ngày · Tăng trưởng',[
+      ['Chiến dịch khách quen (ưu đãi mốc điểm, sinh nhật) qua Zalo','Tăng tần suất quay lại','Marketing'],
+      ['Khai báo đầy đủ chi phí &amp; dùng BC KQKD hàng tháng để ra quyết định','Quản trị bằng số liệu','Chủ quán'],
+      ['Chuẩn hoá SOP &amp; công thức, lập quỹ tái đầu tư → khảo sát điểm bán thứ 2','Sẵn sàng nhân bản','Chủ quán'],
+    ]],
+  ];
+  $('#plan').innerHTML=plan.map(ph=>`<div class="action"><div class="h"><span>${ph[0]}</span></div>
+    <table><thead><tr><th>Hành động</th><th>Kỳ vọng</th><th>Phụ trách</th></tr></thead><tbody>
+    ${ph[1].map(r=>`<tr><td>${r[0]}</td><td class="muted">${r[1]}</td><td class="muted">${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('');
+
+  $('#foot').innerHTML='Phân tích tự động từ dữ liệu POS thực tế của quán (66.370 hoá đơn, 07/2024–07/2026). '+
+    'Ngưỡng ngành F&B mang tính tham khảo. Menu engineering: ngưỡng biên 55% (tách đồ uống ~65–70% và đồ ăn ~25–50%), ngưỡng sản lượng = trung vị. '+
+    'Nguồn: pos-data · analyze.py. Cập nhật cùng dữ liệu dashboard (hàng ngày).';
+}
+
+function menuScatter(){
+  const box=$('#c_menu');const W=box.clientWidth||440,H=300,ml=38,mr=12,mt=12,mb=30;const s=svg(W,H);
+  const iw=W-ml-mr,ih=H-mt-mb,items=S.menu.items;
+  const xmax=Math.sqrt(Math.max(...items.map(i=>i.qty)));const X=q=>ml+iw*Math.sqrt(q)/xmax;const Y=mg=>mt+ih-ih*Math.min(mg,100)/100;
+  const cols={star:css('--s1'),plowhorse:css('--s2'),puzzle:css('--s3'),dog:css('--down')};
+  for(let t=0;t<=4;t++){const gy=mt+ih*t/4;el('line',{x1:ml,y1:gy,x2:W-mr,y2:gy,class:'gridln'},s);el('text',{x:ml-6,y:gy+4,'text-anchor':'end','font-size':10},s).textContent=(100-25*t)+'%';}
+  // divider lines
+  el('line',{x1:X(S.menu.qmed),y1:mt,x2:X(S.menu.qmed),y2:mt+ih,stroke:'var(--line-strong)','stroke-dasharray':'3 3'},s);
+  el('line',{x1:ml,y1:Y(55),x2:W-mr,y2:Y(55),stroke:'var(--line-strong)','stroke-dasharray':'3 3'},s);
+  const rmax=Math.max(...items.map(i=>i.profit));
+  items.forEach(i=>{const r=4+9*Math.sqrt(Math.max(0,i.profit)/rmax);
+    el('circle',{cx:X(i.qty),cy:Y(i.margin),r,fill:cols[i.quad],'fill-opacity':.55,stroke:cols[i.quad],'stroke-width':1},s);});
+  el('text',{x:W-mr,y:H-6,'text-anchor':'end','font-size':10,fill:'var(--faint)'},s).textContent='sản lượng →';
+  el('text',{x:ml,y:10,'font-size':10,fill:'var(--faint)'},s).textContent='biên lãi ↑';
+  box.innerHTML='';box.appendChild(s);
+}
+function daypartChart(){
+  const box=$('#c_daypart');const W=box.clientWidth||430,H=180,ml=34,mr=8,mt=10,mb=28;const s=svg(W,H);
+  const D=S.dayparts,iw=W-ml-mr,ih=H-mt-mb,max=Math.max(...D.map(d=>d.revenue))*1.12,bw=iw/D.length;
+  for(let t=0;t<=3;t++){const gy=mt+ih-ih*t/3;el('line',{x1:ml,y1:gy,x2:W-mr,y2:gy,class:'gridln'},s);el('text',{x:ml-5,y:gy+4,'text-anchor':'end','font-size':9.5},s).textContent=vndC(max*t/3);}
+  D.forEach((d,i)=>{const x=ml+bw*i+bw/2,bh=ih*d.revenue/max;
+    el('rect',{x:x-bw*0.3,y:mt+ih-bh,width:bw*0.6,height:bh,rx:3,fill:d.name.startsWith('Tối')?css('--s1'):css('--s3')},s);
+    el('text',{x,y:mt+ih-bh-4,'text-anchor':'middle','font-size':9.5,fill:'var(--ink)'},s).textContent=d.pct+'%';
+    el('text',{x,y:H-14,'text-anchor':'middle','font-size':9.5},s).textContent=d.name.split(' ')[0];
+    el('text',{x,y:H-4,'text-anchor':'middle','font-size':8.5,fill:'var(--faint)'},s).textContent=d.name.match(/\((.*)\)/)?.[1]||'';});
+  box.innerHTML='';box.appendChild(s);
+}
+$('#themeBtn').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',c==='dark'?'light':'dark');render();});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+render();
+</script>
+
+</body>
+</html>
